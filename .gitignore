@@ -1,3 +1,5 @@
+dist/
 .DS_Store
 *.pdf
-!docs/**/*.pdf
+.env
+ftp.txt
