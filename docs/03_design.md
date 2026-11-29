@@ -88,7 +88,7 @@ Navigation: the same header partial is on every page. The current page link gets
 
 Language switching: each page has links to the same page in the other two languages (for example `/ru/projects.html` → `/kk/projects.html`). `lang.js` only remembers the choice in localStorage, and on the root `/` it redirects to the saved language or to the browser language (mapping: navigator.language ru* → /ru/, en* → /en/, anything else → /kk/). Switching works even if JS is disabled, because the switch is a normal link.
 
-Storage: no server storage. In the browser only one localStorage key `lang` is stored. No cookies of my own, no analytics. (InfinityFree may set its own security cookie, this is written in the privacy statement.)
+Storage: no server storage. In the browser only one localStorage key `lang` is stored. No cookies of my own, no analytics. (InfinityFree sets its own anti-bot cookie `__test` for 6 hours after a JavaScript check; verified on the live site 2026-11-29 and written in the privacy statement.)
 
 Styling: one hand-written `style.css` with CSS variables, mobile-first media queries, no CSS framework. Light and dark theme follow the system setting (`prefers-color-scheme`).
 

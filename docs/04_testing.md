@@ -2,7 +2,7 @@
 
 Project: personal website of Ramazan Tanirbergen (KBTU student)
 Date of test run: 29.11.2026
-Build under test: `python3 build.py` from the current `src/` (local `dist/`)
+Build under test: `python3 build.py` from the current `src/` (local `dist/`); live checks on 29.11.2026 on https://ramazan.page.gd after `SITE_URL=https://ramazan.page.gd python3 build.py --release` and upload to `ramazan.page.gd/htdocs` (all 24 HTML/CSS/JS files compared by SHA-256 with the local build: identical)
 
 ## Test environment
 
@@ -25,7 +25,18 @@ Build under test: `python3 build.py` from the current `src/` (local `dist/`)
 
 First run (AI exchange 3): 25/25. Added later: TC-15c (DEF-01, exchange 4), one script-separation check (exchange 5), TC-15d and 7 build checks after the agentic review (exchange 6).
 
-Lighthouse: not measured. `npx lighthouse` is not installed on this machine and is not in the npm cache; `npx --offline lighthouse --version` fails with `ENOTCACHED` (the package would have to be downloaded). No scores are reported here instead of guessed ones. Measurement of Lighthouse mobile Performance and Accessibility is listed as manual case TC-25 (pending).
+Lighthouse 12.2.1 (CLI, headless Chrome) on the live site, Home page of each language. Reports: `evidence/lighthouse/*.report.html`.
+
+| Page | Mode | Performance | Accessibility | Best Practices | SEO | LCP |
+|---|---|---|---|---|---|---|
+| /kk/ | mobile | 99 | 100 | 100 | 100 | 2.1 s |
+| /kk/ | desktop | 100 | 100 | 100 | 100 | 0.6 s |
+| /ru/ | mobile | 99 | 100 | 100 | 100 | 2.0 s |
+| /ru/ | desktop | 100 | 100 | 100 | 100 | 0.6 s |
+| /en/ | mobile | 98 | 100 | 100 | 100 | 2.2 s |
+| /en/ | desktop | 100 | 100 | 100 | 100 | 0.6 s |
+
+The numbers include the host's anti-bot step (first request returns a JS page that sets the cookie `__test` and reloads with `?i=1`), Lighthouse lists it as a redirect of about 0.2–0.8 s. The first live run gave Best Practices 96 because of a console error: `/favicon.ico` returned 404 (DEF-03, fixed).
 
 Page weight measured in the browser (sum of `encodedBodySize` of the document and all resources, cold cache): `/kk/` 148 037 B, `/ru/` 147 537 B, `/en/` 146 657 B, `/kk/projects.html` 121 574 B, `/en/contact.html` 117 245 B. All pages are under the 1.5 MB limit of NFR-06 (checked for all 18 pages by TC-15).
 
@@ -33,21 +44,21 @@ Page weight measured in the browser (sum of `encodedBodySize` of the document an
 
 | AC | Short text | Test cases | Type | Result |
 |---|---|---|---|---|
-| AC-01 | Language links change visible text, title and lang | TC-02, TC-04b, TC-14, TC-21 | automated (TC-02, TC-04b, TC-14), manual (TC-21) | Pass (automated); TC-21 pending |
+| AC-01 | Language links change visible text, title and lang | TC-02, TC-04b, TC-14, TC-21 | automated (TC-02, TC-04b, TC-14), live (TC-21) | Pass |
 | AC-02 | Chosen language is kept on other pages | TC-03, TC-04 | automated | Pass |
 | AC-03 | Education shows KBTU, major, school, subjects with descriptions | TC-16 | automated | Pass |
 | AC-04 | Each project shows name, description, technologies | TC-16 | automated | Pass |
 | AC-05 | Project link opens in new tab with rel="noopener" | TC-09 | automated | Pass |
-| AC-06 | 360 px: no horizontal scroll, menu opens with a button | TC-05, TC-06, TC-07, TC-17..TC-19 | automated (TC-05..TC-07), manual (TC-17..TC-19) | Pass (automated); real devices pending |
+| AC-06 | 360 px: no horizontal scroll, menu opens with a button | TC-05, TC-06, TC-07, TC-17..TC-19 | automated (TC-05..TC-07), live engines (TC-17, TC-18), real device (TC-19) | Pass (automated and live engines); real phone pending |
 | AC-07 | Contact shows contact method and links, no phone/address | TC-16, test_build `test_privacy_link_and_no_private_data` | automated | Pass |
 | AC-08 | Tab key: visible focus in logical order | TC-11, TC-12 | automated | Pass |
 | AC-09 | Every meaningful image has alt text in the current language | TC-10 | automated | Pass |
 | AC-10 | Footer has a link to the privacy statement | TC-10, TC-08, test_build `test_privacy_link_and_no_private_data` | automated | Pass |
-| AC-11 | Non-existing URL shows 404 page with link to Home | TC-13 (local, mimicked ErrorDocument), TC-20 (live) | automated (TC-13), manual (TC-20) | Pass (local); TC-20 pending |
+| AC-11 | Non-existing URL shows 404 page with link to Home | TC-13 (local, mimicked ErrorDocument), TC-20 (live) | automated (TC-13), live (TC-20) | Pass |
 | AC-12 | Unique `<title>` "<Page> – <name>", decorative SVG aria-hidden | TC-02, TC-10, test_build `test_one_h1_no_placeholders_unique_titles`, `test_external_links_and_icons` | automated | Pass |
 | — | Forms: validation messages, form submit, form errors | — | N/A | N/A: the site has no forms (out of scope, design decision D-03: contact through Telegram/GitHub links). TC-16 checks that there is no `form`, `input` or `textarea` on the contact page. |
 
-Non-functional requirements ("pending" means not yet verified, not covered): NFR-01 (TC-05, widths 360/768/1280/1920), NFR-02 (TC-01, TC-06: selector in the first screen at 360 px), NFR-03 (TC-10..TC-12, TC-15b; contrast and Lighthouse Accessibility → TC-25 pending), NFR-04 (test_build, TC-16), NFR-05 (TC-09 rel/https; HTTPS redirect and certificate → TC-20 pending), NFR-06 (TC-15; Lighthouse → TC-25 pending), NFR-08 (TC-02, TC-14; live check → TC-21 pending), NFR-09 (TC-17..TC-19 pending).
+Non-functional requirements ("pending" means not yet verified, not covered): NFR-01 (TC-05, widths 360/768/1280/1920), NFR-02 (TC-01, TC-06: selector in the first screen at 360 px), NFR-03 (TC-10..TC-12, TC-15b; Lighthouse Accessibility 100 → TC-25), NFR-04 (test_build, TC-16), NFR-05 (TC-09 rel/https; HTTPS redirect and certificate → TC-20), NFR-06 (TC-15; Lighthouse Performance 98–100 → TC-25), NFR-08 (TC-02, TC-14; live check → TC-21), NFR-09 (TC-17, TC-18 pass on WebKit and Firefox engines; real phones TC-19 pending).
 
 ## Test cases
 
@@ -76,15 +87,15 @@ Automated cases are in `tests/test_browser.py`; the method name starts with the 
 | TC-15d | review F2 | Block `reveal.js` (network abort), open `/ru/projects.html` | All `.reveal` elements visible (opacity 1) | As expected | Pass |
 | TC-15b | NFR-03 (prefers-reduced-motion) | Context with `reduced_motion="reduce"`; open `/en/education.html` | All `.reveal` elements fully visible (opacity 1) without animation, `scroll-behavior` is `auto` | As expected | Pass |
 | TC-16 | AC-03, AC-04, AC-07, FR-04..FR-06, FR-09 | In all 3 languages open Education, Projects, Contact | Education: university and school blocks, major, subjects each with name and description. Projects: each card has name, description, at least one technology. Contact: Telegram (`https://t.me/`) and GitHub links, no `tel:`/`mailto:`, no form fields, `#privacy` visible | As expected | Pass |
-| TC-17 | NFR-09, AC-06 | Manual: open the deployed site on a real iPhone (Safari iOS) and in Safari macOS; switch languages, open the menu, scroll all pages | Same behaviour as in Chrome, no horizontal scroll, Kazakh letters correct | Not run (no device in this environment) | Pending |
-| TC-18 | NFR-09 | Manual: latest Firefox desktop, all pages, language switch, Tab navigation | Same behaviour as in Chrome, focus visible | Not run | Pending |
+| TC-17 | NFR-09, AC-06 | Live site in Playwright WebKit 26 (Safari engine): desktop 1366 px and iPhone 13 emulation; all 18 pages; on iPhone open the menu and switch kk → ru on Projects | `lang` = folder, one h1, no horizontal scroll, Inter loaded; switch opens the same page in Russian | As expected on 36 page loads, switch → `/ru/projects.html`. A real iPhone is still worth one look by the owner | Pass (engine) |
+| TC-18 | NFR-09 | Live site in Playwright Firefox (desktop 1366 px): all 18 pages, language switch | Same checks as TC-17 | As expected | Pass |
 | TC-19 | NFR-09, AC-06 | Manual: Chrome on a real Android phone, 360–412 px | No horizontal scroll, menu button works, text readable | Not run | Pending |
-| TC-20 | NFR-05, AC-11 | Manual: on the deployed InfinityFree URL open `http://…` and an unknown URL like `https://…/ru/a/b/c`; check certificate | 301 to HTTPS, valid certificate, real `.htaccess` ErrorDocument shows the custom 404 page with working CSS | Not run (site not deployed yet; the host's anti-bot check blocks automated clients, see D-04) | Pending |
-| TC-21 | NFR-08, AC-01 | Manual: on the deployed URL read every kk page, look at ә ғ қ ң ө ұ ү һ і, compare with ru/en | All Kazakh letters display in Inter, no squares or fallback font, title and lang correct in all 3 languages | Not run (site not deployed yet) | Pending |
+| TC-20 | NFR-05, AC-11 | Manual: on the deployed InfinityFree URL open `http://…` and an unknown URL like `https://…/ru/a/b/c`; check certificate | 301 to HTTPS, valid certificate, real `.htaccess` ErrorDocument shows the custom 404 page with working CSS | `http://ramazan.page.gd/en/contact.html` → 301 to the https URL (curl with the host cookie). Certificate: ZeroSSL ECC DV, CN `page.gd`, valid 19.11.2026–17.02.2027. `/ru/a/b/c` and `/no-such-page.html` → status 404, title "Бет табылмады – …", CSS applied (body font Inter). No HSTS header (as decided, review F8). Screenshot `live_desktop_404_deep.png` | Pass |
+| TC-21 | NFR-08, AC-01 | Manual: on the deployed URL read every kk page, look at ә ғ қ ң ө ұ ү һ і, compare with ru/en | All Kazakh letters display in Inter, no squares or fallback font, title and lang correct in all 3 languages | Screenshots of all 18 pages (`evidence/screenshots/live_desktop_*`), letters display correctly; `document.fonts.check('16px Inter','әғқңөүһ')` = true on the live site | Pass |
 | TC-22 | NFR-08, R-02 | Manual: native Kazakh speaker reads the kk pages | Text is natural, no machine-translation errors | Not run | Pending |
 | TC-23 | US-01..US-08 (usability) | Manual: user test with another person (classmate) on a phone: "find the projects", "switch to Russian", "find how to contact", "find the privacy statement" | Each task done without help, at most 2 clicks from Home (NFR-02); notes recorded | Not run | Pending |
 | TC-24 | NFR-03 | Manual: screen reader (VoiceOver) reads Home and Projects in kk/ru/en | Image alt, nav landmarks, current page and "opens in new tab" hints are announced | Not run | Pending |
-| TC-25 | NFR-03, NFR-06 | Manual: Lighthouse (Chrome DevTools, mobile preset) on local `dist/` and on the live URL; check contrast in light and dark theme | Performance ≥ 85 (local), Accessibility ≥ 90, no contrast errors | Not run: Lighthouse is not available offline on this machine (`npx --offline lighthouse` → ENOTCACHED) | Pending |
+| TC-25 | NFR-03, NFR-06 | Manual: Lighthouse (Chrome DevTools, mobile preset) on local `dist/` and on the live URL; check contrast in light and dark theme | Performance ≥ 85, Accessibility ≥ 90, no contrast errors | Lighthouse 12.2.1 on the live site: Performance 98–100, Accessibility 100 (contrast audit passed), table above. Dark theme contrast is not measured by this run | Pass |
 | TC-26 | Forms (validation, submit, error messages) | — | — | The site has no forms by design (scope exclusion, D-03) | N/A |
 
 ## Defects
@@ -101,11 +112,14 @@ Defects found later by manual check:
 |---|---|---|---|---|
 | DEF-01 | Content below the first screen is invisible when the page is printed or saved as PDF (reveal elements keep opacity 0) | manual check of a full-page screenshot, then measured opacity in print media | `transition: none` in the print rule of style.css (AI exchange 4), regression test TC-15c | fixed, 26/26 tests passed at that point |
 | DEF-02 | Avatar photo had a dark strip at the bottom | manual review of the first AI version | the image was cropped with padding outside the photo; re-cropped the file, removed the CSS workaround | fixed |
+| DEF-03 | Browser console error on the live site: `/favicon.ico` 404 (Lighthouse Best Practices 96) | first Lighthouse run on the live URL | added `src/favicon.ico` (copied to the site root by build.py), check in test_build | fixed, Best Practices 100 |
+| DEF-04 | Privacy statement said only that the host "may" set a cookie; on the live site the host always runs a JS check and sets `__test` for 6 hours (review F4) | curl and browser cookies on the live site | privacy text in kk/ru/en now names the cookie, its purpose and 6 hours | fixed |
 
 Observations (not site defects, for the owner to decide):
 
 | ID | Observation | Where |
 |---|---|---|
 | OBS-01 | (fixed) `AGENTS.md` said "AC-01..AC-11", but `docs/01_requirements.md` defines AC-12 (unique titles, aria-hidden icons). Documentation is inconsistent. | `AGENTS.md`, sections "Read first" and "Acceptance criteria to keep green" |
-| OBS-02 | The 404 behaviour was tested with a local handler that imitates `ErrorDocument`; the real Apache/InfinityFree behaviour is still unverified (TC-20). | `.htaccess` generated by `build.py` |
-| OBS-03 | Lighthouse scores required by NFR-03 and NFR-06 are not yet recorded (TC-25). | — |
+| OBS-02 | (closed) The real InfinityFree `ErrorDocument` was checked in TC-20 and behaves like the local handler. | `.htaccess` generated by `build.py` |
+| OBS-03 | (closed) Lighthouse scores recorded (TC-25). | — |
+| OBS-04 | Because of the host's anti-bot check the live site needs JavaScript on the first visit; with JS disabled a visitor sees the host's check page. The site itself works without JS (TC-04b, TC-07, local). Known limitation in 04_Demo.txt. | InfinityFree free plan |

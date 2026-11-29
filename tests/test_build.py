@@ -27,7 +27,7 @@ class BuildTest(unittest.TestCase):
         for lang in LANGS:
             for page in PAGES:
                 self.assertIn(f"{lang}/{page}.html", self.files)
-        for rel in ("index.html", "404.html", ".htaccess", "assets/style.css"):
+        for rel in ("index.html", "404.html", ".htaccess", "assets/style.css", "favicon.ico"):
             self.assertTrue((DIST / rel).exists(), rel)
 
     def test_one_h1_no_placeholders_unique_titles(self):

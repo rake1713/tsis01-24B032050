@@ -33,5 +33,5 @@ I checked every finding in the code before deciding. Fixes are in commit "Apply 
 
 | Finding | Status |
 |---|---|
-| F3 NFRs without evidence (Lighthouse, HTTPS, live Kazakh check, other browsers) | marked as pending in docs/04_testing.md, to be run on the live site (TC-17..TC-25) |
-| F4 anti-bot check and cookie wording | the agent marked it as uncertain; I will check which cookie the live site really sets and fix the privacy text if needed |
+| F3 NFRs without evidence (Lighthouse, HTTPS, live Kazakh check, other browsers) | Accepted after deploy: Lighthouse 98–100 on the live site, 301 to HTTPS and certificate checked, live 404, live Kazakh check, WebKit and Firefox runs (docs/04_testing.md TC-17, TC-18, TC-20, TC-21, TC-25). Real phones and user test still to do by me |
+| F4 anti-bot check and cookie wording | Accepted: the live site always sets the host cookie `__test` for 6 hours after a JS check. The privacy text now says this exactly in all 3 languages (DEF-04) |

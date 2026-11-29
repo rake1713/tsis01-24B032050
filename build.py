@@ -416,6 +416,7 @@ ErrorDocument 404 /404.html
   ExpiresByType text/javascript "access plus 1 year"
   ExpiresByType font/woff2 "access plus 1 year"
   ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/x-icon "access plus 1 month"
 </IfModule>
 """
 
@@ -428,6 +429,8 @@ def write_htaccess():
 def copy_assets():
     """Copy src/assets/ to dist/assets/ (CSS, JS, image, fonts)."""
     shutil.copytree(ASSET_DIR, DIST / "assets", ignore=shutil.ignore_patterns(".DS_Store"))
+    # Browsers ask for /favicon.ico on every site; without it Lighthouse logs a 404 console error.
+    shutil.copy2(ASSET_DIR.parent / "favicon.ico", DIST / "favicon.ico")
 
 
 # ---------------------------------------------------------------- build

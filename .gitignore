@@ -4,3 +4,4 @@ dist/
 .env
 ftp.txt
 __pycache__/
+evidence/lighthouse/*.json

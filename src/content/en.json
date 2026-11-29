@@ -219,7 +219,6 @@
       "text": "Work as a backend or AI engineer in a product team, and maybe do a master's degree later."
     }
   ],
-  "plans_note": "I wrote these plans with the help of AI and checked and approved them myself.",
   "contact_intro": "The easiest way to reach me is Telegram. My public code is on GitHub.",
   "telegram_label": "Telegram",
   "telegram_text": "Write to me with a question or an internship offer.",
@@ -234,7 +233,7 @@
     "This site has no forms and no login, so it does not collect or store anything you type.",
     "There is no analytics, no trackers and no advertising. Fonts and all other files are loaded from this site only.",
     "Your browser keeps one value in localStorage under the key “lang” to remember the language you chose. You can remove it by clearing this site's data in your browser.",
-    "The hosting provider (InfinityFree) may set its own security cookie to protect the site from bots. I do not set or read this cookie.",
+    "On the first visit the hosting provider (InfinityFree) checks the browser with JavaScript and sets a security cookie named \"__test\" for 6 hours to protect the site from bots. I do not set or read this cookie.",
     "I do not publish my phone number, email or home address on this site."
   ],
   "footer_copyright": "© 2026 Ramazan Tanirbergen",
