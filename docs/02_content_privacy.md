@@ -13,12 +13,12 @@ Every text block exists in three languages (KK / RU / EN) in `src/content/kk.jso
 | Education | School: No. 62 named after N. Torekulov, Shymkent, graduated 2024 | yes | yes | yes | my own facts |
 | Education | 13 completed subjects with short descriptions | yes | yes | yes | KBTU curriculum, descriptions written by me |
 | Projects | 7 projects: name, short description, technologies | yes | yes | yes | my own work |
-| Projects | Link to public GitHub profile | - | - | - | github.com/rake1713 (my account) |
+| Projects | Link to public GitHub profile and public repo rake-diary | - | - | - | github.com/rake1713 (my account) |
 | Activities | Hobbies, achievements, extracurricular | yes | yes | yes | my own facts |
 | Plans | Study and career plans | yes | yes | yes | my own plans |
 | Contact | Telegram and GitHub links, privacy statement | yes | yes | yes | my own accounts |
 | All | Icons (inline SVG) | - | - | - | drawn by hand in code, no external icon set |
-| All | Font Inter | - | - | - | Google Fonts, SIL Open Font License 1.1 |
+| All | Font Inter | - | - | - | self-hosted copy, SIL Open Font License 1.1 |
 
 No certificates, diplomas or third-party photographs are used.
 

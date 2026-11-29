@@ -20,7 +20,7 @@ Status: DRAFT for Checkpoint #01
 
 In scope: static multi-page website (Home, Education, Projects, Activities, Plans, Contact), three languages (KK/RU/EN), responsive layout, contact method, privacy statement, deployment to InfinityFree free subdomain with HTTPS.
 
-Out of scope (exclusions): login and private area, blog/CMS, comments, analytics trackers, paid hosting or domain, publishing grades, documents, phone number, home address.
+Out of scope (exclusions): login and private area, forms (so validation messages and form tests are N/A, marked in the traceability table), blog/CMS, comments, analytics trackers, paid hosting or domain, publishing grades, documents, phone number, home address.
 
 ## Constraints
 
@@ -49,11 +49,11 @@ Out of scope (exclusions): login and private area, blog/CMS, comments, analytics
 | FR-03 | The chosen language is remembered when the visitor moves to another page |
 | FR-04 | The Education page shows KBTU, my major and my previous high school |
 | FR-05 | The Education page lists completed subjects with short accurate descriptions |
-| FR-06 | The Projects page shows projects with description, technologies and a link only when it is safe to publish |
+| FR-06 | The Projects page shows projects with description and technologies; links only to public repositories listed in docs/facts.md |
 | FR-07 | The Activities page shows hobbies, achievements and extracurricular activities |
 | FR-08 | The Plans page shows future study and career plans |
 | FR-09 | The Contact page gives Telegram and GitHub links as contact methods, without email, phone number or address |
-| FR-10 | The site shows a short privacy statement |
+| FR-10 | Privacy statement (contact.html#privacy, linked from every footer) says: no forms, no analytics, one localStorage key `lang`, possible host security cookie |
 | FR-11 | Main navigation is available on every page and shows the current page |
 | FR-12 | A missing page shows a custom 404 page with a link back home |
 
@@ -63,12 +63,13 @@ Out of scope (exclusions): login and private area, blog/CMS, comments, analytics
 |---|---|---|
 | NFR-01 | Responsiveness | Layout works without horizontal scroll from 360 px to 1920 px width |
 | NFR-02 | Usability | Any page is reachable from Home in at most 2 clicks; language selector is visible without scrolling |
-| NFR-03 | Accessibility | Semantic HTML, alt text on all images, keyboard navigation with visible focus, contrast at least WCAG AA; Lighthouse Accessibility at least 90 |
+| NFR-03 | Accessibility | Semantic HTML, alt text on all images, keyboard navigation with visible focus, contrast at least WCAG AA in light and dark themes, animations respect prefers-reduced-motion; Lighthouse Accessibility at least 90 |
 | NFR-04 | Privacy | No phone, home address, grades, ID documents or private identifiers are published |
-| NFR-05 | Security | Site is served over HTTPS; no secrets in the repository; external links use rel="noopener" |
-| NFR-06 | Performance | Lighthouse Performance at least 85 on mobile; total page weight under 1.5 MB |
+| NFR-05 | Security | All HTTP requests redirect (301) to HTTPS via .htaccess; certificate valid on launch date; no secrets in the repository; external links use rel="noopener noreferrer" |
+| NFR-06 | Performance | Lighthouse mobile Performance at least 85 measured on local dist/ (live score recorded, may be lower because of the host); page weight under 1.5 MB |
 | NFR-07 | Maintainability | Texts for all three languages are kept separately from HTML layout; README and AGENTS.md describe structure and conventions |
-| NFR-08 | Internationalization | UTF-8 everywhere, correct lang attribute and translated title/description for each language; Kazakh letters (ә ғ қ ң ө ұ ү һ і) display correctly |
+| NFR-08 | Internationalization | UTF-8 everywhere, correct lang attribute and translated title/description for each language; Kazakh letters (ә ғ қ ң ө ұ ү һ і) display correctly; verified on the deployed URL in all three languages |
+| NFR-09 | Compatibility | Site works in latest Chrome, Firefox, Safari (macOS/iOS) and Chrome on Android; checked manually |
 
 ## User stories and acceptance criteria
 
@@ -99,6 +100,9 @@ US-07. As a visitor, I want to know how my data is treated so that I can trust t
 US-08. As a visitor who typed a wrong address, I want a helpful error page so that I do not get lost.
 - AC-11. Given I open a non-existing URL, When the server answers, Then I see a 404 page with a link to Home.
 
+US-09. As a visitor with many open tabs, I want clear page titles so that I can find the right tab.
+- AC-12. Given any page in any language, When it loads, Then its `<title>` is unique and has the form "<Page> – <name>" in that language, and decorative SVG icons have aria-hidden="true".
+
 ## Prioritized backlog
 
 | Priority | Item | Links | Iteration |
@@ -108,9 +112,11 @@ US-08. As a visitor who typed a wrong address, I want a helpful error page so th
 | Must | Real content for all sections | FR-04..FR-10 | 1 |
 | Must | Responsive layout and mobile menu | NFR-01, US-04 | 1 |
 | Must | Deploy prototype to InfinityFree (HTTPS) | NFR-05 | 1 |
+| Must | Privacy statement, alt texts, unique titles, keyboard focus | FR-10, NFR-03, AC-08..AC-10, AC-12 | 1 |
 | Should | Accessibility fixes after audit | NFR-03, US-06 | 2 |
+| Must | Release tag v1.0 and zip archive of source | T8 | 2 |
 | Should | Kazakh translation review by native speaker | NFR-08 | 2 |
-| Should | 404 page, privacy statement | FR-10, FR-12, US-07, US-08 | 2 |
+| Should | 404 page | FR-12, US-08 | 2 |
 | Should | Performance optimization (images, fonts) | NFR-06 | 2 |
 | Could | Animations on scroll | - | 2 |
 | Could | Fourth language | - | not planned |

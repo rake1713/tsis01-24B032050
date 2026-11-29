@@ -11,7 +11,8 @@
 │   ├── activities.html    hobbies, achievements, extracurricular
 │   ├── plans.html         study and career plans (timeline)
 │   └── contact.html       Telegram, GitHub, privacy statement
-├── 404.html               error page with links to Home in 3 languages
+├── 404.html               error page with links to Home in 3 languages (root-absolute /assets/ paths)
+├── .htaccess              HTTPS redirect, ErrorDocument 404 /404.html, headers
 └── assets/                style.css, lang.js, menu.js, avatar.jpg, fonts
 ```
 
@@ -85,7 +86,7 @@ Source and release are separate:
 
 Navigation: the same header partial is on every page. The current page link gets `aria-current="page"`. On mobile the menu is hidden behind a button (`menu.js`), and without JS the menu stays visible.
 
-Language switching: each page has links to the same page in the other two languages (for example `/ru/projects.html` → `/kk/projects.html`). `lang.js` only remembers the choice in localStorage, and on the root `/` it redirects to the saved language or to the browser language (default Kazakh). Switching works even if JS is disabled, because the switch is a normal link.
+Language switching: each page has links to the same page in the other two languages (for example `/ru/projects.html` → `/kk/projects.html`). `lang.js` only remembers the choice in localStorage, and on the root `/` it redirects to the saved language or to the browser language (mapping: navigator.language ru* → /ru/, en* → /en/, anything else → /kk/). Switching works even if JS is disabled, because the switch is a normal link.
 
 Storage: no server storage. In the browser only one localStorage key `lang` is stored. No cookies of my own, no analytics. (InfinityFree may set its own security cookie, this is written in the privacy statement.)
 
@@ -105,11 +106,15 @@ D-03. Contact through Telegram and GitHub links instead of a contact form.
 - Plus: no visitor data stored, no PHP, no database, no spam and injection risks, privacy statement is simple.
 - Minus: a visitor needs a Telegram account to write to me. Acceptable for a student portfolio.
 
+D-04. Automated checks run on local dist/, live checks in a real browser.
+- Reason: InfinityFree free plan can add a JS/cookie anti-bot check in front of the site, so curl, link checkers and non-JS clients may get a check page instead of the site.
+- Minus: live checks are manual. The limitation is written in 04_Demo.txt and in the privacy statement (host cookie).
+
 ## Reuse and licenses
 
 | Component | Where | License |
 |---|---|---|
-| Inter font (self-hosted woff2, Latin + Cyrillic subsets) | assets/fonts | SIL Open Font License 1.1 |
+| Inter font (self-hosted woff2, subsets latin + cyrillic + cyrillic-ext, the last one has Kazakh letters) | assets/fonts | SIL Open Font License 1.1 |
 | Mermaid (only for drawing diagrams in the report, not on the site) | docs | MIT |
 
 All other code (HTML templates, CSS, JS, build script) is written for this project.
