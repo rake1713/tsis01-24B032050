@@ -536,6 +536,6 @@ a:hover { color: var(--accent-hover); text-decoration-thickness: 2px; }
 
 @media print {
   .site-header, .site-footer, .skip-link { display: none; }
-  .js .reveal { opacity: 1; transform: none; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
   body { background: #fff; color: #000; }
 }

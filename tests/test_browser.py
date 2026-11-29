@@ -484,6 +484,27 @@ class PerformanceTest(BrowserCase):
         self.assertEqual(hidden, 0)
         self.assertEqual(page.evaluate("getComputedStyle(document.documentElement).scrollBehavior"), "auto")
 
+    def test_tc15c_print_shows_all_reveal_content(self):
+        # Regression: in print the fade-in must not hide cards below the first screen
+        # (the 0.6s opacity transition used to keep them at opacity 0 on paper).
+        page = self.new_page(viewport={"width": 390, "height": 800})
+        for lang, name in all_language_pages():
+            with self.subTest(page=f"{lang}/{name}"):
+                page.emulate_media(media="screen")
+                page.goto(self.url(page_path(lang, name)))
+                page.wait_for_timeout(300)
+                page.emulate_media(media="print")
+                opacities = page.evaluate(
+                    "[...document.querySelectorAll('.reveal')].map(e => getComputedStyle(e).opacity)")
+                self.assertGreater(len(opacities), 0)
+                self.assertEqual([o for o in opacities if o != "1"], [], f"hidden in print: {opacities}")
+        # the scroll animation itself stays on screen
+        page.emulate_media(media="screen")
+        page.goto(self.url("/ru/projects.html"))
+        page.wait_for_timeout(300)
+        self.assertIn("0", page.evaluate(
+            "[...document.querySelectorAll('.reveal')].map(e => getComputedStyle(e).opacity)"))
+
 
 # --------------------------------------------------------------- TC-14 Kazakh font
 
