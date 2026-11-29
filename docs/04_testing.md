@@ -13,15 +13,17 @@ Build under test: `python3 build.py` from the current `src/` (local `dist/`)
 | Browser automation | Playwright for Python 1.58.0, Google Chrome (`channel="chrome"`, headless) |
 | Server | `python3 -m http.server` on a free local port serving `dist/`; for the 404 case a small handler that mimics `.htaccess` `ErrorDocument 404 /404.html` (missing file → body of `/404.html`, status 404, URL unchanged) |
 | Command | `python3 -m unittest discover -s tests -v` |
-| Test files | `tests/test_build.py` (6 static checks of the build output), `tests/test_browser.py` (19 browser tests, TC-01..TC-16) |
+| Test files | `tests/test_build.py` (14 checks: build output and build guards), `tests/test_browser.py` (21 browser tests, TC-01..TC-16 with TC-15c, TC-15d) |
 
 ## Summary of the automated run
 
 | Suite | Tests | Passed | Failed | Time |
 |---|---|---|---|---|
-| test_build.py | 6 | 6 | 0 | |
-| test_browser.py | 19 (each loops over all 18 pages, several widths/languages as subtests) | 19 | 0 | |
-| Total | 25 | 25 | 0 | about 50 s |
+| test_build.py | 14 | 14 | 0 | |
+| test_browser.py | 21 (each loops over all 18 pages, several widths/languages as subtests) | 21 | 0 | |
+| Total | 35 | 35 | 0 | about 50 s |
+
+First run (AI exchange 3): 25/25. Added later: TC-15c (DEF-01, exchange 4), one script-separation check (exchange 5), TC-15d and 7 build checks after the agentic review (exchange 6).
 
 Lighthouse: not measured. `npx lighthouse` is not installed on this machine and is not in the npm cache; `npx --offline lighthouse --version` fails with `ENOTCACHED` (the package would have to be downloaded). No scores are reported here instead of guessed ones. Measurement of Lighthouse mobile Performance and Accessibility is listed as manual case TC-25 (pending).
 
@@ -45,7 +47,7 @@ Page weight measured in the browser (sum of `encodedBodySize` of the document an
 | AC-12 | Unique `<title>` "<Page> – <name>", decorative SVG aria-hidden | TC-02, TC-10, test_build `test_one_h1_no_placeholders_unique_titles`, `test_external_links_and_icons` | automated | Pass |
 | — | Forms: validation messages, form submit, form errors | — | N/A | N/A: the site has no forms (out of scope, design decision D-03: contact through Telegram/GitHub links). TC-16 checks that there is no `form`, `input` or `textarea` on the contact page. |
 
-Non-functional requirements covered: NFR-01 (TC-05, widths 360/768/1280/1920), NFR-02 (TC-01, TC-06: selector in the first screen at 360 px), NFR-03 (TC-10..TC-12, TC-15b; contrast and Lighthouse Accessibility → TC-25 pending), NFR-04 (test_build, TC-16), NFR-05 (TC-09 rel/https; HTTPS redirect and certificate → TC-20 pending), NFR-06 (TC-15; Lighthouse → TC-25 pending), NFR-08 (TC-02, TC-14; live check → TC-21 pending), NFR-09 (TC-17..TC-19 pending).
+Non-functional requirements ("pending" means not yet verified, not covered): NFR-01 (TC-05, widths 360/768/1280/1920), NFR-02 (TC-01, TC-06: selector in the first screen at 360 px), NFR-03 (TC-10..TC-12, TC-15b; contrast and Lighthouse Accessibility → TC-25 pending), NFR-04 (test_build, TC-16), NFR-05 (TC-09 rel/https; HTTPS redirect and certificate → TC-20 pending), NFR-06 (TC-15; Lighthouse → TC-25 pending), NFR-08 (TC-02, TC-14; live check → TC-21 pending), NFR-09 (TC-17..TC-19 pending).
 
 ## Test cases
 
@@ -70,6 +72,8 @@ Automated cases are in `tests/test_browser.py`; the method name starts with the 
 | TC-13 | AC-11, FR-12 | Server that mimics ErrorDocument 404; open `/no-such-page.html`, `/ru/a/b/c`, `/en/projects/x/y.html`; click the RU home link | Status 404, the custom 404 page with one h1 and "404", links to `/kk/`, `/ru/`, `/en/`; `style.css` loads with 200 and is applied (body font Inter) at the deep path; the RU link opens `/ru/` | As expected for all 3 URLs | Pass |
 | TC-14 | NFR-08, AGENTS.md (real Kazakh letters) | Read text of all kk pages; on `/kk/` wait for `document.fonts.ready`; check `document.fonts.check`, loaded font faces, network requests; with Chrome DevTools Protocol `CSS.getPlatformFontsForNode` check the font used for `h1` and for a probe span with "әғқңөұүһі" | kk texts contain ә ғ қ ң ө ұ ү і; body font-family starts with Inter; `inter-cyrillic-ext.woff2` requested with 200; all glyphs of the probe and of the h1 are rendered with the family "Inter" (no fallback font) | As expected. Note: the letter һ does not occur in the current Kazakh texts (it is rare and used only in loanwords), so it is checked only with the probe, which renders it with Inter | Pass |
 | TC-15 | NFR-06 | All pages, fresh context, wait for network idle; sum `encodedBodySize` of document and resources | Under 1.5 MB per page | 117–148 KB per page | Pass |
+| TC-15c | DEF-01 (print) | Open each of 18 pages at 390x800, switch to print media | Every `.reveal` element has opacity 1 | As expected | Pass |
+| TC-15d | review F2 | Block `reveal.js` (network abort), open `/ru/projects.html` | All `.reveal` elements visible (opacity 1) | As expected | Pass |
 | TC-15b | NFR-03 (prefers-reduced-motion) | Context with `reduced_motion="reduce"`; open `/en/education.html` | All `.reveal` elements fully visible (opacity 1) without animation, `scroll-behavior` is `auto` | As expected | Pass |
 | TC-16 | AC-03, AC-04, AC-07, FR-04..FR-06, FR-09 | In all 3 languages open Education, Projects, Contact | Education: university and school blocks, major, subjects each with name and description. Projects: each card has name, description, at least one technology. Contact: Telegram (`https://t.me/`) and GitHub links, no `tel:`/`mailto:`, no form fields, `#privacy` visible | As expected | Pass |
 | TC-17 | NFR-09, AC-06 | Manual: open the deployed site on a real iPhone (Safari iOS) and in Safari macOS; switch languages, open the menu, scroll all pages | Same behaviour as in Chrome, no horizontal scroll, Kazakh letters correct | Not run (no device in this environment) | Pending |
@@ -85,7 +89,7 @@ Automated cases are in `tests/test_browser.py`; the method name starts with the 
 
 ## Defects
 
-No defects were found by the automated tests in this run: all 25 tests pass, and no test was weakened to hide a failure.
+No defects were found by the automated tests in the first run (exchange 3): all 25 tests passed, and no test was weakened to hide a failure.
 
 Two test assertions were corrected during development because the test itself was wrong, not the site:
 - TC-10 first counted every `<header>` element; inner pages correctly use `<header class="page-head">` inside `main` (valid HTML5), so the check now counts only the page header (`body > header`).
@@ -95,7 +99,7 @@ Defects found later by manual check:
 
 | ID | Defect | How found | Fix | Status |
 |---|---|---|---|---|
-| DEF-01 | Content below the first screen is invisible when the page is printed or saved as PDF (reveal elements keep opacity 0) | manual check of a full-page screenshot, then measured opacity in print media | `transition: none` in the print rule of style.css (AI exchange 4), regression test TC-15c | fixed, 26/26 tests pass |
+| DEF-01 | Content below the first screen is invisible when the page is printed or saved as PDF (reveal elements keep opacity 0) | manual check of a full-page screenshot, then measured opacity in print media | `transition: none` in the print rule of style.css (AI exchange 4), regression test TC-15c | fixed, 26/26 tests passed at that point |
 | DEF-02 | Avatar photo had a dark strip at the bottom | manual review of the first AI version | the image was cropped with padding outside the photo; re-cropped the file, removed the CSS workaround | fixed |
 
 Observations (not site defects, for the owner to decide):

@@ -493,12 +493,12 @@ a:hover { color: var(--accent-hover); text-decoration-thickness: 2px; }
 
 /* ---------- Fade-in on scroll (only with JS and when motion is allowed) ---------- */
 @media (prefers-reduced-motion: no-preference) {
-  .js .reveal {
+  .reveal-ready .reveal {
     opacity: 0;
     transform: translateY(14px);
     transition: opacity .6s ease, transform .6s ease;
   }
-  .js .reveal.is-visible { opacity: 1; transform: none; }
+  .reveal-ready .reveal.is-visible { opacity: 1; transform: none; }
   html { scroll-behavior: smooth; }
 }
 
@@ -536,6 +536,6 @@ a:hover { color: var(--accent-hover); text-decoration-thickness: 2px; }
 
 @media print {
   .site-header, .site-footer, .skip-link { display: none; }
-  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .reveal-ready .reveal { opacity: 1; transform: none; transition: none; }
   body { background: #fff; color: #000; }
 }

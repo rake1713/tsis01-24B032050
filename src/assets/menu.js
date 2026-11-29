@@ -1,7 +1,7 @@
 /* menu.js: mobile menu button.
    Loaded in <head> without defer so the "js" class is set before the first paint:
-   CSS hides the menu (and, in reveal.js, the fade-in items) only when this class
-   exists, so without JS the menu and all content stay visible. */
+   CSS hides the menu only when this class exists, so without JS the menu stays
+   visible. Fade-in items use their own class from reveal.js. */
 (function () {
   "use strict";
   var root = document.documentElement;

@@ -20,7 +20,7 @@ Every page is reachable from the header menu, so any page is 1 click from any ot
 
 ## Low-fidelity wireframes
 
-Desktop (≥ 900 px)
+Desktop (≥ 1100 px; from 900 px the hero is two columns but the menu stays behind the button)
 
 ```
 +--------------------------------------------------------------------+

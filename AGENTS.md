@@ -6,8 +6,8 @@ Static site, 6 pages × 3 languages (Kazakh `kk`, Russian `ru`, English `en`), h
 Out of scope: login, forms, database, analytics, CMS, paid services.
 
 ## Read first
-- `docs/01_requirements.md`: FR, NFR, user stories, acceptance criteria (AC-01..AC-11)
-- `docs/03_design.md`: sitemap, architecture, decisions D-01..D-03
+- `docs/01_requirements.md`: FR, NFR, user stories, acceptance criteria (AC-01..AC-12)
+- `docs/03_design.md`: sitemap, architecture, decisions D-01..D-04
 - `docs/facts.md`: the ONLY allowed source of personal facts
 
 ## Repository map
@@ -25,14 +25,15 @@ docs/                         requirements, design, diagrams, test evidence
 ## Commands
 - Build: `python3 build.py` → writes `dist/`
 - Preview: `python3 -m http.server 8000 -d dist` → http://localhost:8000
-- Tests: `python3 -m unittest discover -s tests -v`
+- Tests: `python3 -m unittest discover -s tests -v` (needs `pip install playwright` and Google Chrome; before a release use `REQUIRE_BROWSER=1` so browser tests cannot be skipped)
+- Release build: `SITE_URL=https://<subdomain> python3 build.py --release`
 
 ## Conventions
 - Semantic HTML5: header/nav/main/footer, one h1 per page, buttons are `<button>`, links are `<a>`.
 - No visible text inside templates: every string comes from the JSON files (also alt texts, aria-labels, titles, meta descriptions).
 - Kazakh text uses real Kazakh letters (ә ғ қ ң ө ұ ү һ і), never Latin look-alikes.
 - CSS: one file, CSS variables, mobile-first, no frameworks, contrast WCAG AA, visible :focus-visible.
-- JS: small, no libraries, site must work with JS disabled (language links are plain links).
+- JS: small, no libraries, site must work with JS disabled (language links are plain links). Verified locally; on InfinityFree the host's anti-bot check may require JS (D-04).
 - External links: `target="_blank" rel="noopener noreferrer"`.
 - No secrets, FTP passwords or personal data (phone, email, address, student ID, grades) anywhere in the repo.
 

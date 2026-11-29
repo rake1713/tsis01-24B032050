@@ -41,7 +41,11 @@ PAGES = ["index", "education", "projects", "activities", "plans", "contact"]
 SITE_URL = os.environ.get("SITE_URL", "").strip().rstrip("/")
 
 # Main font file to preload per language (Kazakh and Russian need Cyrillic).
-FONT_PRELOAD = {"kk": "inter-cyrillic.woff2", "ru": "inter-cyrillic.woff2", "en": "inter-latin.woff2"}
+FONT_PRELOAD = {
+    "kk": ["inter-cyrillic.woff2", "inter-cyrillic-ext.woff2"],  # ә ғ қ ң ө ү һ are in cyrillic-ext
+    "ru": ["inter-cyrillic.woff2"],
+    "en": ["inter-latin.woff2"],
+}
 
 PLACEHOLDER = re.compile(r"\{\{\s*(.*?)\s*\}\}")
 PARTIAL = re.compile(r"\{\{>\s*([\w-]+)\s*\}\}")
@@ -182,7 +186,7 @@ def render_lang_switch(lang, page, content):
         items.append(
             f'<a href="{page_path(other, page)}" hreflang="{other}" lang="{other}" '
             f'data-lang="{other}" title="{name}"{current}>'
-            f'<span aria-hidden="true">{short}</span><span class="visually-hidden">{name}</span></a>'
+            f'{short}<span class="visually-hidden"> ({name})</span></a>'
         )
     return "\n      ".join(items)
 
@@ -213,7 +217,7 @@ def render_project(p, t):
         parts.append(f'<p class="project-note">{esc(p["note"])}</p>')
     parts.append(
         f'<p class="tech"><span class="visually-hidden">{esc(t["tech_label"])}: </span>'
-        + "".join(f"<span>{esc(x.strip())}</span>" for x in p["tech"].split(","))
+        + '<span class="visually-hidden">, </span>'.join(f"<span>{esc(x.strip())}</span>" for x in p["tech"].split(","))
         + "</p>"
     )
     if p["link"]:
@@ -339,7 +343,9 @@ def page_values(lang, page, content, lists, version):
         "head_links": canonical_link(lang, page) + "\n" + hreflang_links(page),
         "lang_switch": render_lang_switch(lang, page, content),
         "asset_v": version,
-        "font_preload": FONT_PRELOAD[lang],
+        "font_preload": "\n".join(
+            f'<link rel="preload" href="/assets/fonts/{f}" as="font" type="font/woff2" crossorigin>'
+            for f in FONT_PRELOAD[lang]),
     })
     for p in PAGES:
         raw[f"url_{p}"] = page_path(lang, p)
@@ -395,9 +401,9 @@ ErrorDocument 404 /404.html
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
-  # Enable after HTTPS is confirmed to work on the live site:
-  # Header always set Strict-Transport-Security "max-age=31536000"
-  # Header always set Content-Security-Policy "default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; base-uri 'self'; form-action 'none'; frame-ancestors 'self'"
+  Header always set Content-Security-Policy "default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'self'"
+  # HSTS is deliberately off: the free certificate is managed by the host and a
+  # long HSTS max-age would lock visitors out if it ever lapses (review F8)."
 </IfModule>
 
 # Caching: CSS/JS are versioned with ?v=<hash>, so they can be cached long
@@ -478,6 +484,9 @@ def build():
 
 
 def main():
+    if "--release" in sys.argv and not SITE_URL:
+        print("BUILD FAILED: --release needs SITE_URL=https://<subdomain>", file=sys.stderr)
+        sys.exit(1)
     try:
         build()
     except BuildError as exc:

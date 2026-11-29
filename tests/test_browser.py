@@ -12,6 +12,7 @@ import http.server
 import socket
 import subprocess
 import sys
+import os
 import threading
 import time
 import unittest
@@ -82,6 +83,9 @@ class ErrorDocumentHandler(http.server.SimpleHTTPRequestHandler):
 
 def setUpModule():
     if sync_playwright is None:
+        # review F6: before a release run with REQUIRE_BROWSER=1 so this cannot be skipped silently
+        if os.environ.get("REQUIRE_BROWSER") == "1":
+            raise RuntimeError("REQUIRE_BROWSER=1 but playwright is not installed")
         raise unittest.SkipTest("playwright is not installed")
     result = subprocess.run([sys.executable, str(ROOT / "build.py")], capture_output=True, text=True)
     if result.returncode != 0:
@@ -464,6 +468,16 @@ class ContentTest(BrowserCase):
 # --------------------------------------------------------------- TC-15 weight, motion
 
 class PerformanceTest(BrowserCase):
+    def test_tc15d_content_visible_if_reveal_js_fails(self):
+        """review F2: if reveal.js does not load, no content may stay hidden."""
+        page = self.new_page()
+        page.route("**/reveal.js*", lambda route: route.abort())
+        page.goto(self.url("/ru/projects.html"), wait_until="load")
+        page.wait_for_timeout(300)
+        opacities = page.evaluate("[...document.querySelectorAll('.reveal')].map(e => getComputedStyle(e).opacity)")
+        self.assertTrue(opacities)
+        self.assertEqual(set(opacities), {"1"})
+
     def test_tc15_page_weight_under_limit(self):
         limit = 1.5 * 1024 * 1024
         for lang, name in all_language_pages():

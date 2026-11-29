@@ -72,7 +72,7 @@ class BuildTest(unittest.TestCase):
             for page in PAGES:
                 html = read(f"{lang}/{page}.html")
                 self.assertRegex(html, r'<script src="/assets/menu\.js\?v=\w+"></script>', f"{lang}/{page}")
-                self.assertRegex(html, r'<script src="/assets/reveal\.js\?v=\w+" defer></script>', f"{lang}/{page}")
+                self.assertRegex(html, r'<script src="/assets/reveal\.js\?v=\w+"></script>', f"{lang}/{page}")
         menu = (DIST / "assets/menu.js").read_text(encoding="utf-8")
         reveal = (DIST / "assets/reveal.js").read_text(encoding="utf-8")
         self.assertNotIn("IntersectionObserver", menu)
@@ -83,6 +83,68 @@ class BuildTest(unittest.TestCase):
         ht = (DIST / ".htaccess").read_text(encoding="utf-8")
         self.assertIn("ErrorDocument 404 /404.html", ht)
         self.assertIn("R=301", ht)
+        # review F9: check the real rules, not only two substrings
+        self.assertIn("RewriteCond %{HTTPS} off", ht)
+        self.assertIn("RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]", ht)
+        for header in ("X-Content-Type-Options", "X-Frame-Options", "Referrer-Policy",
+                       "Permissions-Policy", "Content-Security-Policy"):
+            self.assertRegex(ht, rf"(?m)^\s+Header always set {header} ", header)
+        self.assertIn("object-src 'none'", ht)
+        self.assertNotRegex(ht, r"(?m)^\s+Header always set Strict-Transport-Security")
+
+    def test_kazakh_pages_preload_cyrillic_ext(self):
+        """review F11: Kazakh letters live in the cyrillic-ext font file."""
+        html = (DIST / "kk/index.html").read_text(encoding="utf-8")
+        self.assertIn('href="/assets/fonts/inter-cyrillic-ext.woff2"', html)
+        self.assertIn('href="/assets/fonts/inter-cyrillic.woff2"', html)
+
+    def test_lang_switch_visible_label_in_name(self):
+        """review F5: visible ҚАЗ/РУС/ENG text is part of the accessible name."""
+        html = (DIST / "ru/index.html").read_text(encoding="utf-8")
+        self.assertIn('ҚАЗ<span class="visually-hidden"> (Қазақша)</span></a>', html)
+        self.assertNotIn('class="brand" href="/ru/" aria-label', html)
+
+
+class GuardTest(unittest.TestCase):
+    """review F7: the build guards must really stop the build."""
+
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, str(ROOT))
+        import build
+        cls.b = build
+
+    def content(self):
+        return self.b.load_content()
+
+    def test_missing_key_in_one_language(self):
+        c = self.content()
+        del c["ru"]["nav_plans"]
+        with self.assertRaisesRegex(self.b.BuildError, "nav_plans"):
+            self.b.validate_keys(c)
+
+    def test_list_length_differs(self):
+        c = self.content()
+        c["kk"]["subjects"].pop()
+        with self.assertRaises(self.b.BuildError):
+            self.b.validate_keys(c)
+
+    def test_unknown_placeholder(self):
+        with self.assertRaises(self.b.BuildError):
+            self.b.fill("<p>{{no_such_key}}</p>", {}, {}, self.content(), "test")
+
+    def test_http_project_link_rejected(self):
+        t = self.content()["en"]
+        p = dict(t["projects"][0], link="http://example.org", link_label="x")
+        with self.assertRaisesRegex(self.b.BuildError, "https"):
+            self.b.render_project(p, t)
+
+    def test_release_needs_site_url(self):
+        env = {k: v for k, v in __import__("os").environ.items() if k != "SITE_URL"}
+        r = subprocess.run([sys.executable, str(ROOT / "build.py"), "--release"],
+                           capture_output=True, text=True, env=env)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("SITE_URL", r.stderr)
 
 
 if __name__ == "__main__":

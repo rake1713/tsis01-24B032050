@@ -41,7 +41,7 @@ The build stops with an error if a key is missing in any language, a list has a 
 
 ## Deployment to InfinityFree
 
-1. Run `python3 -m unittest discover -s tests -v` (this also builds `dist/`). Optionally rebuild with `SITE_URL=https://<your-subdomain> python3 build.py`.
+1. Run `REQUIRE_BROWSER=1 python3 -m unittest discover -s tests -v` (needs `pip install playwright` and Google Chrome), then build the release with `SITE_URL=https://<your-subdomain> python3 build.py --release` (fails without SITE_URL, so canonical/hreflang URLs are always absolute).
 2. In the InfinityFree control panel open the account, check that the free SSL certificate for the subdomain is issued and active.
 3. Connect by FTP (for example FileZilla) with the FTP host, user and password from the control panel. Never save these in the repository.
 4. Open the `htdocs` folder on the server, delete the default `index2.html` if it is there.

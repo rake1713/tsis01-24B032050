@@ -1,11 +1,14 @@
 /* reveal.js: the small fade-in of .reveal items when they scroll into view.
-   CSS hides .reveal items only under html.js (set by menu.js) and only when
+   CSS hides .reveal items only under html.reveal-ready (set below) and only when
    prefers-reduced-motion allows motion. This script adds "is-visible":
    at once for every item if motion is reduced or IntersectionObserver is
    missing, otherwise when the item enters the viewport.
    Without JS nothing is hidden, so all content stays visible. */
 (function () {
   "use strict";
+  // Only this file hides .reveal items (CSS: html.reveal-ready .reveal), so if
+  // reveal.js fails to load, nothing is hidden (review F2).
+  document.documentElement.classList.add("reveal-ready");
 
   function setupReveal() {
     var items = document.querySelectorAll(".reveal");
