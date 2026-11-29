@@ -34,7 +34,6 @@ ASSET_DIR = SRC / "assets"
 DIST = ROOT / "dist"
 
 LANGS = ["kk", "ru", "en"]
-DEFAULT_LANG = "kk"
 PAGES = ["index", "education", "projects", "activities", "plans", "contact"]
 
 # Public base URL of the deployed site, e.g. https://name.example.com
@@ -66,16 +65,23 @@ ICONS = {
 
 
 class BuildError(Exception):
-    pass
+    """A problem in the sources. main() prints it and exits with code 1."""
 
 
 def esc(value):
+    """HTML-escape a value for text and attribute positions."""
     return html.escape(str(value), quote=True)
 
 
 # ---------------------------------------------------------------- content
 
+# Keys that every language must have and that must not be empty
+# (they become <title> and <meta name="description">).
+REQUIRED_KEYS = ("name",) + tuple(f"{p}_title" for p in PAGES) + tuple(f"{p}_desc" for p in PAGES)
+
+
 def load_content():
+    """Read src/content/<lang>.json for every language into {lang: dict}."""
     content = {}
     for lang in LANGS:
         path = CONTENT_DIR / f"{lang}.json"
@@ -114,13 +120,14 @@ def shape_errors(ref, other, path, ref_lang, lang):
     return errors
 
 
-def check_content(content):
+def validate_keys(content):
+    """Stop the build if the languages differ in shape or a required key is empty."""
     ref_lang = LANGS[0]
     errors = []
     for lang in LANGS[1:]:
         errors += shape_errors(content[ref_lang], content[lang], "", ref_lang, lang)
     for lang in LANGS:
-        for key in ("name",) + tuple(f"{p}_title" for p in PAGES) + tuple(f"{p}_desc" for p in PAGES):
+        for key in REQUIRED_KEYS:
             if not str(content[lang].get(key, "")).strip():
                 errors.append(f"{lang}: key '{key}' is required and must not be empty")
     if errors:
@@ -130,15 +137,17 @@ def check_content(content):
 # ---------------------------------------------------------------- urls
 
 def page_path(lang, page):
+    """Root-absolute URL of a page: /kk/ for Home, /kk/projects.html otherwise."""
     return f"/{lang}/" if page == "index" else f"/{lang}/{page}.html"
 
 
 def absolute(path):
+    """Prefix a root-absolute path with SITE_URL (no-op when SITE_URL is empty)."""
     return f"{SITE_URL}{path}"
 
 
-def head_links(page):
-    """canonical (for language pages) + hreflang alternates + x-default."""
+def hreflang_links(page):
+    """hreflang alternates of a page in every language + x-default (the root page)."""
     lines = []
     for lang in LANGS:
         lines.append(f'<link rel="alternate" hreflang="{lang}" href="{esc(absolute(page_path(lang, page)))}">')
@@ -146,14 +155,29 @@ def head_links(page):
     return "\n".join(lines)
 
 
+def canonical_link(lang, page):
+    """<link rel="canonical"> of one language page."""
+    return f'<link rel="canonical" href="{esc(absolute(page_path(lang, page)))}">'
+
+
 # ---------------------------------------------------------------- lists
 
+def html_list(tag, css_class, items, indent):
+    """Wrap ready <li> strings in <ul>/<ol>, one item per line.
+
+    indent is the indentation of the closing tag inside the template;
+    items get two more spaces.
+    """
+    inner = "\n" + indent + "  "
+    return f'<{tag} class="{css_class}">{inner}' + inner.join(items) + f"\n{indent}</{tag}>"
+
+
 def render_lang_switch(lang, page, content):
+    """Links to the same page in every language; the current one is marked."""
     items = []
     for other in LANGS:
-        t = content[other]
         short = esc(content[lang][f"lang_{other}_short"])
-        name = esc(t[f"lang_{other}_name"])
+        name = esc(content[other][f"lang_{other}_name"])
         current = ' aria-current="true"' if other == lang else ""
         items.append(
             f'<a href="{page_path(other, page)}" hreflang="{other}" lang="{other}" '
@@ -164,67 +188,82 @@ def render_lang_switch(lang, page, content):
 
 
 def render_subjects(t):
-    rows = []
-    for s in t["subjects"]:
-        rows.append(f'<li class="subject reveal"><h3>{esc(s["name"])}</h3><p>{esc(s["desc"])}</p></li>')
-    return '<ul class="subjects">\n      ' + "\n      ".join(rows) + "\n    </ul>"
+    """Education page: completed subjects."""
+    rows = [f'<li class="subject reveal"><h3>{esc(s["name"])}</h3><p>{esc(s["desc"])}</p></li>'
+            for s in t["subjects"]]
+    return html_list("ul", "subjects", rows, "    ")
 
 
 def render_work(t):
-    rows = []
-    for w in t["work"]:
-        rows.append(
-            '<li class="work-item reveal">'
-            f'<h3>{esc(w["org"])} <span class="work-role">· {esc(w["role"])}</span></h3>'
-            f'<p class="work-period">{esc(w["period"])}</p>'
-            f'<p>{esc(w["text"])}</p></li>'
+    """Activities page: work and extracurricular items."""
+    rows = [
+        '<li class="work-item reveal">'
+        f'<h3>{esc(w["org"])} <span class="work-role">· {esc(w["role"])}</span></h3>'
+        f'<p class="work-period">{esc(w["period"])}</p>'
+        f'<p>{esc(w["text"])}</p></li>'
+        for w in t["work"]
+    ]
+    return html_list("ul", "work-list", rows, "    ")
+
+
+def render_project(p, t):
+    """One project card. An optional link must be https and opens in a new tab."""
+    parts = [f'<h3>{esc(p["name"])}</h3>', f'<p>{esc(p["desc"])}</p>']
+    if p["note"]:
+        parts.append(f'<p class="project-note">{esc(p["note"])}</p>')
+    parts.append(
+        f'<p class="tech"><span class="visually-hidden">{esc(t["tech_label"])}: </span>'
+        + "".join(f"<span>{esc(x.strip())}</span>" for x in p["tech"].split(","))
+        + "</p>"
+    )
+    if p["link"]:
+        if not p["link"].startswith("https://"):
+            raise BuildError(f"project link must use https: {p['link']}")
+        parts.append(
+            f'<p class="project-link"><a href="{esc(p["link"])}" target="_blank" rel="noopener noreferrer">'
+            f'{esc(p["link_label"])} {ICONS["icon_external"]}'
+            f'<span class="visually-hidden"> {esc(t["new_tab_hint"])}</span></a></p>'
         )
-    return '<ul class="work-list">\n      ' + "\n      ".join(rows) + "\n    </ul>"
+    return '<li class="card project reveal">' + "".join(parts) + "</li>"
 
 
 def render_projects(t):
-    cards = []
-    for p in t["projects"]:
-        parts = [f'<h3>{esc(p["name"])}</h3>', f'<p>{esc(p["desc"])}</p>']
-        if p["note"]:
-            parts.append(f'<p class="project-note">{esc(p["note"])}</p>')
-        parts.append(
-            f'<p class="tech"><span class="visually-hidden">{esc(t["tech_label"])}: </span>'
-            + "".join(f"<span>{esc(x.strip())}</span>" for x in p["tech"].split(","))
-            + "</p>"
-        )
-        if p["link"]:
-            if not p["link"].startswith("https://"):
-                raise BuildError(f"project link must use https: {p['link']}")
-            parts.append(
-                f'<p class="project-link"><a href="{esc(p["link"])}" target="_blank" rel="noopener noreferrer">'
-                f'{esc(p["link_label"])} {ICONS["icon_external"]}'
-                f'<span class="visually-hidden"> {esc(t["new_tab_hint"])}</span></a></p>'
-            )
-        cards.append('<li class="card project reveal">' + "".join(parts) + "</li>")
-    return '<ul class="cards cards-3 projects">\n      ' + "\n      ".join(cards) + "\n    </ul>"
+    """Projects page: grid of project cards."""
+    return html_list("ul", "cards cards-3 projects", [render_project(p, t) for p in t["projects"]], "    ")
 
 
 def render_plans(t):
-    rows = []
-    for p in t["plans"]:
-        rows.append(
-            '<li class="timeline-item reveal">'
-            f'<p class="timeline-period">{esc(p["period"])}</p>'
-            f'<h2>{esc(p["title"])}</h2>'
-            f'<p>{esc(p["text"])}</p></li>'
-        )
-    return '<ol class="timeline">\n    ' + "\n    ".join(rows) + "\n  </ol>"
+    """Plans page: timeline."""
+    rows = [
+        '<li class="timeline-item reveal">'
+        f'<p class="timeline-period">{esc(p["period"])}</p>'
+        f'<h2>{esc(p["title"])}</h2>'
+        f'<p>{esc(p["text"])}</p></li>'
+        for p in t["plans"]
+    ]
+    return html_list("ol", "timeline", rows, "  ")
 
 
 def render_privacy(t):
-    return '<ul class="privacy-list">\n      ' + "\n      ".join(
-        f"<li>{esc(x)}</li>" for x in t["privacy_items"]) + "\n    </ul>"
+    """Contact page: privacy statement items."""
+    return html_list("ul", "privacy-list", [f"<li>{esc(x)}</li>" for x in t["privacy_items"]], "    ")
+
+
+def render_lists(t):
+    """All generated lists of one language, by placeholder name."""
+    return {
+        "subjects_list": render_subjects(t),
+        "work_list": render_work(t),
+        "projects_list": render_projects(t),
+        "plans_list": render_plans(t),
+        "privacy_list": render_privacy(t),
+    }
 
 
 # ---------------------------------------------------------------- templates
 
 def read_template(name):
+    """Read src/templates/<name> and insert its {{> partial}} includes."""
     path = TEMPLATE_DIR / name
     if not path.exists():
         raise BuildError(f"template not found: {path.relative_to(ROOT)}")
@@ -240,21 +279,23 @@ def read_template(name):
 
 
 def fill(template, raw, text, content, where):
-    """Replace placeholders. raw values are inserted as is, text values are escaped."""
+    """Replace placeholders.
+
+    {{lang:key}} -> escaped text from that language, {{key}} -> raw[key] as is
+    (ready HTML made by this script) or the escaped text[key]. Any missing value
+    or leftover braces stop the build.
+    """
     missing = []
 
     def repl(match):
         key = match.group(1)
         if ":" in key:
-            lang, _, sub = key.partition(":")
-            value = content.get(lang, {}).get(sub)
-            if not isinstance(value, str):
-                missing.append(key)
-                return match.group(0)
-            return esc(value)
-        if key in raw:
+            lang, _, key_in_lang = key.partition(":")
+            value = content.get(lang, {}).get(key_in_lang)
+        elif key in raw:
             return raw[key]
-        value = text.get(key)
+        else:
+            value = text.get(key)
         if not isinstance(value, str):
             missing.append(key)
             return match.group(0)
@@ -270,6 +311,7 @@ def fill(template, raw, text, content, where):
 
 
 def check_output(html_text, where):
+    """Rules every page must follow: one <h1>, safe rel on target=_blank links."""
     count = len(re.findall(r"<h1[\s>]", html_text))
     if count != 1:
         raise BuildError(f"{where}: expected exactly one <h1>, found {count}")
@@ -278,13 +320,57 @@ def check_output(html_text, where):
             raise BuildError(f"{where}: external link without rel=\"noopener noreferrer\": {tag}")
 
 
+def render_page(template_name, raw, text, content, where):
+    """Fill one template and check the result."""
+    out = fill(read_template(template_name), raw, text, content, where)
+    check_output(out, where)
+    return out
+
+
+def page_values(lang, page, content, lists, version):
+    """Ready-made (not escaped again) values for one language page."""
+    t = content[lang]
+    raw = dict(ICONS)
+    raw.update(lists)
+    raw.update({
+        "lang": lang,
+        "title_full": esc(f"{t[page + '_title']} – {t['name']}"),
+        "meta_desc": esc(t[page + "_desc"]),
+        "head_links": canonical_link(lang, page) + "\n" + hreflang_links(page),
+        "lang_switch": render_lang_switch(lang, page, content),
+        "asset_v": version,
+        "font_preload": FONT_PRELOAD[lang],
+    })
+    for p in PAGES:
+        raw[f"url_{p}"] = page_path(lang, p)
+        raw[f"cur_{p}"] = ' aria-current="page"' if p == page else ""
+    return raw
+
+
+# ---------------------------------------------------------------- output
+
 def asset_version():
+    """Short hash of all asset files, used as ?v= so browsers reload changed CSS/JS."""
     digest = hashlib.sha1()
     for path in sorted(ASSET_DIR.rglob("*")):
         if path.is_file():
             digest.update(path.relative_to(ASSET_DIR).as_posix().encode())
             digest.update(path.read_bytes())
     return digest.hexdigest()[:10]
+
+
+def write_file(rel, data):
+    """Write a UTF-8 text file into dist/, creating folders as needed."""
+    path = DIST / rel
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(data, encoding="utf-8")
+
+
+def clean_dist():
+    """Start from an empty dist/ so no old files are uploaded."""
+    if DIST.exists():
+        shutil.rmtree(DIST)
+    DIST.mkdir()
 
 
 HTACCESS = """\
@@ -328,77 +414,65 @@ ErrorDocument 404 /404.html
 """
 
 
+def write_htaccess():
+    """Apache rules for InfinityFree: HTTPS redirect, 404 page, headers, caching."""
+    write_file(".htaccess", HTACCESS)
+
+
+def copy_assets():
+    """Copy src/assets/ to dist/assets/ (CSS, JS, image, fonts)."""
+    shutil.copytree(ASSET_DIR, DIST / "assets", ignore=shutil.ignore_patterns(".DS_Store"))
+
+
 # ---------------------------------------------------------------- build
 
-def build():
-    content = load_content()
-    check_content(content)
-    version = asset_version()
+def build_language_pages(content, version):
+    """Render the 6 pages in each language. Returns {path in dist/: html}.
 
-    if DIST.exists():
-        shutil.rmtree(DIST)
-    DIST.mkdir()
-    written = []
-
-    def write(rel, data):
-        path = DIST / rel
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(data, encoding="utf-8")
-        written.append(rel)
-
+    Also stops the build if two pages would get the same <title>.
+    """
+    pages = {}
     titles = {}
     for lang in LANGS:
-        t = content[lang]
-        lists = {
-            "subjects_list": render_subjects(t),
-            "work_list": render_work(t),
-            "projects_list": render_projects(t),
-            "plans_list": render_plans(t),
-            "privacy_list": render_privacy(t),
-        }
+        lists = render_lists(content[lang])
         for page in PAGES:
-            raw = dict(ICONS)
-            raw.update(lists)
-            raw.update({
-                "lang": lang,
-                "title_full": esc(f"{t[page + '_title']} – {t['name']}"),
-                "meta_desc": esc(t[page + "_desc"]),
-                "head_links": f'<link rel="canonical" href="{esc(absolute(page_path(lang, page)))}">\n'
-                              + head_links(page),
-                "lang_switch": render_lang_switch(lang, page, content),
-                "asset_v": version,
-                "font_preload": FONT_PRELOAD[lang],
-            })
-            for p in PAGES:
-                raw[f"url_{p}"] = page_path(lang, p)
-                raw[f"cur_{p}"] = ' aria-current="page"' if p == page else ""
             where = f"{lang}/{page}.html"
-            out = fill(read_template(f"{page}.html"), raw, t, content, where)
-            check_output(out, where)
+            raw = page_values(lang, page, content, lists, version)
+            out = render_page(f"{page}.html", raw, content[lang], content, where)
             title = re.search(r"<title>(.*?)</title>", out).group(1)
             if title in titles:
                 raise BuildError(f"{where}: title '{title}' is the same as in {titles[title]}")
             titles[title] = where
-            write(f"{lang}/{page}.html", out)
+            pages[where] = out
+    return pages
 
-    common = dict(ICONS)
-    common["asset_v"] = version
 
-    root_raw = dict(common)
-    root_raw["head_links"] = head_links("index")
-    out = fill(read_template("root.html"), root_raw, {}, content, "index.html")
-    check_output(out, "index.html")
-    write("index.html", out)
+def build_root_and_404(content, version):
+    """Render the language picker (/index.html) and the error page (/404.html)."""
+    common = dict(ICONS, asset_v=version)
+    root_raw = dict(common, head_links=hreflang_links("index"))
+    return {
+        "index.html": render_page("root.html", root_raw, {}, content, "index.html"),
+        "404.html": render_page("404.html", common, {}, content, "404.html"),
+    }
 
-    out = fill(read_template("404.html"), common, {}, content, "404.html")
-    check_output(out, "404.html")
-    write("404.html", out)
 
-    write(".htaccess", HTACCESS)
+def build():
+    """Validate sources, render every page, then write dist/."""
+    content = load_content()
+    validate_keys(content)
+    version = asset_version()
+    clean_dist()
 
-    shutil.copytree(ASSET_DIR, DIST / "assets", ignore=shutil.ignore_patterns(".DS_Store"))
+    pages = build_language_pages(content, version)
+    pages.update(build_root_and_404(content, version))
+    for rel, out in pages.items():
+        write_file(rel, out)
+    write_htaccess()
+    copy_assets()
 
-    print(f"Built {len(written)} files into {DIST.relative_to(ROOT)}/ (assets version {version})")
+    written = len(pages) + 1  # + .htaccess; assets are not counted
+    print(f"Built {written} files into {DIST.relative_to(ROOT)}/ (assets version {version})")
     if not SITE_URL:
         print("Note: SITE_URL is not set, canonical and hreflang URLs are root-relative.")
 

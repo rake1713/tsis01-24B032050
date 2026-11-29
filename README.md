@@ -11,7 +11,7 @@ src/templates/*.html          page templates with {{key}} placeholders
   404.html                    error page in three languages
   partials/header.html        <head>, site header, navigation, language switch
   partials/footer.html        footer with link to the privacy statement
-src/assets/                   style.css, lang.js, menu.js, img/, fonts/ (Inter)
+src/assets/                   style.css, lang.js, menu.js, reveal.js, img/, fonts/ (Inter)
 build.py                      build script, Python 3 standard library only
 tests/                        smoke tests (unittest)
 docs/                         requirements, design, privacy review, facts

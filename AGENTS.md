@@ -15,7 +15,7 @@ Out of scope: login, forms, database, analytics, CMS, paid services.
 src/content/{kk,ru,en}.json   all visible texts, same keys in every file
 src/templates/*.html          page templates with {{key}} placeholders
 src/templates/partials/       header.html, footer.html
-src/assets/                   style.css, lang.js, menu.js, img/, fonts/
+src/assets/                   style.css, lang.js, menu.js, reveal.js, img/, fonts/
 build.py                      builds dist/ (Python 3 stdlib only)
 tests/                        automated checks (python -m unittest)
 dist/                         build output, uploaded by FTP, not committed

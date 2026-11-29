@@ -6,7 +6,7 @@ flowchart TB
     C3["content/en.json"]
     TPL["templates/*.html<br/>(layout + {{keys}})"]
     PART["templates/partials<br/>header, footer"]
-    ASSETS["assets/<br/>style.css, lang.js, menu.js, avatar.jpg"]
+    ASSETS["assets/<br/>style.css, lang.js, menu.js, reveal.js, avatar.jpg"]
   end
   BUILD["build.py<br/>(Python stdlib only)<br/>- checks all keys exist in 3 languages<br/>- fills templates<br/>- writes 3 language folders"]
   subgraph Dist["dist/ (release, uploaded by FTP)"]

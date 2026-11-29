@@ -1,0 +1,29 @@
+/* reveal.js: the small fade-in of .reveal items when they scroll into view.
+   CSS hides .reveal items only under html.js (set by menu.js) and only when
+   prefers-reduced-motion allows motion. This script adds "is-visible":
+   at once for every item if motion is reduced or IntersectionObserver is
+   missing, otherwise when the item enters the viewport.
+   Without JS nothing is hidden, so all content stays visible. */
+(function () {
+  "use strict";
+
+  function setupReveal() {
+    var items = document.querySelectorAll(".reveal");
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || !("IntersectionObserver" in window)) {
+      for (var i = 0; i < items.length; i++) items[i].classList.add("is-visible");
+      return;
+    }
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: "0px 0px -40px 0px", threshold: 0.05 });
+    for (var j = 0; j < items.length; j++) observer.observe(items[j]);
+  }
+
+  document.addEventListener("DOMContentLoaded", setupReveal);
+})();

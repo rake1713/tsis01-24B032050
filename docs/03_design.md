@@ -13,7 +13,7 @@
 │   └── contact.html       Telegram, GitHub, privacy statement
 ├── 404.html               error page with links to Home in 3 languages (root-absolute /assets/ paths)
 ├── .htaccess              HTTPS redirect, ErrorDocument 404 /404.html, headers
-└── assets/                style.css, lang.js, menu.js, avatar.jpg, fonts
+└── assets/                style.css, lang.js, menu.js, reveal.js, avatar.jpg, fonts
 ```
 
 Every page is reachable from the header menu, so any page is 1 click from any other page (NFR-02).
@@ -80,11 +80,11 @@ Source and release are separate:
 
 - `src/content/{kk,ru,en}.json`: all texts, one file per language with the same keys
 - `src/templates/*.html`: page layout with `{{key}}` placeholders, plus `partials/header.html` and `partials/footer.html`
-- `src/assets/`: CSS, two small JS files, photo, font files
+- `src/assets/`: CSS, three small JS files (`menu.js` mobile menu, `reveal.js` fade-in on scroll, `lang.js` language memory), photo, font files
 - `build.py`: Python script (standard library only). For each language and each page it fills the template, sets `<html lang>`, `<title>`, meta description and `hreflang` links, then writes `dist/<lang>/<page>.html`. The script stops with an error if a key is missing in any language or a `{{key}}` remains unfilled.
 - `dist/`: the release that is uploaded to InfinityFree `htdocs` by FTP
 
-Navigation: the same header partial is on every page. The current page link gets `aria-current="page"`. On mobile the menu is hidden behind a button (`menu.js`), and without JS the menu stays visible.
+Navigation: the same header partial is on every page. The current page link gets `aria-current="page"`. On mobile the menu is hidden behind a button (`menu.js`), and without JS the menu stays visible. Cards and list items fade in when scrolled into view (`reveal.js`); without JS or with `prefers-reduced-motion: reduce` they are shown at once.
 
 Language switching: each page has links to the same page in the other two languages (for example `/ru/projects.html` → `/kk/projects.html`). `lang.js` only remembers the choice in localStorage, and on the root `/` it redirects to the saved language or to the browser language (mapping: navigator.language ru* → /ru/, en* → /en/, anything else → /kk/). Switching works even if JS is disabled, because the switch is a normal link.
 

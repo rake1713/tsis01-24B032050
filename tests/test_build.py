@@ -67,6 +67,18 @@ class BuildTest(unittest.TestCase):
             self.assertNotRegex(text, r"[\w.+-]+@[\w-]+\.[\w.]+", rel)        # email
             self.assertNotRegex(text, r"\+?\d[\d ()-]{9,}\d", rel)           # phone-like
 
+    def test_scripts_menu_and_reveal_are_separate(self):
+        for lang in LANGS:
+            for page in PAGES:
+                html = read(f"{lang}/{page}.html")
+                self.assertRegex(html, r'<script src="/assets/menu\.js\?v=\w+"></script>', f"{lang}/{page}")
+                self.assertRegex(html, r'<script src="/assets/reveal\.js\?v=\w+" defer></script>', f"{lang}/{page}")
+        menu = (DIST / "assets/menu.js").read_text(encoding="utf-8")
+        reveal = (DIST / "assets/reveal.js").read_text(encoding="utf-8")
+        self.assertNotIn("IntersectionObserver", menu)
+        self.assertIn("IntersectionObserver", reveal)
+        self.assertIn("prefers-reduced-motion: reduce", reveal)
+
     def test_htaccess(self):
         ht = (DIST / ".htaccess").read_text(encoding="utf-8")
         self.assertIn("ErrorDocument 404 /404.html", ht)
