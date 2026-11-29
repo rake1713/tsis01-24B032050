@@ -1,0 +1,42 @@
+{{> header}}
+<main id="main" class="wrap">
+  <section class="hero">
+    <div class="hero-photo">
+      <img src="/assets/img/avatar.jpg" width="480" height="552" alt="{{avatar_alt}}" fetchpriority="high">
+    </div>
+    <div class="hero-text">
+      <p class="eyebrow">{{home_status}}</p>
+      <h1>{{name}}</h1>
+      <p class="lead">{{home_intro_1}}</p>
+      <p>{{home_intro_2}}</p>
+      <h2 class="visually-hidden">{{facts_label}}</h2>
+      <dl class="facts">
+        <div><dt>{{fact_city_label}}</dt><dd>{{fact_city}}</dd></div>
+        <div><dt>{{fact_languages_label}}</dt><dd>{{fact_languages}}</dd></div>
+        <div><dt>{{fact_work_label}}</dt><dd>{{fact_work}}</dd></div>
+      </dl>
+      <p class="actions">
+        <a class="button" href="{{url_projects}}">{{home_cta_projects}} {{icon_arrow}}</a>
+        <a class="button button-ghost" href="{{url_contact}}">{{home_cta_contact}}</a>
+      </p>
+    </div>
+  </section>
+  <section class="section" aria-labelledby="sections-heading">
+    <h2 id="sections-heading">{{home_sections_heading}}</h2>
+    <ul class="cards cards-3">
+      <li class="card reveal">
+        <h3><a class="card-link" href="{{url_education}}">{{nav_education}} {{icon_arrow}}</a></h3>
+        <p>{{card_education_text}}</p>
+      </li>
+      <li class="card reveal">
+        <h3><a class="card-link" href="{{url_projects}}">{{nav_projects}} {{icon_arrow}}</a></h3>
+        <p>{{card_projects_text}}</p>
+      </li>
+      <li class="card reveal">
+        <h3><a class="card-link" href="{{url_plans}}">{{nav_plans}} {{icon_arrow}}</a></h3>
+        <p>{{card_plans_text}}</p>
+      </li>
+    </ul>
+  </section>
+</main>
+{{> footer}}
