@@ -20,7 +20,6 @@
   "lang_ru_name": "Русский",
   "lang_en_name": "English",
   "new_tab_hint": "(opens in a new tab)",
-
   "index_title": "Home",
   "index_desc": "Personal website of Ramazan Tanirbergen, a third-year Information Systems student at KBTU in Almaty and a Python developer.",
   "education_title": "Education",
@@ -33,7 +32,6 @@
   "plans_desc": "Study and career plans of Ramazan Tanirbergen for the short, middle and long term.",
   "contact_title": "Contact",
   "contact_desc": "How to contact Ramazan Tanirbergen: Telegram and GitHub. Privacy statement of this website.",
-
   "home_status": "3rd-year student, Information Systems, KBTU",
   "home_intro_1": "Hi, I am Ramazan. I study Information Systems at Kazakh-British Technical University in Almaty. I am originally from Shymkent.",
   "home_intro_2": "Since October 2026 I have been working as a developer at Novaro. Since 2022 I have also been doing freelance work in Python: Telegram bots, parsers and small REST APIs.",
@@ -51,7 +49,6 @@
   "card_education_text": "KBTU, my major, my school in Shymkent and the subjects I have completed.",
   "card_projects_text": "My work at Novaro, freelance work and seven of my projects.",
   "card_plans_text": "What I want to learn and where I want to work in the next years.",
-
   "edu_intro": "Where I study now, where I studied before and which courses I have already finished.",
   "edu_university_heading": "University",
   "edu_university_name": "Kazakh-British Technical University (KBTU), Almaty",
@@ -66,41 +63,137 @@
   "edu_subjects_heading": "Completed subjects",
   "edu_subjects_intro": "Courses I have finished at KBTU, with one sentence about what each course covers.",
   "subjects": [
-    {"name": "Algorithms and Data Structures", "desc": "Basic data structures such as arrays, lists, stacks, trees and graphs, and how to choose and analyse algorithms that work with them."},
-    {"name": "Programming Principles 1", "desc": "The first programming course: variables, conditions, loops, functions and solving simple problems in code."},
-    {"name": "Programming Principles 2", "desc": "The continuation of the first course with larger programs: working with files and modules and building small applications."},
-    {"name": "Object-Oriented Programming", "desc": "Classes and objects, inheritance, polymorphism and encapsulation, and how to build a program out of objects."},
-    {"name": "Calculus 1", "desc": "Limits, derivatives and their use for studying functions."},
-    {"name": "Calculus 2", "desc": "Integrals, series and the basics of functions of several variables."},
-    {"name": "Information and Communication Technologies (ICT)", "desc": "An overview of computers, networks, the internet, office software and the basics of information security."},
-    {"name": "Linear Algebra", "desc": "Vectors, matrices, determinants and systems of linear equations."},
-    {"name": "Discrete Mathematics", "desc": "Logic, sets, combinatorics and graphs, the mathematical base of computer science."},
-    {"name": "Sociology", "desc": "How society, social groups and institutions work and how they are studied."},
-    {"name": "Databases", "desc": "The relational model, SQL queries, table design and normalization."},
-    {"name": "Statistics", "desc": "Collecting and describing data, probability distributions and simple statistical tests."},
-    {"name": "Computer Architecture", "desc": "How a computer works inside: processor, memory, instructions and how data is represented."}
+    {
+      "name": "Algorithms and Data Structures",
+      "desc": "Basic data structures such as arrays, lists, stacks, trees and graphs, and how to choose and analyse algorithms that work with them."
+    },
+    {
+      "name": "Programming Principles 1",
+      "desc": "The first programming course: variables, conditions, loops, functions and solving simple problems in code."
+    },
+    {
+      "name": "Programming Principles 2",
+      "desc": "The continuation of the first course with larger programs: working with files and modules and building small applications."
+    },
+    {
+      "name": "Object-Oriented Programming",
+      "desc": "Classes and objects, inheritance, polymorphism and encapsulation, and how to build a program out of objects."
+    },
+    {
+      "name": "Calculus 1",
+      "desc": "Limits, derivatives and their use for studying functions."
+    },
+    {
+      "name": "Calculus 2",
+      "desc": "Integrals, series and the basics of functions of several variables."
+    },
+    {
+      "name": "Information and Communication Technologies (ICT)",
+      "desc": "An overview of computers, networks, the internet, office software and the basics of information security."
+    },
+    {
+      "name": "Linear Algebra",
+      "desc": "Vectors, matrices, determinants and systems of linear equations."
+    },
+    {
+      "name": "Discrete Mathematics",
+      "desc": "Logic, sets, combinatorics and graphs, the mathematical base of computer science."
+    },
+    {
+      "name": "Sociology",
+      "desc": "How society, social groups and institutions work and how they are studied."
+    },
+    {
+      "name": "Databases",
+      "desc": "The relational model, SQL queries, table design and normalization."
+    },
+    {
+      "name": "Statistics",
+      "desc": "Collecting and describing data, probability distributions and simple statistical tests."
+    },
+    {
+      "name": "Computer Architecture",
+      "desc": "How a computer works inside: processor, memory, instructions and how data is represented."
+    }
   ],
-
   "projects_intro": "What I do at work and what I build on my own. I do not publish client names or private links.",
   "work_heading": "Work",
   "work": [
-    {"org": "Novaro", "role": "Developer", "period": "since October 2026", "text": "I work on a CRM with an AI assistant for a sales team and on Telegram bots for company leadership that answer questions about sales data. The bots have read-only access to the database."},
-    {"org": "Freelance", "role": "Python developer", "period": "since 2022", "text": "I make Telegram bots, parsers and small REST APIs for clients."}
+    {
+      "org": "Novaro",
+      "role": "Developer",
+      "period": "since October 2026",
+      "text": "I work on a CRM with an AI assistant for a sales team and on Telegram bots for company leadership that answer questions about sales data. The bots have read-only access to the database."
+    },
+    {
+      "org": "Freelance",
+      "role": "Python developer",
+      "period": "since 2022",
+      "text": "I make Telegram bots, parsers and small REST APIs for clients."
+    }
   ],
   "personal_heading": "My projects",
   "tech_label": "Technologies",
   "projects": [
-    {"name": "Genius", "desc": "A web app to control an AI coding agent on my server from my phone. It shows a live log of the agent's actions, asks for my approval before dangerous actions, keeps projects isolated from each other and accepts voice input.", "tech": "Python, aiohttp, WebSocket, SQLite, React", "note": "", "link": "", "link_label": ""},
-    {"name": "Aqyl", "desc": "A multi-user web chat with Claude. Answers are streamed via SSE, the assistant can use tools (web search, running code, documents), API keys are stored encrypted and there are tests for security.", "tech": "Python, FastAPI, SQLite, React", "note": "The server is turned off now.", "link": "", "link_label": ""},
-    {"name": "Driving theory exam preparation platform", "desc": "A website and an Android app in Russian, Kazakh and English with an exam mode, statistics, an admin panel and content protection.", "tech": "TypeScript, Next.js, PostgreSQL, Kotlin", "note": "", "link": "", "link_label": ""},
-    {"name": "Taxi driver shift diary (rake-diary)", "desc": "An app for tracking trips, income and commission during a shift.", "tech": "FastAPI, SQLite, Flutter, pytest, GitHub Actions", "note": "", "link": "https://github.com/rake1713/rake-diary", "link_label": "Repository on GitHub"},
-    {"name": "Telegram bot for KBTU students", "desc": "Shows attendance, GPA and schedule and warns about possible retakes. It gets data from the university portal with Playwright and stores login details encrypted. Students use it.", "tech": "Python, aiogram 3, Playwright, SQLite", "note": "", "link": "", "link_label": ""},
-    {"name": "Public procurement parser bot", "desc": "A Telegram bot that finds lots without applications on goszakup.gov.kz for a chosen region and sends the result as an Excel file.", "tech": "Python, aiogram 3, aiohttp, BeautifulSoup, pandas", "note": "", "link": "", "link_label": ""},
-    {"name": "Crypto trading bot (testnet only)", "desc": "Grid, DCA and indicator-based strategies with backtests and Telegram notifications. It runs only on a test network, with no real money.", "tech": "Python, ccxt, pandas", "note": "", "link": "", "link_label": ""}
+    {
+      "name": "Genius",
+      "desc": "A web app to control an AI coding agent on my server from my phone. It shows a live log of the agent's actions, asks for my approval before dangerous actions, keeps projects isolated from each other and accepts voice input.",
+      "tech": "Python, aiohttp, WebSocket, SQLite, React",
+      "note": "",
+      "link": "",
+      "link_label": ""
+    },
+    {
+      "name": "Aqyl",
+      "desc": "A multi-user web chat with Claude. Answers are streamed via SSE, the assistant can use tools (web search, running code, documents), API keys are stored encrypted and there are tests for security.",
+      "tech": "Python, FastAPI, SQLite, React",
+      "note": "The server is turned off now.",
+      "link": "",
+      "link_label": ""
+    },
+    {
+      "name": "Driving theory exam preparation platform",
+      "desc": "A website and an Android app in Russian, Kazakh and English with an exam mode, statistics, an admin panel and content protection.",
+      "tech": "TypeScript, Next.js, PostgreSQL, Kotlin",
+      "note": "",
+      "link": "",
+      "link_label": ""
+    },
+    {
+      "name": "Taxi driver shift diary (rake-diary)",
+      "desc": "An app for tracking trips, income and commission during a shift.",
+      "tech": "FastAPI, SQLite, Flutter, pytest, GitHub Actions",
+      "note": "",
+      "link": "https://github.com/rake1713/rake-diary",
+      "link_label": "Repository on GitHub"
+    },
+    {
+      "name": "Telegram bot for KBTU students",
+      "desc": "Shows attendance, GPA and schedule and warns about possible retakes. It gets data from the university portal with Playwright and stores login details encrypted. Students use it.",
+      "tech": "Python, aiogram 3, Playwright, SQLite",
+      "note": "",
+      "link": "",
+      "link_label": ""
+    },
+    {
+      "name": "Public procurement parser bot",
+      "desc": "A Telegram bot that finds lots without applications on goszakup.gov.kz for a chosen region and sends the result as an Excel file.",
+      "tech": "Python, aiogram 3, aiohttp, BeautifulSoup, pandas",
+      "note": "",
+      "link": "",
+      "link_label": ""
+    },
+    {
+      "name": "Crypto trading bot (testnet only)",
+      "desc": "Grid, DCA and indicator-based strategies with backtests and Telegram notifications. It runs only on a test network, with no real money.",
+      "tech": "Python, ccxt, pandas",
+      "note": "",
+      "link": "",
+      "link_label": ""
+    }
   ],
   "github_profile_text": "More of my public code is on GitHub:",
   "github_profile_link": "github.com/rake1713",
-
   "activities_intro": "What I do outside of lectures, and an honest answer about achievements.",
   "hobbies_heading": "Hobbies",
   "hobbies_text": "I like building things: bots, automation, small systems and servers. I run my own Linux server (VPS) and deploy my projects there myself.",
@@ -108,15 +201,25 @@
   "achievements_text": "I do not have awards or certificates yet. What I count as results so far are real projects that people use: the Telegram bot for KBTU students and my work projects at Novaro.",
   "extra_heading": "Extracurricular activities",
   "extra_text": "I am not a member of any clubs and I do not volunteer at the moment. My free time goes to self-study and personal projects.",
-
   "plans_intro": "Where I want to be in the next few years.",
   "plans": [
-    {"period": "2026–2027", "title": "Short term", "text": "Grow as a Python backend developer, learn backend fundamentals more deeply (databases, testing, system design) and improve my English to B1–B2."},
-    {"period": "2027–2028", "title": "Middle term", "text": "Specialize in backend development with AI/LLM integration (agents, tools, RAG) and finish my bachelor's degree at KBTU in 2028 with a strong diploma project."},
-    {"period": "Later", "title": "Long term", "text": "Work as a backend or AI engineer in a product team, and maybe do a master's degree later."}
+    {
+      "period": "2026–2027",
+      "title": "Short term",
+      "text": "Grow as a Python backend developer, learn backend fundamentals more deeply (databases, testing, system design) and improve my English to B1–B2."
+    },
+    {
+      "period": "2027–2028",
+      "title": "Middle term",
+      "text": "Specialize in backend development with AI/LLM integration (agents, tools, RAG) and finish my bachelor's degree at KBTU in 2028 with a strong diploma project."
+    },
+    {
+      "period": "Later",
+      "title": "Long term",
+      "text": "Work as a backend or AI engineer in a product team, and maybe do a master's degree later."
+    }
   ],
   "plans_note": "I wrote these plans with the help of AI and checked and approved them myself.",
-
   "contact_intro": "The easiest way to reach me is Telegram. My public code is on GitHub.",
   "telegram_label": "Telegram",
   "telegram_text": "Write to me with a question or an internship offer.",
@@ -134,16 +237,13 @@
     "The hosting provider (InfinityFree) may set its own security cookie to protect the site from bots. I do not set or read this cookie.",
     "I do not publish my phone number, email or home address on this site."
   ],
-
   "footer_copyright": "© 2026 Ramazan Tanirbergen",
   "footer_privacy": "Privacy statement",
   "footer_made": "Built with HTML, CSS and JavaScript",
-
   "e404_title": "Page not found",
   "e404_desc": "This page does not exist on the website of Ramazan Tanirbergen.",
   "e404_text": "The page you are looking for does not exist. It may have been removed, or the address has a typo.",
   "e404_home": "Back to Home",
-
   "root_title": "Choose a language",
   "root_desc": "Personal website of Ramazan Tanirbergen in Kazakh, Russian and English.",
   "root_text": "Choose the language of the website."

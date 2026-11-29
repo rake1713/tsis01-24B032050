@@ -306,10 +306,7 @@ a:hover { color: var(--accent-hover); text-decoration-thickness: 2px; }
 .hero-photo img {
   position: relative;
   width: 100%;
-  /* the photo file has a dark strip at the bottom: crop it */
-  aspect-ratio: 480 / 486;
-  object-fit: cover;
-  object-position: top;
+  height: auto;
   border-radius: var(--radius);
   box-shadow: var(--shadow);
 }
