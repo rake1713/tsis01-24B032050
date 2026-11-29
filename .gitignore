@@ -3,3 +3,4 @@ dist/
 *.pdf
 .env
 ftp.txt
+__pycache__/
