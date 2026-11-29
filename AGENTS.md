@@ -37,7 +37,7 @@ docs/                         requirements, design, diagrams, test evidence
 - No secrets, FTP passwords or personal data (phone, email, address, student ID, grades) anywhere in the repo.
 
 ## Acceptance criteria to keep green
-AC-01..AC-11 in `docs/01_requirements.md`. Before finishing any change: build, run tests, check no missing keys.
+AC-01..AC-12 in `docs/01_requirements.md`. Before finishing any change: build, run tests, check no missing keys.
 
 ## Do not
 - Invent facts, awards, numbers or skills that are not in `docs/facts.md`.
