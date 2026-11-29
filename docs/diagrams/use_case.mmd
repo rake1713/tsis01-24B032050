@@ -1,0 +1,24 @@
+%% Use-case style diagram (Mermaid flowchart): actors and what they can do on the site
+flowchart LR
+  V([Visitor])
+  T([Teacher])
+  R([Recruiter])
+  O([Owner / developer])
+  subgraph Site["Personal website (static, KK / RU / EN)"]
+    UC1((Choose language))
+    UC2((Read introduction))
+    UC3((View education and subjects))
+    UC4((View projects))
+    UC5((View activities and plans))
+    UC6((Open contact links))
+    UC7((Read privacy statement))
+  end
+  subgraph Host["InfinityFree hosting"]
+    UC8((Upload release via FTP))
+  end
+  V --> UC1 & UC2 & UC6 & UC7
+  T --> UC3 & UC5
+  R --> UC4 & UC6
+  T -. generalizes .-> V
+  R -. generalizes .-> V
+  O --> UC8

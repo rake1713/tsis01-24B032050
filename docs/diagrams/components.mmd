@@ -1,0 +1,24 @@
+%% Component diagram: how source files become the deployed site
+flowchart TB
+  subgraph Source["src/ (repository)"]
+    C1["content/kk.json"]
+    C2["content/ru.json"]
+    C3["content/en.json"]
+    TPL["templates/*.html<br/>(layout + {{keys}})"]
+    PART["templates/partials<br/>header, footer"]
+    ASSETS["assets/<br/>style.css, lang.js, menu.js, avatar.jpg"]
+  end
+  BUILD["build.py<br/>(Python stdlib only)<br/>- checks all keys exist in 3 languages<br/>- fills templates<br/>- writes 3 language folders"]
+  subgraph Dist["dist/ (release, uploaded by FTP)"]
+    ROOT["index.html (language chooser)<br/>404.html, .htaccess"]
+    KK["kk/*.html (lang=kk)"]
+    RU["ru/*.html (lang=ru)"]
+    EN["en/*.html (lang=en)"]
+    A2["assets/"]
+  end
+  HOST["InfinityFree<br/>Apache + free SSL"]
+  C1 & C2 & C3 --> BUILD
+  TPL & PART --> BUILD
+  ASSETS --> BUILD
+  BUILD --> ROOT & KK & RU & EN & A2
+  Dist -->|FTP upload| HOST

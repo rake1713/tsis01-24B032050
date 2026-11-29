@@ -1,0 +1,22 @@
+%% Sequence: visitor switches language on the Projects page
+sequenceDiagram
+  actor U as Visitor
+  participant B as Browser
+  participant JS as lang.js
+  participant S as InfinityFree server (HTTPS)
+  U->>B: opens https://<subdomain>/
+  B->>S: GET /
+  S-->>B: index.html (language chooser)
+  B->>JS: run on load
+  JS->>JS: read localStorage "lang" or navigator.language
+  JS->>B: redirect to /ru/
+  B->>S: GET /ru/index.html
+  S-->>B: page with lang="ru", Russian title and meta
+  U->>B: clicks "Projects"
+  B->>S: GET /ru/projects.html
+  S-->>B: Russian Projects page
+  U->>B: clicks "ҚАЗ" in header
+  B->>JS: click handler
+  JS->>JS: localStorage.lang = "kk"
+  B->>S: GET /kk/projects.html (same page, other language)
+  S-->>B: page with lang="kk", Kazakh title and meta
