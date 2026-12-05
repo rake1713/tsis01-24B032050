@@ -1,7 +1,7 @@
 # T1. Requirements baseline and Agile plan
 
 Project: personal website of Ramazan Tanirbergen (KBTU student)
-Status: DRAFT for Checkpoint #01
+Status: final (v1.0)
 
 ## Target audience
 
@@ -128,10 +128,13 @@ Iteration 2 (quality): tests, agentic review, accessibility and translation fixe
 
 ## Checkpoint log
 
-| Checkpoint | Date | Teacher feedback | What changed |
+The teacher did not hold separate checkpoint reviews for this TSIS and gave no feedback before submission, so there is no teacher feedback to record. Instead, at the end of every step I checked my work against the brief myself (full list: `docs/05_brief_checklist.md`). What changed after each self-check:
+
+| Step | Date | What I checked | What changed after it |
 |---|---|---|---|
-| #01 Requirements | TODO | TODO (student fills) | TODO |
-| #02 Design | TODO | TODO | TODO |
-| #03 Prototype | TODO | TODO | TODO |
-| #04 Quality | TODO | TODO | TODO |
-| #05 Launch | TODO | TODO | TODO |
+| Requirements | 29.11.2026 | T1 list: audience, scope, ≥8 FR, ≥6 NFR, ≥6 user stories with Given/When/Then, backlog, iterations | AI plan review (exchange 1): added NFR-09, AC-12, HTTPS redirect, privacy statement content, decision D-04 |
+| Design | 29.11.2026 | T3 list: sitemap, wireframes, 2 diagrams in Mermaid, ≥2 decisions with trade-offs | Added storage approach and licence list (Inter OFL, own photo) |
+| Prototype | 29.11.2026 | Required website content list, privacy rules (no phone, address, grades, documents) | Fixed photo crop, city wording, Russian word for "Activities", subject names |
+| Quality | 29.11.2026 | T6 list: ≥12 tests, traceability, security; T7 agentic review | Fixed DEF-01 (print), applied review findings F2, F5–F14, rejected/corrected the rest with reasons |
+| Launch | 30.11.2026 | T8 list: InfinityFree, HTTPS, every language and page on the live URL | Added favicon, exact text about the host cookie, removed the note about AI on the Plans page |
+| Polish | 05.12.2026 | "Animations are encouraged"; my own opinion of the first design | Redesign from 3 drafts (variant C), logo from 3 drafts, removed the KBTU student bot project, new hover animations; all tests and live checks re-run |
