@@ -438,7 +438,7 @@ a:hover { color: var(--accent-text); }
   will-change: transform;
 }
 .mq-word { padding-inline: .2em; }
-.mq-dim { color: color-mix(in srgb, var(--ink) 22%, transparent); }
+.mq-dim { color: var(--muted); }  /* decorative, but still 3:1+ for large text */
 .mq-star { color: var(--accent); padding-inline: .2em; font-size: .7em; }
 
 /* ---------- Home: index of sections ---------- */

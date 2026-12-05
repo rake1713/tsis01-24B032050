@@ -25,16 +25,16 @@ Build under test: `python3 build.py` from the current `src/` (local `dist/`); li
 
 First run (AI exchange 3): 25/25. Added later: TC-15c (DEF-01, exchange 4), one script-separation check (exchange 5), TC-15d and 7 build checks after the agentic review (exchange 6).
 
-Lighthouse 12.2.1 (CLI, headless Chrome) on the live site, Home page of each language. Reports: `evidence/lighthouse/*.report.html`.
+Lighthouse 12.2.1 (CLI, headless Chrome) on the live site, Home page of each language, after the redesign (05.12.2026, "Kinetic" design with motion.js). The run on 29.11.2026 with the first design gave 98–100 as well. Reports: `evidence/lighthouse/*.report.html`.
 
 | Page | Mode | Performance | Accessibility | Best Practices | SEO | LCP |
 |---|---|---|---|---|---|---|
-| /kk/ | mobile | 99 | 100 | 100 | 100 | 2.1 s |
+| /kk/ | mobile | 98 | 100 | 100 | 100 | 2.3 s |
 | /kk/ | desktop | 100 | 100 | 100 | 100 | 0.6 s |
-| /ru/ | mobile | 99 | 100 | 100 | 100 | 2.0 s |
+| /ru/ | mobile | 97 | 100 | 100 | 100 | 2.5 s |
 | /ru/ | desktop | 100 | 100 | 100 | 100 | 0.6 s |
-| /en/ | mobile | 98 | 100 | 100 | 100 | 2.2 s |
-| /en/ | desktop | 100 | 100 | 100 | 100 | 0.6 s |
+| /en/ | mobile | 99 | 100 | 100 | 100 | 2.0 s |
+| /en/ | desktop | 100 | 100 | 100 | 100 | 0.5 s |
 
 The numbers include the host's anti-bot step (first request returns a JS page that sets the cookie `__test` and reloads with `?i=1`), Lighthouse lists it as a redirect of about 0.2–0.8 s. The first live run gave Best Practices 96 because of a console error: `/favicon.ico` returned 404 (DEF-03, fixed).
 
@@ -87,7 +87,7 @@ Automated cases are in `tests/test_browser.py`; the method name starts with the 
 | TC-15d | review F2 | Block `reveal.js` (network abort), open `/ru/projects.html` | All `.reveal` elements visible (opacity 1) | As expected | Pass |
 | TC-15b | NFR-03 (prefers-reduced-motion) | Context with `reduced_motion="reduce"`; open `/en/education.html` | All `.reveal` elements fully visible (opacity 1) without animation, `scroll-behavior` is `auto` | As expected | Pass |
 | TC-16 | AC-03, AC-04, AC-07, FR-04..FR-06, FR-09 | In all 3 languages open Education, Projects, Contact | Education: university and school blocks, major, subjects each with name and description. Projects: each card has name, description, at least one technology. Contact: Telegram (`https://t.me/`) and GitHub links, no `tel:`/`mailto:`, no form fields, `#privacy` visible | As expected | Pass |
-| TC-17 | NFR-09, AC-06 | Live site in Playwright WebKit 26 (Safari engine): desktop 1366 px and iPhone 13 emulation; all 18 pages; on iPhone open the menu and switch kk → ru on Projects | `lang` = folder, one h1, no horizontal scroll, Inter loaded; switch opens the same page in Russian | As expected on 36 page loads, switch → `/ru/projects.html`. A real iPhone is still worth one look by the owner | Pass (engine) |
+| TC-17 | NFR-09, AC-06 | Live site in Playwright WebKit 26 (Safari engine): desktop 1366 px and iPhone 13 emulation; all 18 pages; on iPhone open the menu and switch kk → ru on Projects | `lang` = folder, one h1, no horizontal scroll, Inter loaded; switch opens the same page in Russian | As expected on 36 page loads, switch → `/ru/projects.html`. A real iPhone is still worth one look by the owner | Pass (engine; re-run after the redesign 05.12.2026) |
 | TC-18 | NFR-09 | Live site in Playwright Firefox (desktop 1366 px): all 18 pages, language switch | Same checks as TC-17 | As expected | Pass |
 | TC-19 | NFR-09, AC-06 | Manual: Chrome on a real Android phone, 360–412 px | No horizontal scroll, menu button works, text readable | Not run | Pending |
 | TC-20 | NFR-05, AC-11 | Manual: on the deployed InfinityFree URL open `http://…` and an unknown URL like `https://…/ru/a/b/c`; check certificate | 301 to HTTPS, valid certificate, real `.htaccess` ErrorDocument shows the custom 404 page with working CSS | `http://ramazan.page.gd/en/contact.html` → 301 to the https URL (curl with the host cookie). Certificate: ZeroSSL ECC DV, CN `page.gd`, valid 19.11.2026–17.02.2027. `/ru/a/b/c` and `/no-such-page.html` → status 404, title "Бет табылмады – …", CSS applied (body font Inter). No HSTS header (as decided, review F8). Screenshot `live_desktop_404_deep.png` | Pass |
@@ -104,6 +104,7 @@ No defects were found by the automated tests in the first run (exchange 3): all 
 
 Two test assertions were corrected during development because the test itself was wrong, not the site:
 - TC-10 first counted every `<header>` element; inner pages correctly use `<header class="page-head">` inside `main` (valid HTML5), so the check now counts only the page header (`body > header`).
+- TC-14 checked the font of the `h1` node; after the redesign the hero name is split into one `<span>` per word for the load animation, and Chrome reports fonts only for the node's own text, so the check now targets the surname span (it holds ә and і). The rule itself (only Inter) did not change.
 - TC-14 first required the letter һ in the Kazakh texts; it is a rare letter and missing from the content is not an error, so it is checked through the rendering probe instead.
 
 Defects found later by manual check:
@@ -113,6 +114,8 @@ Defects found later by manual check:
 | DEF-01 | Content below the first screen is invisible when the page is printed or saved as PDF (reveal elements keep opacity 0) | manual check of a full-page screenshot, then measured opacity in print media | `transition: none` in the print rule of style.css (AI exchange 4), regression test TC-15c | fixed, 26/26 tests passed at that point |
 | DEF-02 | Avatar photo had a dark strip at the bottom | manual review of the first AI version | the image was cropped with padding outside the photo; re-cropped the file, removed the CSS workaround | fixed |
 | DEF-03 | Browser console error on the live site: `/favicon.ico` 404 (Lighthouse Best Practices 96) | first Lighthouse run on the live URL | added `src/favicon.ico` (copied to the site root by build.py), check in test_build | fixed, Best Practices 100 |
+| DEF-05 | After the redesign Lighthouse Accessibility 96: the light "dim" words of the running line had contrast 1.8:1 (decorative, aria-hidden, but still checked) | Lighthouse on the live URL, 05.12.2026 | dim words use the muted text colour (over 3:1 for large text) | fixed, Accessibility 100 |
+| DEF-06 | After the redesign the orange cursor follower appeared on a phone emulation after a click | screenshot of the open mobile menu | the follower and magnetic buttons react only to `pointerType == "mouse"`; on a touch device (`pointer: coarse`) the element is not created at all (checked with Pixel 7 emulation) | fixed |
 | DEF-04 | Privacy statement said only that the host "may" set a cookie; on the live site the host always runs a JS check and sets `__test` for 6 hours (review F4) | curl and browser cookies on the live site | privacy text in kk/ru/en now names the cookie, its purpose and 6 hours | fixed |
 
 Observations (not site defects, for the owner to decide):

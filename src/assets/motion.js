@@ -79,12 +79,14 @@
     cursor.setAttribute("aria-hidden", "true");
     document.body.appendChild(cursor);
     window.addEventListener("pointermove", function (e) {
+      if (e.pointerType !== "mouse") return; // touch and pen: no follower
       mouseX = e.clientX; mouseY = e.clientY;
       if (curX < -50) { curX = mouseX; curY = mouseY; }
       cursor.classList.add("is-on");
     }, { passive: true });
     document.addEventListener("pointerleave", function () { cursor.classList.remove("is-on"); });
     document.addEventListener("pointerover", function (e) {
+      if (e.pointerType && e.pointerType !== "mouse") return;
       var hit = e.target.closest && e.target.closest("a, button");
       cursor.classList.toggle("is-big", !!hit);
     });
@@ -96,6 +98,7 @@
     Array.prototype.forEach.call(document.querySelectorAll(".magnetic, .lang-switch a, .menu-toggle"), function (el) {
       var m = { el: el, x: 0, y: 0, tx: 0, ty: 0 };
       el.addEventListener("pointermove", function (e) {
+        if (e.pointerType !== "mouse") return;
         var r = el.getBoundingClientRect();
         m.tx = (e.clientX - r.left - r.width / 2) * 0.28;
         m.ty = (e.clientY - r.top - r.height / 2) * 0.38;

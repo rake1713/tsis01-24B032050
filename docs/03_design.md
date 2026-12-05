@@ -80,7 +80,7 @@ Source and release are separate:
 
 - `src/content/{kk,ru,en}.json`: all texts, one file per language with the same keys
 - `src/templates/*.html`: page layout with `{{key}}` placeholders, plus `partials/header.html` and `partials/footer.html`
-- `src/assets/`: CSS, three small JS files (`menu.js` mobile menu, `reveal.js` fade-in on scroll, `lang.js` language memory), photo, font files
+- `src/assets/`: CSS, four small JS files (`menu.js` mobile menu, `reveal.js` fade-in on scroll, `lang.js` language memory, `motion.js` decorative motion), photo, font files
 - `build.py`: Python script (standard library only). For each language and each page it fills the template, sets `<html lang>`, `<title>`, meta description and `hreflang` links, then writes `dist/<lang>/<page>.html`. The script stops with an error if a key is missing in any language or a `{{key}}` remains unfilled.
 - `dist/`: the release that is uploaded to InfinityFree `htdocs` by FTP
 
@@ -105,6 +105,12 @@ D-02. Plain HTML/CSS/JS without a framework (no React, no Tailwind).
 D-03. Contact through Telegram and GitHub links instead of a contact form.
 - Plus: no visitor data stored, no PHP, no database, no spam and injection risks, privacy statement is simple.
 - Minus: a visitor needs a Telegram account to write to me. Acceptable for a student portfolio.
+
+D-05. Redesign on 05.12.2026: "Kinetic" style chosen from three drafts (`design-drafts/a-hud.html`, `b-aurora.html`, `c-kinetic.html`; I picked C).
+- Look: warm paper, black ink, one orange accent, very large type, sections as a numbered index list, dark theme from the system setting.
+- Motion (`motion.js`, one requestAnimationFrame loop, only transform/opacity): smooth wheel scrolling, reading progress line, running line whose speed and slant follow the scroll velocity, rotating text ring around the photo, cursor follower and magnetic buttons for a mouse, cross-page view transitions in CSS.
+- Plus: the site feels modern and smooth, still no library and no CDN (CSP stays `script-src 'self'`).
+- Minus: more code to test; smooth wheel scrolling changes the native feel. Mitigation: everything is off with prefers-reduced-motion, on touch screens, without JS; the HTML structure and all tests stayed the same, Lighthouse 97–100.
 
 D-04. Automated checks run on local dist/, live checks in a real browser.
 - Reason: InfinityFree free plan can add a JS/cookie anti-bot check in front of the site, so curl, link checkers and non-JS clients may get a check page instead of the site.
