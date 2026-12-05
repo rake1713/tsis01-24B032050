@@ -429,7 +429,7 @@ a:hover { color: var(--accent-text); }
 }
 .mq-word { padding-inline: .2em; }
 .mq-dim { color: var(--muted); }  /* decorative, but still 3:1+ for large text */
-.mq-star { color: var(--accent); padding-inline: .2em; font-size: .7em; }
+.mq-star { flex: none; width: .26em; height: .26em; margin-inline: .3em; border-radius: 50%; background: var(--accent); }
 
 /* ---------- Home: index of sections ---------- */
 .section { padding-block: var(--space-4) var(--space-5); }
@@ -610,24 +610,6 @@ a:hover { color: var(--accent-text); }
 .footer-inner a { color: var(--ink); font-weight: 650; }
 .center-page .footer-inner { justify-content: center; }
 
-/* Cursor follower (created by motion.js only for a fine pointer) */
-.cursor {
-  position: fixed;
-  left: 0; top: 0;
-  z-index: 80;
-  width: 2.6rem;
-  height: 2.6rem;
-  margin: -1.3rem 0 0 -1.3rem;
-  border-radius: 50%;
-  background: var(--accent);
-  pointer-events: none;
-  opacity: 0;
-  transform: translate3d(-100px, -100px, 0) scale(.3);
-  mix-blend-mode: multiply;
-  will-change: transform;
-}
-@media (prefers-color-scheme: dark) { .cursor { mix-blend-mode: screen; } }
-
 /* ---------- Motion (only with JS and when motion is allowed) ---------- */
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
@@ -662,9 +644,6 @@ a:hover { color: var(--accent-text); }
   }
   .reveal-ready .reveal.is-visible { opacity: 1; transform: none; }
 
-  .cursor { transition: opacity .3s, width .35s var(--ease-out), height .35s var(--ease-out), margin .35s var(--ease-out); }
-  .cursor.is-on { opacity: 1; }
-  .cursor.is-big { width: 5rem; height: 5rem; margin: -2.5rem 0 0 -2.5rem; opacity: .45; }
 }
 
 @keyframes rise { from { transform: translate3d(0, 105%, 0) rotate(3deg); } to { transform: none; } }
@@ -675,9 +654,6 @@ a:hover { color: var(--accent-text); }
 @keyframes vt-out { to { opacity: 0; transform: translate3d(0, -24px, 0); } }
 @keyframes vt-in { from { opacity: 0; transform: translate3d(0, 36px, 0); } }
 
-@media (prefers-reduced-motion: reduce) {
-  .cursor { display: none; }
-}
 
 /* ---------- Larger screens ---------- */
 @media (min-width: 600px) {
@@ -740,3 +716,184 @@ a:hover { color: var(--accent-text); }
 
 /* The page head already draws a line; the block right after it does not need its own */
 .page-head + .cards, .page-head + .edu-grid, .page-head + .stack, .page-head + .timeline { border-top: 0; }
+
+/* =====================================================================
+   Hover layer. Only for a mouse/trackpad (hover + fine pointer) and only
+   when motion is allowed. Everything moves with transform/opacity.
+   Classes .roll/.ch, .glow and .cursor are added by motion.js; without
+   JS the plain CSS hovers below still work.
+   ===================================================================== */
+.cursor { display: none; }
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :root { --spring: cubic-bezier(.34, 1.56, .64, 1); }
+
+  /* --- letter roll: each letter slides up, its copy comes from below --- */
+  .word { display: inline-block; white-space: nowrap; }
+  .ch {
+    position: relative;
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    padding-bottom: .12em;
+    margin-bottom: -.12em;
+  }
+  .ch > span, .ch::after {
+    display: inline-block;
+    transition: transform .55s var(--ease-inout);
+    transition-delay: calc(var(--i, 0) * 16ms);
+  }
+  .ch::after {
+    content: attr(data-ch) / "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform: translate3d(0, 115%, 0);
+  }
+  .roll-host:hover .ch > span, .roll-host:focus-visible .ch > span { transform: translate3d(0, -115%, 0); }
+  .roll-host:hover .ch::after, .roll-host:focus-visible .ch::after { transform: none; }
+  .index-list .ch::after { color: var(--accent); }
+
+  /* --- custom cursor: dot, ring over links, big orange disc over rows --- */
+  .cursor {
+    display: block;
+    position: fixed;
+    left: 0; top: 0;
+    z-index: 90;
+    width: 0; height: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .3s;
+  }
+  .cursor.is-on { opacity: 1; }
+  .cursor-stretch { position: absolute; left: 0; top: 0; }
+  .cursor-ring {
+    position: absolute;
+    left: -2.2rem; top: -2.2rem;
+    width: 4.4rem; height: 4.4rem;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 1.5px solid transparent;
+    transform: scale(.16);
+    transition: transform .5s var(--ease-out), background-color .3s, border-color .3s;
+  }
+  .cursor.is-link .cursor-ring { transform: scale(.85); background: transparent; border-color: var(--ink); }
+  .cursor.is-view .cursor-ring { transform: scale(1.45); background: var(--accent); }
+  .cursor.is-down .cursor-ring { transform: scale(.6); }
+  .cursor.is-view.is-down .cursor-ring { transform: scale(1.2); }
+  .cursor-arrow {
+    position: absolute;
+    left: -.9rem; top: -.9rem;
+    width: 1.8rem; height: 1.8rem;
+    color: #0d0d0d;
+    opacity: 0;
+    transform: rotate(-90deg) scale(.4);
+    transition: opacity .3s, transform .5s var(--spring);
+  }
+  .cursor.is-view .cursor-arrow { opacity: 1; transform: rotate(-45deg) scale(1); }
+
+  /* --- buttons: orange disc grows from the point where the mouse came in --- */
+  .button::before {
+    inset: auto;
+    left: var(--x, 50%);
+    top: var(--y, 50%);
+    width: 260%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    translate: -50% -50%;
+    transform: scale(0);
+    transition: transform .7s var(--ease-out);
+  }
+  .button:hover::before { transform: scale(1); }
+  .button:active { scale: .96; }
+  .button { transition: color .4s var(--ease-inout), border-color .4s var(--ease-inout), scale .2s; }
+  .button:hover .icon { transform: translate3d(5px, -1px, 0) rotate(-45deg); }
+
+  /* --- header --- */
+  .brand-text { transition: letter-spacing .6s var(--ease-out); }
+  .lang-switch a { transition: background-color .3s var(--ease-out), color .3s var(--ease-out), transform .45s var(--spring); }
+  .lang-switch a:not([aria-current="true"]):hover { background: var(--accent); color: #0d0d0d; }
+
+  /* --- home: facts, marquee, photo --- */
+  .facts dd, .facts dt { transition: transform .6s var(--ease-out), color .3s; }
+  .facts div:hover dd { transform: translate3d(.5rem, 0, 0); }
+  .facts div:hover dt { color: var(--accent-text); transform: translate3d(.5rem, 0, 0); }
+  .mq-word { transition: color .3s, opacity .3s; }
+  .marquee:hover .mq-word { opacity: .35; }
+  .marquee .mq-word:hover { opacity: 1; color: var(--accent); }
+
+  /* --- home index: the ink fill comes from the side the mouse entered --- */
+  .index-list li[data-from="top"]::before { transform-origin: top; }
+  .index-list li[data-from="bottom"]::before { transform-origin: bottom; }
+  .ix-num, .ix-text { transition: color .45s var(--ease-inout), transform .7s var(--ease-out); }
+  .index-list li:hover .ix-num { transform: translate3d(0, -.6rem, 0) rotate(-8deg) scale(1.3); }
+  .index-list li:hover .ix-text { transform: translate3d(-.8rem, 0, 0); }
+  .index-list li:hover .icon { transform: rotate(-45deg) scale(1.5); }
+
+  /* --- cards: 3D tilt toward the mouse + soft orange light under it --- */
+  .cards, .hero-grid { perspective: 1400px; }
+  .project, .contact-cards .card { isolation: isolate; }
+  .glow {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .5s var(--ease-out);
+  }
+  .glow i {
+    position: absolute;
+    left: -11rem; top: -11rem;
+    width: 22rem; height: 22rem;
+    border-radius: 50%;
+    background: radial-gradient(circle, color-mix(in srgb, var(--accent) 34%, transparent) 0%, transparent 65%);
+  }
+  :hover > .glow { opacity: 1; }
+  .project h3, .contact-cards .card-heading { transition: transform .7s var(--ease-out); }
+  .project:hover h3, .contact-cards .card:hover .card-heading { transform: translate3d(.4rem, 0, 0); }
+  .card-heading .icon { transition: transform .8s var(--spring); }
+  .card:hover .card-heading .icon { transform: rotate(-20deg) scale(1.2); }
+
+  /* --- tech chips pop --- */
+  .tech span:not(.visually-hidden) { transition: transform .45s var(--spring), background-color .25s, border-color .25s, color .25s; }
+  .tech span:not(.visually-hidden):hover { transform: translate3d(0, -3px, 0) rotate(-5deg) scale(1.12); background: var(--accent); border-color: var(--accent); color: #0d0d0d; }
+
+  /* --- lists on inner pages --- */
+  .work-item h3, .work-role, .subject h3, .subject p, .stack .panel h2, .timeline-item h2, .panel-title {
+    transition: transform .7s var(--ease-out);
+  }
+  .work-item:hover h3, .subject:hover h3, .stack .panel:hover h2, .timeline-item:hover h2, .panel:hover .panel-title { transform: translate3d(.6rem, 0, 0); }
+  .work-item:hover .work-role, .subject:hover p { transform: translate3d(.3rem, 0, 0); }
+  .subject::before { transition: transform .6s var(--spring), color .3s; }
+  .subject:hover::before { transform: translate3d(.3rem, 0, 0) scale(1.35); color: var(--accent); }
+  .subject::after, .work-item::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: -1px;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform .7s var(--ease-inout);
+  }
+  .work-item { position: relative; }
+  .subject:hover::after, .work-item:hover::after { transform: scaleX(1); transform-origin: left; }
+  .timeline-item::before { display: inline-block; transition: transform .8s var(--spring), color .3s; transform-origin: left bottom; }
+  .timeline-item:hover::before { transform: rotate(-8deg) scale(1.12); color: var(--ink); }
+  .privacy-list li::before { transition: transform .5s var(--spring); }
+  .privacy-list li:hover::before { transform: scale(1.8); }
+
+  /* --- text links: underline wipes in from the left, out to the right --- */
+  .footer-inner a, .more a, .project-link a, .alt-lang a {
+    text-decoration: none;
+    background: linear-gradient(var(--accent), var(--accent)) no-repeat right bottom / 0 2px;
+    transition: background-size .55s var(--ease-inout), color .3s;
+  }
+  .footer-inner a:hover, .more a:hover, .project-link a:hover, .alt-lang a:hover { background-size: 100% 2px; background-position-x: left; }
+  .project-link a { border-bottom-color: transparent; }
+
+  /* --- photo: tilts with the mouse, the dot jumps --- */
+  .hero-photo:hover::after { transform: scale(1.6) translate3d(30%, -30%, 0); }
+  .hero-photo::after { transition: transform .8s var(--spring); }
+}

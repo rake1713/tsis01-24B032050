@@ -109,6 +109,7 @@ D-03. Contact through Telegram and GitHub links instead of a contact form.
 D-05. Redesign on 05.12.2026: "Kinetic" style chosen from three drafts (`design-drafts/a-hud.html`, `b-aurora.html`, `c-kinetic.html`; I picked C).
 - Look: warm paper, black ink, one orange accent, very large type, sections as a numbered index list, dark theme from the system setting.
 - Motion (`motion.js`, one requestAnimationFrame loop, only transform/opacity): smooth wheel scrolling, reading progress line, running line whose speed and slant follow the scroll velocity, rotating text ring around the photo, cursor follower and magnetic buttons for a mouse, cross-page view transitions in CSS.
+- Hover layer (05.12.2026, mouse only): letters of links and buttons roll up, the cursor turns into a ring over links and an orange disc with an arrow over the home index, buttons fill from the entry point, the home index fills from the entry side, project and contact cards tilt in 3D with a light under the mouse. Links keep their exact accessible name (aria-label, because Chrome would read split letters with spaces). The marquee separator is now a plain orange dot.
 - Plus: the site feels modern and smooth, still no library and no CDN (CSP stays `script-src 'self'`).
 - Minus: more code to test; smooth wheel scrolling changes the native feel. Mitigation: everything is off with prefers-reduced-motion, on touch screens, without JS; the HTML structure and all tests stayed the same, Lighthouse 97–100.
 

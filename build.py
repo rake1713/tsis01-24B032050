@@ -373,7 +373,7 @@ def render_marquee(t):
     """Home page running line. Decorative (aria-hidden), the words are shown twice
     so the CSS/JS loop can move by half of the width without a gap."""
     words = "".join(
-        f'<span class="mq-word{" mq-dim" if i % 2 else ""}">{esc(w)}</span><span class="mq-star">✺</span>'
+        f'<span class="mq-word{" mq-dim" if i % 2 else ""}">{esc(w)}</span><span class="mq-star"></span>'
         for i, w in enumerate(t["marquee"]))
     return f'<div class="marquee" aria-hidden="true"><div class="mq-track">{words}{words}</div></div>'
 
