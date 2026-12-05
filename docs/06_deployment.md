@@ -19,7 +19,7 @@ https://ramazan.page.gd (root page sends the visitor to `/kk/`, `/ru/` or `/en/`
 
 ## Launch date
 
-First launch: 30.11.2026. Final release (v1.0): 06.12.2026. Between them: redesign, logo, removal of one project, hover layer, fixes after the emulator walk-through, submission-guide markers.
+First launch: 29.11.2026 late evening (deploy commit 30.11.2026 00:29). Final release (v1.0): 06.12.2026. Between them: redesign, logo, removal of one project, hover layer, fixes after the emulator walk-through, submission-guide markers.
 
 ## Screenshots
 

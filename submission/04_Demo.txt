@@ -1,0 +1,10 @@
+URL: https://ramazan.page.gd
+Commit: v1.0
+Test credentials: not required (the site has no login)
+Known limitations:
+- Free InfinityFree hosting shows its own JavaScript check on the first visit and sets the cookie __test for 6 hours; without JavaScript a first-time visitor sees the host check page, and tools without JavaScript (curl, link checkers) see that page instead of the site.
+- The free host is sometimes slow on the first request after an upload.
+- The 404 page is one static page: Kazakh first, then Russian and English.
+- HSTS is not enabled because the free certificate is managed by the host.
+- Not checked: a native Kazakh speaker other than me (TC-22), a real Android phone (TC-19), a screen reader (TC-24).
+- No own domain, only the free subdomain ramazan.page.gd.

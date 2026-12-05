@@ -72,9 +72,9 @@ Inner pages use the same header and footer. Projects: grid of cards (3 columns d
 
 ## UML diagrams
 
-- `diagrams/use_case.mmd`: use-case diagram (actors Visitor, Teacher, Recruiter, Owner)
-- `diagrams/sequence_language.mmd`: sequence diagram of opening the site and switching language
-- `diagrams/components.mmd`: component diagram of source files, build script and deployed release
+- `docs/diagrams/use_case.mmd`: use-case diagram (actors Visitor, Teacher, Recruiter, Owner)
+- `docs/diagrams/sequence_language.mmd`: sequence diagram of opening the site and switching language
+- `docs/diagrams/components.mmd`: component diagram of source files, build script and deployed release
 
 ## Architecture and page structure
 
@@ -86,7 +86,7 @@ Source and release are separate:
 - `site-src/templates/*.html`: page layout with `{{key}}` placeholders, plus `partials/header.html` and `partials/footer.html`
 - `site-src/assets/`: CSS, four small JS files (`menu.js` mobile menu, `reveal.js` fade-in on scroll, `lang.js` language memory, `motion.js` decorative motion), photo, font files
 - `build.py`: Python script (standard library only). For each language and each page it fills the template, sets `<html lang>`, `<title>`, meta description and `hreflang` links, then writes `src/<lang>/<page>.html`. The script stops with an error if a key is missing in any language or a `{{key}}` remains unfilled.
-- `src/`: the release that is uploaded to InfinityFree `htdocs` (zip through the File Manager "Upload & Unzip"; FTP also possible)
+- `src/`: the release that is uploaded to InfinityFree `htdocs` (zip through the File Manager "Upload & Unzip")
 
 ## Navigation
 
