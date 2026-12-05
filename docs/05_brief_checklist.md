@@ -54,7 +54,7 @@ Status on 05.12.2026. "Done" means I checked it myself on the live site or in th
 | T5 | Translations reviewed by me | Done | `docs/02_content_privacy.md`; native-speaker check TC-22 waiting |
 | T6 | Traceability table AC → test → result | Done | `docs/04_testing.md` |
 | T6 | ≥12 tests incl. navigation, languages, responsive, links, forms, accessibility, browsers, errors, deployed site | Done | 25 test cases, 35 automated tests |
-| T6 | Manual user test with at least one other person | **Waiting** | TC-23, student sends the result |
+| T6 | Manual user test with at least one other person | Done | TC-23 (05.12.2026), 4 remarks fixed as DEF-07..DEF-10 |
 | T6 | Security: HTTPS, input validation, secrets, graceful failure, backup | Done | `docs/04_testing.md` security section |
 | T7 | ≥6 AI exchanges (planning, implementation, testing, debugging, refactoring, review), tool and model names | Done | `evidence/ai/01..06` |
 | T7 | Context engineering | Done | AGENTS.md, facts file, prompts with files and constraints |

@@ -28,7 +28,7 @@
           observer.unobserve(entry.target);
         }
       });
-    }, { rootMargin: "0px 0px -40px 0px", threshold: 0.05 });
+    }, { rootMargin: "0px", threshold: 0 }); // TC-23: show a block as soon as any part of it is on screen
     for (var j = 0; j < items.length; j++) observer.observe(items[j]);
   }
 

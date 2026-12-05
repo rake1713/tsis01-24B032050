@@ -361,7 +361,7 @@ def page_values(lang, page, content, lists, version):
         "name_rows": " ".join(
             f'<span class="row"><span>{esc(word)}</span></span>' for word in t["name"].split()),
         "marquee_html": render_marquee(t),
-        "page_num": f"({PAGES.index(page) + 1:02d})",
+        "page_num": f"({PAGES.index(page):02d})",  # same numbers as the index on Home (Home itself has none)
     })
     for p in PAGES:
         raw[f"url_{p}"] = page_path(lang, p)

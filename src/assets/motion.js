@@ -125,7 +125,7 @@
   }
 
   if (finePointer) {
-    each(".site-nav a, .lang-switch a, .button, .footer-inner a, .menu-toggle span", function (el) {
+    each(".site-nav a, .lang-switch a, .button, .footer-inner a", function (el) {
       splitLetters(el, el.classList.contains("button") || el.closest(".site-nav, .lang-switch, .footer-inner") ? el : el.parentElement);
     });
     each(".brand-text", function (el) { splitLetters(el, el.parentElement); });
