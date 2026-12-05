@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вариант C — Kinetic</title>
+<style>
+@font-face{font-family:Inter;src:url(../src/assets/fonts/inter-cyrillic.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-weight:100 900}
+@font-face{font-family:Inter;src:url(../src/assets/fonts/inter-cyrillic-ext.woff2) format("woff2");unicode-range:U+0460-052F;font-weight:100 900}
+@font-face{font-family:Inter;src:url(../src/assets/fonts/inter-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF;font-weight:100 900}
+:root{--bg:#efeee9;--ink:#0d0d0d;--muted:#5d5d58;--acc:#ff4b12;--line:#0d0d0d1f}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden;cursor:default}
+a{color:inherit;text-decoration:none}
+/* progress bar */
+.prog{position:fixed;top:0;left:0;height:3px;background:var(--acc);width:0;z-index:20}
+header{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:18px clamp(20px,4vw,56px);background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{font-weight:800;letter-spacing:-.03em;font-size:18px;display:flex;align-items:center;gap:10px}
+.logo i{width:12px;height:12px;background:var(--acc);border-radius:50%;animation:pul 2.4s ease-in-out infinite}
+@keyframes pul{50%{transform:scale(.55)}}
+nav ul{display:flex;gap:26px;list-style:none;padding:0}
+nav a{position:relative;font-size:15px;font-weight:500}
+nav a::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:100%;background:var(--acc);transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.7,0,.2,1)}
+nav a:hover::after,nav a[aria-current]::after{transform:scaleX(1);transform-origin:left}
+.langs{display:flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden}
+.langs a{font-size:12px;font-weight:700;padding:6px 11px}
+.langs a[aria-current]{background:var(--ink);color:var(--bg)}
+.wrap{padding:0 clamp(20px,4vw,56px)}
+/* hero */
+.hero{padding:7vh 0 4vh;position:relative}
+.meta{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;border-bottom:1px solid var(--line);padding-bottom:14px}
+h1{font-size:clamp(58px,13.5vw,230px);line-height:.86;letter-spacing:-.065em;font-weight:900;margin:3vh 0 0}
+h1 .row{display:block;overflow:hidden}
+h1 .row span{display:inline-block;transform:translateY(110%) rotate(4deg);animation:rise 1.2s cubic-bezier(.16,1,.3,1) forwards}
+h1 .row:nth-child(2) span{animation-delay:.1s}
+h1 .row:nth-child(2){text-align:right}
+h1 .row:nth-child(2) em{font-style:normal;color:var(--acc)}
+@keyframes rise{to{transform:none}}
+.hero-grid{display:grid;grid-template-columns:1fr 340px 1fr;gap:40px;align-items:end;margin-top:4vh}
+.intro{font-size:19px;max-width:40ch;opacity:0;animation:fade .9s .6s forwards}
+.intro strong{font-weight:700}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* photo with rotating text ring */
+.ph{position:relative;width:340px;height:340px;justify-self:center;opacity:0;animation:fade 1s .3s forwards}
+.ph img{position:absolute;inset:38px;width:calc(100% - 76px);height:calc(100% - 76px);object-fit:cover;object-position:50% 20%;border-radius:50%;filter:grayscale(1) contrast(1.08);transition:filter .6s}
+.ph:hover img{filter:none}
+.ph svg{position:absolute;inset:0;animation:spin 22s linear infinite}
+.ph text{font:700 15.5px Inter;letter-spacing:.32em;fill:var(--ink);text-transform:uppercase}
+.ph .dot{position:absolute;right:30px;top:40px;width:54px;height:54px;border-radius:50%;background:var(--acc);display:grid;place-items:center;color:#fff;font-weight:800;font-size:20px;transition:transform .4s}
+.ph:hover .dot{transform:rotate(-45deg) scale(1.1)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cta{justify-self:end;display:flex;flex-direction:column;gap:10px;align-items:flex-end;opacity:0;animation:fade .9s .8s forwards}
+.btn{display:inline-flex;align-items:center;gap:14px;font-weight:700;font-size:17px;padding:16px 26px;border-radius:999px;background:var(--ink);color:var(--bg);position:relative;overflow:hidden;isolation:isolate}
+.btn::before{content:"";position:absolute;inset:0;background:var(--acc);transform:translateY(101%);transition:transform .5s cubic-bezier(.7,0,.2,1);z-index:-1;border-radius:inherit}
+.btn:hover::before{transform:none}
+.btn.o{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.o:hover{color:#fff;border-color:var(--acc)}
+/* facts strip */
+.strip{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--ink);margin-top:7vh}
+.strip div{padding:22px 0;border-right:1px solid var(--line)}
+.strip div+div{padding-left:24px}
+.strip div:last-child{border:0}
+.strip dt{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+.strip dd{font-size:20px;font-weight:600;letter-spacing:-.01em;margin-top:4px}
+/* big marquee */
+.mq{overflow:hidden;padding:4vh 0;border-bottom:1px solid var(--ink)}
+.mq div{display:flex;width:max-content;animation:mq 26s linear infinite;font-size:clamp(40px,7vw,110px);font-weight:900;letter-spacing:-.05em;white-space:nowrap}
+.mq span{padding-right:.5em}
+.mq .o{color:#0d0d0d33}
+.mq .a{color:var(--acc)}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* index list */
+.idx{list-style:none;padding:0;margin:9vh 0}
+.idx li{border-top:1px solid var(--ink);position:relative}
+.idx li:last-child{border-bottom:1px solid var(--ink)}
+.idx a{display:grid;grid-template-columns:110px 1fr 1fr 60px;align-items:center;gap:24px;padding:34px 0;position:relative;z-index:1;transition:color .4s,padding .5s cubic-bezier(.2,.8,.2,1)}
+.idx li::before{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleY(0);transform-origin:bottom;transition:transform .5s cubic-bezier(.7,0,.2,1)}
+.idx li:hover::before{transform:scaleY(1);transform-origin:top}
+.idx li:hover a{color:var(--bg);padding-left:22px}
+.idx .n{font-size:14px;font-weight:700;color:var(--acc)}
+.idx h3{font-size:clamp(30px,4.6vw,64px);letter-spacing:-.045em;line-height:1;font-weight:800}
+.idx p{color:inherit;opacity:.75;max-width:38ch}
+.idx .arr{font-size:32px;transition:transform .5s}
+.idx li:hover .arr{transform:rotate(-45deg);color:var(--acc)}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:30px 0 40px;font-size:14px;color:var(--muted)}
+/* custom cursor */
+.cur{position:fixed;width:14px;height:14px;border-radius:50%;background:var(--acc);pointer-events:none;z-index:50;translate:-50% -50%;transition:width .3s,height .3s,opacity .3s;mix-blend-mode:multiply;opacity:0}
+.cur.big{width:70px;height:70px;opacity:.35}
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1)}
+.rv.on{opacity:1;transform:none}
+.menu{display:none}
+@media (max-width:980px){
+ nav,.langs{display:none}.menu{display:block;font:700 14px Inter;background:var(--ink);color:var(--bg);border:0;padding:10px 16px;border-radius:999px}
+ .hero-grid{grid-template-columns:1fr;margin-top:24px;gap:28px}
+ .ph{width:260px;height:260px}.ph img{inset:30px;width:calc(100% - 60px);height:calc(100% - 60px)}.ph text{font-size:12px}
+ .cta{justify-self:start;align-items:flex-start}
+ .strip{grid-template-columns:1fr}.strip div{border-right:0;border-bottom:1px solid var(--line);padding-left:0!important}
+ .idx a{grid-template-columns:44px 1fr 30px}.idx p{display:none}
+ .cur{display:none}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}h1 .row span{transform:none}.intro,.ph,.cta{opacity:1}.rv{opacity:1;transform:none}}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+</style>
+</head>
+<body>
+<div class="prog" aria-hidden="true"></div><div class="cur" aria-hidden="true"></div>
+<header>
+  <a class="logo" href="#"><i></i>Р. Танирберген</a>
+  <nav><ul><li><a href="#" aria-current="page">Главная</a></li><li><a href="#">Образование</a></li><li><a href="#">Проекты</a></li><li><a href="#">Деятельность</a></li><li><a href="#">Планы</a></li><li><a href="#">Контакты</a></li></ul></nav>
+  <div class="langs"><a href="#">ҚАЗ</a><a href="#" aria-current="true">РУС</a><a href="#">ENG</a></div>
+  <button class="menu">Меню</button>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div class="meta"><span>Портфолио / 2026</span><span>Алматы · 43.24° N</span></div>
+    <h1><span class="row"><span>Рамазан</span></span><span class="row"><span>Танирберген<em>.</em></span></span></h1>
+    <div class="hero-grid">
+      <p class="intro"><strong>Студент 3 курса КБТУ</strong>, «Информационные системы». Родом из Шымкента. С октября 2026 работаю разработчиком в Novaro, с 2022 делаю фриланс на Python: боты, парсеры, REST API.</p>
+      <div class="ph">
+        <svg viewBox="0 0 340 340" aria-hidden="true"><defs><path id="c" d="M170,170 m-150,0 a150,150 0 1,1 300,0 a150,150 0 1,1 -300,0"/></defs><text><textPath href="#c">Python · Боты · Системы · AI/LLM · КБТУ · Novaro · </textPath></text></svg>
+        <img src="../src/assets/img/avatar.jpg" alt="Фото Рамазана"><span class="dot">→</span>
+      </div>
+      <div class="cta"><a class="btn" href="#">Мои проекты <span>→</span></a><a class="btn o" href="#">Связаться</a></div>
+    </div>
+    <dl class="strip rv"><div><dt>Город</dt><dd>Алматы, родом из Шымкента</dd></div><div><dt>Языки</dt><dd>қаз · рус · eng A2</dd></div><div><dt>Сейчас</dt><dd>Разработчик в Novaro</dd></div></dl>
+  </section>
+  <div class="mq" aria-hidden="true"><div>
+    <span>Боты</span><span class="o">Системы</span><span class="a">✺</span><span>Backend</span><span class="o">AI/LLM</span><span class="a">✺</span>
+    <span>Боты</span><span class="o">Системы</span><span class="a">✺</span><span>Backend</span><span class="o">AI/LLM</span><span class="a">✺</span>
+  </div></div>
+  <ul class="idx">
+    <li class="rv"><a href="#"><span class="n">(01)</span><h3>Образование</h3><p>КБТУ, моя специальность, школа в Шымкенте и пройденные предметы.</p><span class="arr">→</span></a></li>
+    <li class="rv"><a href="#"><span class="n">(02)</span><h3>Проекты</h3><p>Работа в Novaro, фриланс и семь моих проектов.</p><span class="arr">→</span></a></li>
+    <li class="rv"><a href="#"><span class="n">(03)</span><h3>Деятельность</h3><p>Хобби: строю ботов и системы.</p><span class="arr">→</span></a></li>
+    <li class="rv"><a href="#"><span class="n">(04)</span><h3>Планы</h3><p>Чему я хочу научиться и где хочу работать в ближайшие годы.</p><span class="arr">→</span></a></li>
+    <li class="rv"><a href="#"><span class="n">(05)</span><h3>Контакты</h3><p>Telegram и GitHub.</p><span class="arr">→</span></a></li>
+  </ul>
+  <footer><span>© 2026 Рамазан Танирберген</span><a href="#">Конфиденциальность</a><span>HTML, CSS и JavaScript</span></footer>
+</main>
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%5)*70+'ms';io.observe(el)});
+const pr=document.querySelector('.prog');addEventListener('scroll',()=>{const h=document.documentElement;pr.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const c=document.querySelector('.cur');let x=0,y=0,cx=0,cy=0;
+if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;c.style.opacity=1});
+ (function loop(){cx+=(x-cx)*.18;cy+=(y-cy)*.18;c.style.left=cx+'px';c.style.top=cy+'px';requestAnimationFrame(loop)})();
+ document.querySelectorAll('a,button').forEach(a=>{a.addEventListener('pointerenter',()=>c.classList.add('big'));a.addEventListener('pointerleave',()=>c.classList.remove('big'))});
+}
+</script>
+</body>
+</html>

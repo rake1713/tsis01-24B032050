@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вариант B — Aurora</title>
+<style>
+@font-face{font-family:Inter;src:url(../src/assets/fonts/inter-cyrillic.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-weight:100 900}
+@font-face{font-family:Inter;src:url(../src/assets/fonts/inter-cyrillic-ext.woff2) format("woff2");unicode-range:U+0460-052F;font-weight:100 900}
+@font-face{font-family:Inter;src:url(../src/assets/fonts/inter-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF;font-weight:100 900}
+:root{--bg:#070814;--text:#eef0ff;--muted:#a3a8c7;--glass:rgba(255,255,255,.055);--border:rgba(255,255,255,.11);--a1:#7c5cff;--a2:#22d3ee;--a3:#f472b6}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--bg);color:var(--text);font:400 16px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden}
+/* aurora */
+.aurora{position:fixed;inset:-20%;z-index:-2;filter:blur(90px) saturate(1.2);opacity:.55;pointer-events:none}
+.aurora i{position:absolute;width:46vmax;height:46vmax;border-radius:50%;mix-blend-mode:screen}
+.aurora i:nth-child(1){background:var(--a1);top:5%;left:10%;animation:f1 22s ease-in-out infinite alternate}
+.aurora i:nth-child(2){background:var(--a2);top:30%;right:5%;animation:f2 26s ease-in-out infinite alternate}
+.aurora i:nth-child(3){background:var(--a3);bottom:0;left:35%;opacity:.6;animation:f3 30s ease-in-out infinite alternate}
+@keyframes f1{to{transform:translate(18vw,14vh) scale(1.2)}}
+@keyframes f2{to{transform:translate(-20vw,-10vh) scale(.85)}}
+@keyframes f3{to{transform:translate(-12vw,-22vh) scale(1.15)}}
+.noise{position:fixed;inset:0;z-index:-1;opacity:.06;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit;text-decoration:none}
+/* dock nav */
+.dock{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:10;display:flex;align-items:center;gap:4px;padding:6px;border-radius:999px;background:rgba(14,16,34,.55);border:1px solid var(--border);backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 10px 40px #0006}
+.dock .logo{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;background:linear-gradient(135deg,var(--a1),var(--a2));margin-right:6px}
+.dock a.l{padding:8px 14px;border-radius:999px;font-size:14px;color:var(--muted);transition:.3s;position:relative}
+.dock a.l:hover{color:var(--text);background:#ffffff10}
+.dock a.l[aria-current]{color:var(--text);background:#ffffff1a}
+.dock .sep{width:1px;height:22px;background:var(--border);margin:0 6px}
+.dock .lang{font-size:12px;font-weight:600;padding:7px 10px;border-radius:999px;color:var(--muted)}
+.dock .lang[aria-current]{background:var(--text);color:#0a0b18}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+/* hero */
+.hero{min-height:100vh;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:56px;padding-top:90px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:var(--glass);border:1px solid var(--border);font-size:13px;color:var(--muted);backdrop-filter:blur(10px)}
+.chip b{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 0 #4ade80;animation:ring 2s infinite}
+@keyframes ring{70%{box-shadow:0 0 0 10px #4ade8000}}
+h1{font-size:clamp(46px,7.4vw,104px);line-height:.98;letter-spacing:-.045em;font-weight:800;margin:24px 0}
+h1 .line{display:block;overflow:hidden}
+h1 .line span{display:block;transform:translateY(105%);animation:up 1.1s cubic-bezier(.16,1,.3,1) forwards}
+h1 .line:nth-child(2) span{animation-delay:.12s;background:linear-gradient(90deg,var(--a2),var(--a1),var(--a3),var(--a2));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:up 1.1s .12s cubic-bezier(.16,1,.3,1) forwards,shine 8s linear infinite}
+@keyframes up{to{transform:none}}
+@keyframes shine{to{background-position:300% 0}}
+.lead{font-size:19px;color:#c8cbe6;max-width:54ch;opacity:0;animation:fade 1s .5s forwards}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.actions{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap;opacity:0;animation:fade 1s .7s forwards}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:14px;font-weight:600;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.btn.p{background:linear-gradient(135deg,var(--a1),#5b8cff);box-shadow:0 10px 30px -8px var(--a1)}
+.btn.p:hover{box-shadow:0 16px 40px -8px var(--a1)}
+.btn.g{background:var(--glass);border:1px solid var(--border);backdrop-filter:blur(10px)}
+.btn .ar{transition:transform .3s}
+.btn:hover .ar{transform:translateX(4px)}
+/* photo blob */
+.photo{position:relative;justify-self:center;width:min(380px,100%);aspect-ratio:1/1.1}
+.photo .ring{position:absolute;inset:-14px;border-radius:42% 58% 63% 37%/41% 44% 56% 59%;background:conic-gradient(from 0deg,var(--a1),var(--a2),var(--a3),var(--a1));animation:morph 12s ease-in-out infinite,rot 16s linear infinite;filter:blur(1px);opacity:.9}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:42% 58% 63% 37%/41% 44% 56% 59%;animation:morph 12s ease-in-out infinite;border:6px solid var(--bg)}
+@keyframes morph{50%{border-radius:58% 42% 38% 62%/55% 61% 39% 45%}}
+@keyframes rot{to{rotate:360deg}}
+.float{position:absolute;padding:10px 14px;border-radius:14px;background:rgba(20,22,44,.6);border:1px solid var(--border);backdrop-filter:blur(14px);font-size:13px;animation:bob 5s ease-in-out infinite}
+.float small{display:block;color:var(--muted);font-size:11px}
+.f1{left:-30px;bottom:18%}.f2{right:-24px;top:12%;animation-delay:-2.5s}
+@keyframes bob{50%{transform:translateY(-10px)}}
+/* marquee */
+.mq{overflow:hidden;padding:22px 0;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.mq div{display:flex;gap:14px;width:max-content;animation:mq 36s linear infinite}
+.mq span{padding:10px 18px;border-radius:999px;background:var(--glass);border:1px solid var(--border);color:var(--muted);font-size:14px;white-space:nowrap}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* bento */
+h2{font-size:clamp(30px,4vw,52px);letter-spacing:-.035em;margin:100px 0 28px;font-weight:750}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:minmax(170px,auto);gap:16px;list-style:none;padding:0}
+.tile{position:relative;border-radius:24px;padding:28px;background:var(--glass);border:1px solid var(--border);backdrop-filter:blur(16px);overflow:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .4s;transform-style:preserve-3d}
+.tile::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--x,50%) var(--y,0%),rgba(124,92,255,.22),transparent 55%);opacity:0;transition:opacity .4s}
+.tile:hover{border-color:rgba(255,255,255,.22)}
+.tile:hover::before{opacity:1}
+.tile h3{font-size:24px;letter-spacing:-.02em}
+.tile h3 a::after{content:"";position:absolute;inset:0}
+.tile p{color:var(--muted);margin-top:10px;max-width:40ch}
+.tile .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;margin-bottom:22px;background:linear-gradient(135deg,#7c5cff55,#22d3ee33);border:1px solid var(--border);font-size:20px}
+.t1{grid-column:span 4;grid-row:span 2}.t2{grid-column:span 2}.t3{grid-column:span 2}.t4{grid-column:span 3}.t5{grid-column:span 3}
+.t1 .big{font-size:clamp(60px,9vw,120px);font-weight:800;letter-spacing:-.05em;line-height:1;background:linear-gradient(180deg,#fff,#fff0);-webkit-background-clip:text;background-clip:text;color:transparent;position:absolute;right:24px;bottom:6px}
+.facts{display:flex;flex-direction:column;gap:6px}
+.facts dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.facts dd{font-weight:600;margin-bottom:8px}
+footer{margin:90px 0 40px;padding:22px 26px;border-radius:20px;background:var(--glass);border:1px solid var(--border);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--muted);font-size:14px}
+.rv{opacity:0;transform:translateY(30px) scale(.98);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+.rv.on{opacity:1;transform:none}
+.menu{display:none}
+@media (max-width:900px){
+ .dock a.l,.dock .sep{display:none}.menu{display:block;padding:8px 14px;border-radius:999px;background:#ffffff14;border:0;color:var(--text);font:600 13px Inter}
+ .dock{left:16px;right:16px;transform:none;justify-content:space-between}
+ .hero{grid-template-columns:1fr;padding-top:110px;gap:40px;min-height:auto}
+ .photo{order:-1;width:240px}.f1{left:-20px}.f2{right:-20px}
+ .bento{grid-template-columns:1fr}.tile{grid-column:auto!important;grid-row:auto!important}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}h1 .line span{transform:none}.lead,.actions{opacity:1}.rv{opacity:1;transform:none}}
+:focus-visible{outline:2px solid var(--a2);outline-offset:3px;border-radius:8px}
+</style>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div><div class="noise" aria-hidden="true"></div>
+<nav class="dock">
+  <a class="logo" href="#">РТ</a>
+  <a class="l" href="#" aria-current="page">Главная</a><a class="l" href="#">Образование</a><a class="l" href="#">Проекты</a><a class="l" href="#">Деятельность</a><a class="l" href="#">Планы</a><a class="l" href="#">Контакты</a>
+  <span class="sep"></span>
+  <a class="lang" href="#">ҚАЗ</a><a class="lang" href="#" aria-current="true">РУС</a><a class="lang" href="#">ENG</a>
+  <button class="menu">Меню</button>
+</nav>
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <span class="chip"><b></b>Студент 3 курса · Информационные системы · КБТУ</span>
+      <h1><span class="line"><span>Рамазан</span></span><span class="line"><span>Танирберген</span></span></h1>
+      <p class="lead">Привет, я Рамазан. Учусь на «Информационных системах» в КБТУ в Алматы, сам из Шымкента. С октября 2026 работаю разработчиком в Novaro, с 2022 делаю фриланс на Python: Telegram-боты, парсеры и REST API.</p>
+      <p class="actions"><a class="btn p" href="#">Мои проекты <span class="ar">→</span></a><a class="btn g" href="#">Связаться со мной</a></p>
+    </div>
+    <div class="photo"><div class="ring"></div><img src="../src/assets/img/avatar.jpg" alt="Фото Рамазана">
+      <div class="float f1"><small>Сейчас</small>Разработчик в Novaro</div>
+      <div class="float f2"><small>Город</small>Алматы</div>
+    </div>
+  </section>
+  <div class="mq" aria-hidden="true"><div>
+    <span>Python</span><span>aiohttp</span><span>FastAPI</span><span>Telegram-боты</span><span>WebSocket</span><span>SQLite</span><span>React</span><span>AI / LLM</span><span>Парсеры</span><span>REST API</span>
+    <span>Python</span><span>aiohttp</span><span>FastAPI</span><span>Telegram-боты</span><span>WebSocket</span><span>SQLite</span><span>React</span><span>AI / LLM</span><span>Парсеры</span><span>REST API</span>
+  </div></div>
+  <h2 class="rv">На этом сайте</h2>
+  <ul class="bento">
+    <li class="tile t1 rv"><div class="ic">⌘</div><h3><a href="#">Проекты</a></h3><p>Работа в Novaro, фриланс и семь моих проектов: Genius, Aqyl, ПДД-платформа и другие.</p><span class="big">07</span></li>
+    <li class="tile t2 rv"><div class="ic">◎</div><h3><a href="#">Образование</a></h3><p>КБТУ, специальность, школа и предметы.</p></li>
+    <li class="tile t3 rv"><div class="ic">↗</div><h3><a href="#">Планы</a></h3><p>Чему хочу научиться и где работать.</p></li>
+    <li class="tile t4 rv"><dl class="facts"><dt>Языки</dt><dd>казахский (родной), русский (свободно), английский (A2)</dd><dt>Город</dt><dd>Алматы, родом из Шымкента</dd></dl></li>
+    <li class="tile t5 rv"><div class="ic">✦</div><h3><a href="#">Контакты</a></h3><p>Telegram и GitHub. Без форм и без сбора данных.</p></li>
+  </ul>
+  <footer><span>© 2026 Рамазан Танирберген</span><a href="#">Конфиденциальность</a><span>HTML, CSS и JavaScript</span></footer>
+</main>
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*80+'ms';io.observe(el)});
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('.tile').forEach(t=>{
+ t.addEventListener('pointermove',e=>{const r=t.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;t.style.setProperty('--x',x+'px');t.style.setProperty('--y',y+'px');if(!rm)t.style.transform=`perspective(900px) rotateX(${(y/r.height-.5)*-5}deg) rotateY(${(x/r.width-.5)*5}deg)`});
+ t.addEventListener('pointerleave',()=>t.style.transform='')});
+// magnetic buttons
+if(!rm)document.querySelectorAll('.btn').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.15}px,${(e.clientY-r.top-r.height/2)*.25}px)`});b.addEventListener('pointerleave',()=>b.style.transform='')});
+</script>
+</body>
+</html>

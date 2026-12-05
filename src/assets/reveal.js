@@ -18,8 +18,12 @@
       return;
     }
     var observer = new IntersectionObserver(function (entries) {
+      // Items that enter together appear one after another (small stagger).
+      var batch = 0;
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
+          entry.target.style.transitionDelay = Math.min(batch, 6) * 70 + "ms";
+          batch++;
           entry.target.classList.add("is-visible");
           observer.unobserve(entry.target);
         }

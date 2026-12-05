@@ -347,10 +347,27 @@ def page_values(lang, page, content, lists, version):
             f'<link rel="preload" href="/assets/fonts/{f}" as="font" type="font/woff2" crossorigin>'
             for f in FONT_PRELOAD[lang]),
     })
+    raw.update({
+        # Name in the hero: one line per word, each line slides up on load (CSS).
+        # The space between the lines keeps the accessible name "First Last".
+        "name_rows": " ".join(
+            f'<span class="row"><span>{esc(word)}</span></span>' for word in t["name"].split()),
+        "marquee_html": render_marquee(t),
+        "page_num": f"({PAGES.index(page) + 1:02d})",
+    })
     for p in PAGES:
         raw[f"url_{p}"] = page_path(lang, p)
         raw[f"cur_{p}"] = ' aria-current="page"' if p == page else ""
     return raw
+
+
+def render_marquee(t):
+    """Home page running line. Decorative (aria-hidden), the words are shown twice
+    so the CSS/JS loop can move by half of the width without a gap."""
+    words = "".join(
+        f'<span class="mq-word{" mq-dim" if i % 2 else ""}">{esc(w)}</span><span class="mq-star">✺</span>'
+        for i, w in enumerate(t["marquee"]))
+    return f'<div class="marquee" aria-hidden="true"><div class="mq-track">{words}{words}</div></div>'
 
 
 # ---------------------------------------------------------------- output

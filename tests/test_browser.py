@@ -553,7 +553,9 @@ class KazakhFontTest(BrowserCase):
         cdp.send("DOM.enable")
         cdp.send("CSS.enable")
         doc = cdp.send("DOM.getDocument")
-        for selector in ("#kk-probe", "h1"):
+        # The hero h1 is split into one span per word for the load animation;
+        # the surname span holds the Kazakh letters ә and і.
+        for selector in ("#kk-probe", "h1 .row:last-child > span"):
             with self.subTest(selector=selector):
                 node = cdp.send("DOM.querySelector", {"nodeId": doc["root"]["nodeId"], "selector": selector})
                 used = cdp.send("CSS.getPlatformFontsForNode", {"nodeId": node["nodeId"]})["fonts"]

@@ -49,6 +49,18 @@
   "card_education_text": "KBTU, my major, my school in Shymkent and the subjects I have completed.",
   "card_projects_text": "My work at Novaro, freelance work and seven of my projects.",
   "card_plans_text": "What I want to learn and where I want to work in the next years.",
+  "hero_kicker": "Portfolio · 2026",
+  "hero_place": "Almaty, Kazakhstan",
+  "ring_text": "Python · Bots · Systems · AI/LLM · KBTU · Novaro · ",
+  "marquee": [
+    "Bots",
+    "Systems",
+    "Backend",
+    "AI/LLM",
+    "Python"
+  ],
+  "card_activities_text": "Hobbies, achievements and extracurricular activities.",
+  "card_contact_text": "Telegram and GitHub. No forms and no data collection.",
   "edu_intro": "Where I study now, where I studied before and which courses I have already finished.",
   "edu_university_heading": "University",
   "edu_university_name": "Kazakh-British Technical University (KBTU), Almaty",

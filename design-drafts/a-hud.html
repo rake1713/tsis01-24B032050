@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вариант A — HUD</title>
+<style>
+@font-face{font-family:Inter;src:url(../src/assets/fonts/inter-cyrillic.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-weight:100 900}
+@font-face{font-family:Inter;src:url(../src/assets/fonts/inter-cyrillic-ext.woff2) format("woff2");unicode-range:U+0460-052F,U+1C80-1C88,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;font-weight:100 900}
+@font-face{font-family:Inter;src:url(../src/assets/fonts/inter-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2122,U+2191,U+2193,U+2212,U+2215;font-weight:100 900}
+:root{--bg:#06080a;--panel:#0c1014;--line:#1b232b;--text:#e8eef2;--muted:#8a98a5;--acc:#c6ff3d;--acc2:#3df2ff;--mono:ui-monospace,"SF Mono",Menlo,monospace}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--bg);color:var(--text);font:400 16px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden}
+/* moving grid */
+body::before{content:"";position:fixed;inset:0;background:
+ linear-gradient(var(--line) 1px,transparent 1px) 0 0/48px 48px,
+ linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/48px 48px;opacity:.45;
+ mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%);animation:grid 18s linear infinite;pointer-events:none;z-index:-1}
+@keyframes grid{to{background-position:0 48px,48px 0}}
+.mono{font-family:var(--mono);letter-spacing:.04em}
+a{color:inherit}
+.shell{display:grid;grid-template-columns:220px 1fr;min-height:100vh}
+/* side nav */
+.side{position:sticky;top:0;height:100vh;border-right:1px solid var(--line);padding:28px 22px;display:flex;flex-direction:column;gap:28px;background:linear-gradient(180deg,#0a0e12cc,#06080acc);backdrop-filter:blur(6px)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none}
+.logo b{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--acc);color:var(--acc);font:600 12px var(--mono);position:relative}
+.logo b::after{content:"";position:absolute;inset:-4px;border:1px dashed #c6ff3d55;animation:spin 12s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.side nav ol{list-style:none;padding:0;display:grid;gap:4px}
+.side nav a{display:flex;gap:12px;padding:8px 10px;text-decoration:none;color:var(--muted);border-left:2px solid transparent;transition:.25s}
+.side nav a span{font:12px var(--mono);color:#4d5a66}
+.side nav a:hover,.side nav a[aria-current]{color:var(--text);border-left-color:var(--acc);background:#c6ff3d0d}
+.side nav a[aria-current] span{color:var(--acc)}
+.langs{margin-top:auto;display:flex;gap:6px}
+.langs a{font:12px var(--mono);padding:6px 9px;border:1px solid var(--line);text-decoration:none;color:var(--muted)}
+.langs a[aria-current]{border-color:var(--acc);color:var(--acc)}
+.sys{font:11px/1.7 var(--mono);color:#4d5a66}
+.sys i{font-style:normal;color:var(--acc)}
+main{padding:56px clamp(20px,5vw,72px) 40px;max-width:1180px;min-width:0}
+/* hero */
+.hero{display:grid;grid-template-columns:1.25fr .9fr;gap:48px;align-items:center;min-height:calc(100vh - 96px)}
+.tag{max-width:100%;flex-wrap:wrap;font:12px var(--mono);color:var(--acc);display:inline-flex;gap:10px;align-items:center;padding:6px 12px;border:1px solid #c6ff3d44;background:#c6ff3d0a}
+.tag::before{content:"";width:7px;height:7px;background:var(--acc);border-radius:50%;box-shadow:0 0 12px var(--acc);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+h1{font-size:clamp(38px,7vw,92px);overflow-wrap:anywhere;line-height:.95;letter-spacing:-.04em;margin:22px 0 22px;font-weight:800}
+h1 .l2{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:19px;color:#c9d3da;max-width:56ch}
+.type{font:14px var(--mono);color:var(--muted);margin-top:18px;min-height:1.6em}
+.type::after{content:"▌";color:var(--acc);animation:pulse 1s steps(1) infinite}
+.actions{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.btn{position:relative;font:600 15px Inter;padding:14px 22px;text-decoration:none;border:1px solid var(--acc);color:#06080a;background:var(--acc);clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));transition:.25s}
+.btn:hover{background:#d8ff7a;transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--acc);clip-path:none}
+.btn.ghost:hover{background:#c6ff3d14}
+/* photo frame */
+.frame{position:relative;aspect-ratio:480/538;max-width:380px;justify-self:center;width:100%}
+.frame img{width:100%;height:100%;object-fit:cover;filter:grayscale(.2) contrast(1.05);display:block}
+.frame::before,.frame::after{content:"";position:absolute;width:38px;height:38px;border:2px solid var(--acc)}
+.frame::before{top:-10px;left:-10px;border-right:0;border-bottom:0}
+.frame::after{bottom:-10px;right:-10px;border-left:0;border-top:0}
+.scan{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.scan::before{content:"";position:absolute;left:0;right:0;height:30%;background:linear-gradient(180deg,transparent,#c6ff3d22 85%,#c6ff3d88 100%);animation:scan 3.6s cubic-bezier(.6,0,.4,1) infinite}
+@keyframes scan{from{top:-30%}to{top:100%}}
+.frame .meta{position:absolute;left:12px;bottom:12px;font:11px var(--mono);background:#06080acc;padding:6px 8px;color:var(--acc)}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);margin-top:40px;background:var(--panel)}
+.stats div{padding:18px 20px;border-right:1px solid var(--line)}
+.stats div:last-child{border:0}
+.stats dt{font:11px var(--mono);color:var(--muted);text-transform:uppercase}
+.stats dd{font-weight:600;margin-top:4px}
+/* sections */
+.sec-h{display:flex;align-items:baseline;gap:16px;margin:90px 0 26px}
+.sec-h span{font:13px var(--mono);color:var(--acc)}
+.sec-h h2{font-size:clamp(28px,3.6vw,44px);letter-spacing:-.03em}
+.sec-h::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;list-style:none;padding:0}
+.card{position:relative;padding:26px;border:1px solid var(--line);background:var(--panel);overflow:hidden;transition:transform .35s,border-color .35s}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--x,50%) var(--y,50%),#c6ff3d1f,transparent 60%);opacity:0;transition:.3s}
+.card:hover{transform:translateY(-4px);border-color:#c6ff3d66}
+.card:hover::before{opacity:1}
+.card .n{font:12px var(--mono);color:#4d5a66}
+.card h3{font-size:22px;margin:14px 0 10px}
+.card h3 a{text-decoration:none}
+.card h3 a::after{content:"";position:absolute;inset:0}
+.card p{color:var(--muted)}
+.card .go{position:absolute;right:22px;top:22px;font:14px var(--mono);color:var(--acc);transition:.3s}
+.card:hover .go{transform:translate(4px,-4px)}
+/* projects ticker */
+.ticker{overflow:hidden;border-block:1px solid var(--line);margin-top:70px;padding:16px 0;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.ticker div{display:flex;gap:42px;width:max-content;animation:tick 30s linear infinite;font:500 15px var(--mono);color:var(--muted)}
+.ticker b{color:var(--acc);font-weight:400}
+@keyframes tick{to{transform:translateX(-50%)}}
+footer{margin-top:60px;padding-top:22px;border-top:1px solid var(--line);font:12px var(--mono);color:#4d5a66;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+/* reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.on{opacity:1;transform:none}
+/* mobile */
+.topbar{display:none}
+@media (max-width:900px){
+ .shell{grid-template-columns:1fr}
+ .side{display:none}
+ .topbar{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#06080add;backdrop-filter:blur(8px);z-index:5}
+ .topbar button{font:12px var(--mono);background:none;border:1px solid var(--acc);color:var(--acc);padding:8px 12px}
+ .hero{grid-template-columns:1fr;min-height:auto;gap:36px}
+ .frame{order:-1;max-width:260px}
+ .cards,.stats{grid-template-columns:1fr}
+ .stats div{border-right:0;border-bottom:1px solid var(--line)}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+</style>
+</head>
+<body>
+<div class="topbar"><a class="logo" href="#"><b>РТ</b>Р. Танирберген</a><button>[ МЕНЮ ]</button></div>
+<div class="shell">
+<aside class="side">
+  <a class="logo" href="#"><b>РТ</b>Р. Танирберген</a>
+  <nav><ol>
+    <li><a href="#" aria-current="page"><span>01</span>Главная</a></li>
+    <li><a href="#"><span>02</span>Образование</a></li>
+    <li><a href="#"><span>03</span>Проекты</a></li>
+    <li><a href="#"><span>04</span>Деятельность</a></li>
+    <li><a href="#"><span>05</span>Планы</a></li>
+    <li><a href="#"><span>06</span>Контакты</a></li>
+  </ol></nav>
+  <div class="sys">STATUS: <i>ONLINE</i><br>LOC: ALMATY / KZ<br>BUILD: v2.0</div>
+  <div class="langs"><a href="#">ҚАЗ</a><a href="#" aria-current="true">РУС</a><a href="#">ENG</a></div>
+</aside>
+<main>
+  <section class="hero">
+    <div>
+      <span class="tag">Студент 3 курса · Информационные системы · КБТУ</span>
+      <h1><span class="scr" data-t="Рамазан">Рамазан</span><br><span class="l2 scr" data-t="Танирберген">Танирберген</span></h1>
+      <p class="lead">Привет, я Рамазан. Учусь на «Информационных системах» в КБТУ в Алматы. Сам я из Шымкента. С октября 2026 работаю разработчиком в Novaro, с 2022 беру фриланс на Python.</p>
+      <p class="type mono" id="type"></p>
+      <p class="actions"><a class="btn" href="#">Мои проекты →</a><a class="btn ghost" href="#">Связаться</a></p>
+      <dl class="stats rv">
+        <div><dt>Город</dt><dd>Алматы, родом из Шымкента</dd></div>
+        <div><dt>Языки</dt><dd>каз, рус, англ (A2)</dd></div>
+        <div><dt>Сейчас</dt><dd>Разработчик в Novaro</dd></div>
+      </dl>
+    </div>
+    <div class="frame"><img src="../src/assets/img/avatar.jpg" alt="Фото Рамазана"><div class="scan"></div><span class="meta">ID: RT-2024 // KBTU</span></div>
+  </section>
+
+  <div class="ticker" aria-hidden="true"><div>
+    <span><b>▸</b> Genius</span><span><b>▸</b> Aqyl</span><span><b>▸</b> ПДД-платформа</span><span><b>▸</b> rake-diary</span><span><b>▸</b> KBTU student bot</span><span><b>▸</b> goszakup parser</span><span><b>▸</b> crypto bot</span>
+    <span><b>▸</b> Genius</span><span><b>▸</b> Aqyl</span><span><b>▸</b> ПДД-платформа</span><span><b>▸</b> rake-diary</span><span><b>▸</b> KBTU student bot</span><span><b>▸</b> goszakup parser</span><span><b>▸</b> crypto bot</span>
+  </div></div>
+
+  <div class="sec-h rv"><span>// 02–05</span><h2>На этом сайте</h2></div>
+  <ul class="cards">
+    <li class="card rv"><span class="n">02</span><span class="go">↗</span><h3><a href="#">Образование</a></h3><p>КБТУ, моя специальность, школа в Шымкенте и пройденные предметы.</p></li>
+    <li class="card rv"><span class="n">03</span><span class="go">↗</span><h3><a href="#">Проекты</a></h3><p>Работа в Novaro, фриланс и семь моих проектов.</p></li>
+    <li class="card rv"><span class="n">05</span><span class="go">↗</span><h3><a href="#">Планы</a></h3><p>Чему я хочу научиться и где хочу работать в ближайшие годы.</p></li>
+  </ul>
+  <footer><span>© 2026 Рамазан Танирберген</span><a href="#">Конфиденциальность</a><span>HTML · CSS · JS</span></footer>
+</main>
+</div>
+<script>
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// scramble name
+const G='АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЭЮЯ01#$%<>/';
+document.querySelectorAll('.scr').forEach((el,i)=>{if(rm)return;const t=el.dataset.t;let f=0;const id=setInterval(()=>{el.textContent=[...t].map((c,k)=>k<f/2?c:G[Math.random()*G.length|0]).join('');if(++f>t.length*2+2){clearInterval(id);el.textContent=t}},38+i*12)});
+// typing
+const lines=['> python bots && systems','> backend + AI/LLM','> сейчас: Novaro'];let li=0,ci=0;const ty=document.getElementById('type');
+(function step(){const s=lines[li];ty.textContent=s.slice(0,ci);if(ci++<s.length){setTimeout(step,55)}else{setTimeout(()=>{ci=0;li=(li+1)%lines.length;step()},1800)}})();
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%3)*90+'ms';io.observe(el)});
+// spotlight
+document.querySelectorAll('.card').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')}));
+</script>
+</body>
+</html>
