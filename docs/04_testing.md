@@ -2,7 +2,7 @@
 
 Project: personal website of Ramazan Tanirbergen (KBTU student)
 Date of test run: 29.11.2026, re-run after every change up to 06.12.2026 (last run: 36/36 passed)
-Build under test: `python3 build.py` from the current `site-src/` (local `src/`); live checks on 29.11.2026 on https://ramazan.page.gd after `SITE_URL=https://ramazan.page.gd python3 build.py --release` and upload to `ramazan.page.gd/htdocs` (all 24 HTML/CSS/JS files compared by SHA-256 with the local build: identical)
+Build under test: `python3 build.py` from the current `site-src/` (local `src/`); live checks on 29.11.2026 on https://ramazan.page.gd after `SITE_URL=https://ramazan.page.gd python3 build.py --release` and upload to `ramazan.page.gd/htdocs` (all 24 HTML/CSS/JS files compared by SHA-256 with the local build: identical; after the last upload on 06.12.2026 all 27 HTML/CSS/JS/SVG/ICO files identical)
 
 ## Automated checks
 

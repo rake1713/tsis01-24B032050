@@ -1,2 +1,2 @@
 Repository: https://github.com/rake1713/tsis01-24B032050
-Vibe platform project: not used (the site was built locally with Claude Code; the full history is in the repository above, release tag v1.0)
+Vibe platform project: none (Claude Code runs locally, so there is no hosted project link; the full history is in the repository above, release tag v1.0)

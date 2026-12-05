@@ -42,6 +42,8 @@ No certificates, diplomas or third-party photographs are used.
 | Private project links (admin panels, servers, demo URLs) | omitted | security risk |
 | Photo | public | my own photo, only me in the picture |
 
+Note on the student ID: it is not on the website. Because the course submission guide requires it, it appears only in the public repository name (`tsis01-24B032050`), `submission.json` and the submission files.
+
 ## Permissions
 
 No information or photos of other people are published on the site, so no permission was needed. The only photo is my own and only I am in it. The friend who tested the site (TC-23) is not named and the screenshots show only my site.
