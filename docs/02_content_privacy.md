@@ -1,8 +1,8 @@
-# T2. Content, privacy and ethical review
+# Content, privacy and ethics (T2)
 
-## Content inventory
+## Content inventory (kk, ru, en)
 
-Every text block exists in three languages (KK / RU / EN) in `src/content/kk.json`, `ru.json`, `en.json`. Keys are the same in all three files, the build script stops if a key is missing in one language.
+Every text block exists in three languages (KK / RU / EN) in `site-src/content/kk.json`, `ru.json`, `en.json`. Keys are the same in all three files, the build script stops if a key is missing in one language.
 
 | Page | Content item | KK | RU | EN | Source / owner |
 |---|---|---|---|---|---|
@@ -22,7 +22,7 @@ Every text block exists in three languages (KK / RU / EN) in `src/content/kk.jso
 
 No certificates, diplomas or third-party photographs are used.
 
-## Classification of personal details
+## Public / private / omitted
 
 | Detail | Class | Reason |
 |---|---|---|
@@ -42,9 +42,12 @@ No certificates, diplomas or third-party photographs are used.
 | Private project links (admin panels, servers, demo URLs) | omitted | security risk |
 | Photo | public | my own photo, only me in the picture |
 
-Other people: no information or photos of other people are published. If a classmate tests the site, I write only the first name in the report and ask permission first.
+## Permissions
 
-## Privacy and ethical risk assessment
+No information or photos of other people are published on the site, so no permission was needed. The only photo is my own and only I am in it. The friend who tested the site (TC-23) is not named and the screenshots show only my site.
+
+
+## Risk assessment: oversharing, copyright, false claims, bias, account security
 
 | Risk | Example | Measure |
 |---|---|---|
@@ -52,7 +55,7 @@ Other people: no information or photos of other people are published. If a class
 | Copyright | copied photos, icons, templates or text | only my own photo, hand-made SVG icons, OFL font, own layout; licenses listed in README |
 | False claims | AI writes "winner of hackathon" or adds skills I do not have | every sentence checked against my real data; achievements section says honestly that there are no awards yet |
 | Bias in generated text | AI makes text too boastful or adds stereotypes | plain neutral wording, no adjectives like "passionate expert", I rewrite such phrases |
-| Translation errors | wrong Kazakh words from machine translation | I review Kazakh and Russian myself, a native speaker checks during user testing |
+| Translation errors | wrong Kazakh words from machine translation | I review Kazakh and Russian myself, a native speaker check is still open (TC-22) |
 | Account security | stolen InfinityFree, GitHub or Telegram account | 2FA on GitHub, strong unique password for InfinityFree, FTP password never in git or in the report |
 | Scraping of contacts | bots collect contact links | only Telegram username is published, no email or phone |
 

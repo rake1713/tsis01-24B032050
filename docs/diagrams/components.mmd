@@ -1,15 +1,15 @@
 %% Component diagram: how source files become the deployed site
 flowchart TB
-  subgraph Source["src/ (repository)"]
+  subgraph Source["site-src/ (sources in the repository)"]
     C1["content/kk.json"]
     C2["content/ru.json"]
     C3["content/en.json"]
     TPL["templates/*.html<br/>(layout + {{keys}})"]
     PART["templates/partials<br/>header, footer"]
-    ASSETS["assets/<br/>style.css, lang.js, menu.js, reveal.js, avatar.jpg"]
+    ASSETS["assets/<br/>style.css, lang.js, menu.js, reveal.js, motion.js,<br/>avatar.jpg, logo.svg, fonts"]
   end
   BUILD["build.py<br/>(Python stdlib only)<br/>- checks all keys exist in 3 languages<br/>- fills templates<br/>- writes 3 language folders"]
-  subgraph Dist["dist/ (release, uploaded by FTP)"]
+  subgraph Dist["src/ (built site, committed, = htdocs)"]
     ROOT["index.html (language chooser)<br/>404.html, .htaccess"]
     KK["kk/*.html (lang=kk)"]
     RU["ru/*.html (lang=ru)"]
@@ -21,4 +21,4 @@ flowchart TB
   TPL & PART --> BUILD
   ASSETS --> BUILD
   BUILD --> ROOT & KK & RU & EN & A2
-  Dist -->|FTP upload| HOST
+  Dist -->|zip upload, File Manager| HOST

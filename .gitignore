@@ -1,7 +1,7 @@
-dist/
 .DS_Store
-*.pdf
+/*.pdf
 .env
 ftp.txt
 __pycache__/
-evidence/lighthouse/*.json
+docs/evidence/lighthouse/*.json
+dist/

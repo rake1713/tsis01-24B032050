@@ -1,31 +1,33 @@
-# T4. Testing and quality evidence
+# Testing, security and quality (T6)
 
 Project: personal website of Ramazan Tanirbergen (KBTU student)
-Date of test run: 29.11.2026
-Build under test: `python3 build.py` from the current `src/` (local `dist/`); live checks on 29.11.2026 on https://ramazan.page.gd after `SITE_URL=https://ramazan.page.gd python3 build.py --release` and upload to `ramazan.page.gd/htdocs` (all 24 HTML/CSS/JS files compared by SHA-256 with the local build: identical)
+Date of test run: 29.11.2026, re-run after every change up to 06.12.2026 (last run: 36/36 passed)
+Build under test: `python3 build.py` from the current `site-src/` (local `src/`); live checks on 29.11.2026 on https://ramazan.page.gd after `SITE_URL=https://ramazan.page.gd python3 build.py --release` and upload to `ramazan.page.gd/htdocs` (all 24 HTML/CSS/JS files compared by SHA-256 with the local build: identical)
 
-## Test environment
+## Automated checks
+
+### Test environment
 
 | Item | Value |
 |---|---|
 | OS | macOS (Darwin 27) |
 | Python | 3.12.7 |
 | Browser automation | Playwright for Python 1.58.0, Google Chrome (`channel="chrome"`, headless) |
-| Server | `python3 -m http.server` on a free local port serving `dist/`; for the 404 case a small handler that mimics `.htaccess` `ErrorDocument 404 /404.html` (missing file → body of `/404.html`, status 404, URL unchanged) |
+| Server | `python3 -m http.server` on a free local port serving `src/`; for the 404 case a small handler that mimics `.htaccess` `ErrorDocument 404 /404.html` (missing file → body of `/404.html`, status 404, URL unchanged) |
 | Command | `python3 -m unittest discover -s tests -v` |
-| Test files | `tests/test_build.py` (14 checks: build output and build guards), `tests/test_browser.py` (21 browser tests, TC-01..TC-16 with TC-15c, TC-15d) |
+| Test files | `tests/test_build.py` (15 checks: build output, build guards and the submission-guide markers), `tests/test_browser.py` (21 browser tests, TC-01..TC-16 with TC-15c, TC-15d) |
 
-## Summary of the automated run
+### Summary of the automated run
 
 | Suite | Tests | Passed | Failed | Time |
 |---|---|---|---|---|
-| test_build.py | 14 | 14 | 0 | |
+| test_build.py | 15 | 15 | 0 | |
 | test_browser.py | 21 (each loops over all 18 pages, several widths/languages as subtests) | 21 | 0 | |
-| Total | 35 | 35 | 0 | about 50 s |
+| Total | 36 | 36 | 0 | about 60 s |
 
 First run (AI exchange 3): 25/25. Added later: TC-15c (DEF-01, exchange 4), one script-separation check (exchange 5), TC-15d and 7 build checks after the agentic review (exchange 6).
 
-Lighthouse 12.2.1 (CLI, headless Chrome) on the live site, Home page of each language, after the redesign (05.12.2026, "Kinetic" design with motion.js). The run on 29.11.2026 with the first design gave 98–100 as well. Reports: `evidence/lighthouse/*.report.html`.
+Lighthouse 12.2.1 (CLI, headless Chrome) on the live site, Home page of each language, after the redesign (05.12.2026, "Kinetic" design with motion.js). The run on 29.11.2026 with the first design gave 98–100 as well. Reports: `docs/evidence/lighthouse/*.report.html`.
 
 | Page | Mode | Performance | Accessibility | Best Practices | SEO | LCP |
 |---|---|---|---|---|---|---|
@@ -40,7 +42,7 @@ Note: the first mobile run after an upload is sometimes lower (74–82, once CLS
 
 Page weight measured in the browser (sum of `encodedBodySize` of the document and all resources, cold cache): `/kk/` 148 037 B, `/ru/` 147 537 B, `/en/` 146 657 B, `/kk/projects.html` 121 574 B, `/en/contact.html` 117 245 B. All pages are under the 1.5 MB limit of NFR-06 (checked for all 18 pages by TC-15).
 
-## Traceability: acceptance criteria → test cases
+### Traceability: acceptance criteria → test cases (also `docs/tests.csv`)
 
 | AC | Short text | Test cases | Type | Result |
 |---|---|---|---|---|
@@ -49,7 +51,7 @@ Page weight measured in the browser (sum of `encodedBodySize` of the document an
 | AC-03 | Education shows KBTU, major, school, subjects with descriptions | TC-16 | automated | Pass |
 | AC-04 | Each project shows name, description, technologies | TC-16 | automated | Pass |
 | AC-05 | Project link opens in new tab with rel="noopener" | TC-09 | automated | Pass |
-| AC-06 | 360 px: no horizontal scroll, menu opens with a button | TC-05, TC-06, TC-07, TC-17..TC-19 | automated (TC-05..TC-07), live engines (TC-17, TC-18), real device (TC-19) | Pass (automated and live engines); real phone pending |
+| AC-06 | 360 px: no horizontal scroll, menu opens with a button | TC-05, TC-06, TC-07, TC-17..TC-19 | automated (TC-05..TC-07), live engines (TC-17, TC-18), real device (TC-19) | Pass (automated, live engines, real iPhone 11 in TC-23); Android phone not checked |
 | AC-07 | Contact shows contact method and links, no phone/address | TC-16, test_build `test_privacy_link_and_no_private_data` | automated | Pass |
 | AC-08 | Tab key: visible focus in logical order | TC-11, TC-12 | automated | Pass |
 | AC-09 | Every meaningful image has alt text in the current language | TC-10 | automated | Pass |
@@ -60,7 +62,7 @@ Page weight measured in the browser (sum of `encodedBodySize` of the document an
 
 Non-functional requirements ("pending" means not yet verified, not covered): NFR-01 (TC-05, widths 360/768/1280/1920), NFR-02 (TC-01, TC-06: selector in the first screen at 360 px), NFR-03 (TC-10..TC-12, TC-15b; Lighthouse Accessibility 100 → TC-25), NFR-04 (test_build, TC-16), NFR-05 (TC-09 rel/https; HTTPS redirect and certificate → TC-20), NFR-06 (TC-15; Lighthouse Performance 98–100 → TC-25), NFR-08 (TC-02, TC-14; live check → TC-21), NFR-09 (TC-17, TC-18 pass on WebKit and Firefox engines; real phones TC-19 pending).
 
-## Test cases
+### Test cases
 
 Automated cases are in `tests/test_browser.py`; the method name starts with the test ID (for example `test_tc05_no_horizontal_scroll`). "All pages" means 6 pages × 3 languages = 18 pages.
 
@@ -71,11 +73,11 @@ Automated cases are in `tests/test_browser.py`; the method name starts with the 
 | TC-03 | AC-02, FR-03 | Context with browser language de-DE; open `/en/projects.html` (or `/ru/...`), click a language link, open `/`, then click "Contact" in the menu | `/` redirects to the chosen language (not to kk from the browser), menu leads to the contact page in the same language | kk, ru, en all redirected correctly | Pass |
 | TC-04 | FR-02, design D-01 (root redirect) | Fresh context with locale ru-RU, en-US, de-DE, kk-KZ; open `/` | ru-RU → `/ru/`, en-US → `/en/`, de-DE → `/kk/`, kk-KZ → `/kk/` | As expected | Pass |
 | TC-04b | AC-01 (works without JS) | JavaScript disabled; open `/` | Root page (200) offers links `/kk/`, `/ru/`, `/en/` | As expected | Pass |
-| TC-05 | NFR-01, AC-06 | Viewport 360, 768, 1280, 1920 px; open all pages and the 404 page; compare `scrollWidth` and `clientWidth` after fonts load | `scrollWidth <= clientWidth` (no horizontal scroll) | No horizontal scroll on 19 pages × 4 widths | Pass |
+| TC-05 | NFR-01, AC-06 | Viewport 360, 375, 768, 1280, 1920 px; open all pages and the 404 page; compare `scrollWidth` and `clientWidth` after fonts load | `scrollWidth <= clientWidth` (no horizontal scroll) | No horizontal scroll on 19 pages × 4 widths | Pass |
 | TC-06 | AC-06, NFR-02 | 360×740; on all pages check the menu button, click it, click again, open and press Escape | Button visible, `aria-controls="site-nav"`, `aria-expanded` false → true → false; menu hidden → visible (6 links) → hidden; Escape closes it; language selector inside the first screen | As expected on all 18 pages | Pass |
 | TC-06b | FR-11 | 1280 px, open `/en/` | Menu button hidden, 6 menu links visible | As expected | Pass |
 | TC-07 | AC-06, AGENTS.md "works with JS disabled" | JavaScript disabled; 360 and 1280 px; all pages | 6 menu links and 3 language links visible, no menu button, no content hidden by the fade-in | As expected on 36 page loads | Pass |
-| TC-08 | AC-10, link integrity | JS disabled; on every HTML file in `dist/` (18 pages + root + 404) collect all `a[href]`, `link[href]`, `[src]`; request each internal target; check that `#fragment` ids exist | Every internal target returns 200; `#main`, `#privacy` exist in the target page | All targets 200, all fragments exist | Pass |
+| TC-08 | AC-10, link integrity | JS disabled; on every HTML file in `src/` (18 pages + root + 404) collect all `a[href]`, `link[href]`, `[src]`; request each internal target; check that `#fragment` ids exist | Every internal target returns 200; `#main`, `#privacy` exist in the target page | All targets 200, all fragments exist | Pass |
 | TC-09 | AC-05, NFR-05 | On every HTML file collect links to other hosts | Each uses https, has `target="_blank"` and `rel="noopener noreferrer"`; at least one external link exists | As expected (Telegram, GitHub and project repository links) | Pass |
 | TC-10 | AC-09, AC-10, AC-12, NFR-03, NFR-08 | On all pages check structure | Exactly one `h1`; `<html lang>` = folder; every `img` has non-empty alt; one `main#main`, one page header with the nav, one page footer; every `svg` has `aria-hidden="true"`; footer link to `contact.html#privacy` | As expected | Pass |
 | TC-11 | AC-08, NFR-03 | 360 and 1280 px, all pages: press Tab once, then Enter | First focus is the skip link, it moves into view and has a visible focus indicator (outline or box-shadow not `none`); Enter goes to `#main` | As expected on 36 page loads | Pass |
@@ -91,14 +93,22 @@ Automated cases are in `tests/test_browser.py`; the method name starts with the 
 | TC-18 | NFR-09 | Live site in Playwright Firefox (desktop 1366 px): all 18 pages, language switch | Same checks as TC-17 | As expected | Pass |
 | TC-19 | NFR-09, AC-06 | Manual: Chrome on a real Android phone, 360–412 px | No horizontal scroll, menu button works, text readable | Not run | Pending |
 | TC-20 | NFR-05, AC-11 | Manual: on the deployed InfinityFree URL open `http://…` and an unknown URL like `https://…/ru/a/b/c`; check certificate | 301 to HTTPS, valid certificate, real `.htaccess` ErrorDocument shows the custom 404 page with working CSS | `http://ramazan.page.gd/en/contact.html` → 301 to the https URL (curl with the host cookie). Certificate: ZeroSSL ECC DV, CN `page.gd`, valid 19.11.2026–17.02.2027. `/ru/a/b/c` and `/no-such-page.html` → status 404, title "Бет табылмады – …", CSS applied (body font Inter). No HSTS header (as decided, review F8). Screenshot `live_desktop_404_deep.png` | Pass |
-| TC-21 | NFR-08, AC-01 | Manual: on the deployed URL read every kk page, look at ә ғ қ ң ө ұ ү һ і, compare with ru/en | All Kazakh letters display in Inter, no squares or fallback font, title and lang correct in all 3 languages | Screenshots of all 18 pages (`evidence/screenshots/live_desktop_*`), letters display correctly; `document.fonts.check('16px Inter','әғқңөүһ')` = true on the live site | Pass |
+| TC-21 | NFR-08, AC-01 | Manual: on the deployed URL read every kk page, look at ә ғ қ ң ө ұ ү һ і, compare with ru/en | All Kazakh letters display in Inter, no squares or fallback font, title and lang correct in all 3 languages | Screenshots of all 18 pages (`docs/evidence/screenshots/live_desktop_*`), letters display correctly; `document.fonts.check('16px Inter','әғқңөүһ')` = true on the live site | Pass |
 | TC-22 | NFR-08, R-02 | Manual: native Kazakh speaker reads the kk pages | Text is natural, no machine-translation errors | Not run | Pending |
-| TC-23 | US-01..US-08 (usability) | Manual: user test with another person (classmate) on a phone: "find the projects", "switch to Russian", "find how to contact", "find the privacy statement" | Each task done without help, at most 2 clicks from Home (NFR-02); notes recorded | 06.12.2026, 00:21–00:22, a friend on his own phone (iPhone 11, mobile browser, 4G, dark theme): opened the live site, found Projects in kk, ru and en, switched languages with the header switch (stays on the same page), opened Contact (Telegram and GitHub buttons on the first screen), found the privacy statement, opened Home. Kazakh letters, dark theme and the layout look correct. Screenshots: `evidence/screenshots/user_test/` (6 files, sent to me in Telegram). No written remarks from him. Earlier (05–06.12) an AI walked the same tasks in an Android emulator (Pixel 7 profile); its 4 remarks were fixed (DEF-07..DEF-10) | Pass |
+| TC-23 | US-01..US-08 (usability) | Manual: user test with another person (classmate) on a phone: "find the projects", "switch to Russian", "find how to contact", "find the privacy statement" | Each task done without help, at most 2 clicks from Home (NFR-02); notes recorded | 06.12.2026, 00:21–00:22, a friend on his own phone (iPhone 11, mobile browser, 4G, dark theme): opened the live site, found Projects in kk, ru and en, switched languages with the header switch (stays on the same page), opened Contact (Telegram and GitHub buttons on the first screen), found the privacy statement, opened Home. Kazakh letters, dark theme and the layout look correct. Screenshots: `docs/evidence/screenshots/user_test/` (6 files, sent to me in Telegram). No written remarks from him. Earlier (05–06.12) an AI walked the same tasks in an Android emulator (Pixel 7 profile); its 4 remarks were fixed (DEF-07..DEF-10) | Pass |
 | TC-24 | NFR-03 | Manual: screen reader (VoiceOver) reads Home and Projects in kk/ru/en | Image alt, nav landmarks, current page and "opens in new tab" hints are announced | Not run | Pending |
-| TC-25 | NFR-03, NFR-06 | Manual: Lighthouse (Chrome DevTools, mobile preset) on local `dist/` and on the live URL; check contrast in light and dark theme | Performance ≥ 85, Accessibility ≥ 90, no contrast errors | Lighthouse 12.2.1 on the live site: Performance 98–100, Accessibility 100 (contrast audit passed), table above. Dark theme contrast is not measured by this run | Pass |
+| TC-25 | NFR-03, NFR-06 | Manual: Lighthouse (Chrome DevTools, mobile preset) on local `src/` and on the live URL; check contrast in light and dark theme | Performance ≥ 85, Accessibility ≥ 90, no contrast errors | Lighthouse 12.2.1 on the live site: Performance 98–100, Accessibility 100 (contrast audit passed), table above. Dark theme contrast is not measured by this run | Pass |
 | TC-26 | Forms (validation, submit, error messages) | — | — | The site has no forms by design (scope exclusion, D-03) | N/A |
 
-## Defects
+## Manual user testing
+
+User test with another person (TC-23), 06.12.2026, 00:21–00:22: a friend opened https://ramazan.page.gd on their own phone (iPhone 11, mobile browser, 4G, dark theme) and did the tasks: find the projects, switch the language, find how to contact me, find the privacy statement, go back to Home. They opened Projects in Kazakh, Russian and English, switched languages with the header switch (the same page stays open), opened Contact (Telegram and GitHub buttons on the first screen), found the privacy statement and opened Home. Kazakh letters, dark theme and layout looked correct. They sent me 6 screenshots (`docs/evidence/screenshots/user_test/`); there were no written remarks.
+
+Before that, on 05–06.12.2026, an AI assistant walked through the same five tasks in an Android emulator (Pixel 7 profile, Android 15, Chrome 124, page width about 411 px). This is not a test with a person and is recorded separately; its four remarks became DEF-07..DEF-10 and were fixed.
+
+Other manual checks: live 301/HTTPS/404 (TC-20), live Kazakh letters in all pages (TC-21), Lighthouse (TC-25), live Firefox and WebKit/iPhone engine runs (TC-17, TC-18). Not done: a check by a native Kazakh speaker other than me (TC-22), a real Android phone (TC-19) and a screen reader run (TC-24); they stay Pending in the table.
+
+## Defects and corrections
 
 No defects were found by the automated tests in the first run (exchange 3): all 25 tests passed, and no test was weakened to hide a failure.
 
@@ -113,7 +123,7 @@ Defects found later by manual check:
 |---|---|---|---|---|
 | DEF-01 | Content below the first screen is invisible when the page is printed or saved as PDF (reveal elements keep opacity 0) | manual check of a full-page screenshot, then measured opacity in print media | `transition: none` in the print rule of style.css (AI exchange 4), regression test TC-15c | fixed, 26/26 tests passed at that point |
 | DEF-02 | Avatar photo had a dark strip at the bottom | manual review of the first AI version | the image was cropped with padding outside the photo; re-cropped the file, removed the CSS workaround | fixed |
-| DEF-03 | Browser console error on the live site: `/favicon.ico` 404 (Lighthouse Best Practices 96) | first Lighthouse run on the live URL | added `src/favicon.ico` (copied to the site root by build.py), check in test_build | fixed, Best Practices 100 |
+| DEF-03 | Browser console error on the live site: `/favicon.ico` 404 (Lighthouse Best Practices 96) | first Lighthouse run on the live URL | added `site-src/favicon.ico` (copied to the site root by build.py), check in test_build | fixed, Best Practices 100 |
 | DEF-05 | After the redesign Lighthouse Accessibility 96: the light "dim" words of the running line had contrast 1.8:1 (decorative, aria-hidden, but still checked) | Lighthouse on the live URL, 05.12.2026 | dim words use the muted text colour (over 3:1 for large text) | fixed, Accessibility 100 |
 | DEF-06 | After the redesign the orange cursor follower appeared on a phone emulation after a click | screenshot of the open mobile menu | the follower and magnetic buttons react only to `pointerType == "mouse"`; on a touch device (`pointer: coarse`) the element is not created at all (checked with Pixel 7 emulation) | fixed |
 | DEF-07 | Sticky header with the language row takes ~12% of a phone screen while reading | AI emulator walk-through (before TC-23) | header slides away while scrolling down and comes back on scroll up; never while the menu is open or has keyboard focus (`menu.js`) | fixed |
@@ -130,3 +140,18 @@ Observations (not site defects, for the owner to decide):
 | OBS-02 | (closed) The real InfinityFree `ErrorDocument` was checked in TC-20 and behaves like the local handler. | `.htaccess` generated by `build.py` |
 | OBS-03 | (closed) Lighthouse scores recorded (TC-25). | — |
 | OBS-04 | Because of the host's anti-bot check the live site needs JavaScript on the first visit; with JS disabled a visitor sees the host's check page. The site itself works without JS (TC-04b, TC-07, local). Known limitation in 04_Demo.txt. | InfinityFree free plan |
+
+## HTTPS, input validation, secrets, authentication, failure handling, backup
+
+| Area | What I checked | Result |
+|---|---|---|
+| HTTPS | `http://ramazan.page.gd/...` answers 301 to the https URL (`.htaccess` rewrite), certificate valid on the launch date (TC-20) | OK |
+| Security headers | `.htaccess` sets X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy and a strict Content-Security-Policy (`script-src 'self'; style-src 'self'; object-src 'none'; form-action 'none'`); no inline scripts or styles in src/ | OK; HSTS deliberately off (review F8) |
+| Input validation | The site has no forms, no login and no query parameters that the site reads; the only stored value is the `lang` key, and lang.js accepts only `kk`, `ru` or `en` | N/A by design (D-03) |
+| Secret handling | No passwords, keys or tokens in the repository; the hosting password was never written to git or the report, `ftp.txt` and `.env` are in `.gitignore`; the upload is done through the File Manager in the logged-in dashboard | OK |
+| Authentication | Not used: no private content on the site (T2 classification) | N/A |
+| External links | Every external link uses https, `target="_blank"` and `rel="noopener noreferrer"` (TC-09) | OK |
+| Graceful failure | Custom 404 page with links in 3 languages (TC-13, TC-20); the site works without JavaScript (TC-04b, TC-07); content stays visible if reveal.js does not load (TC-15d) or when printing (TC-15c); motion is off with prefers-reduced-motion (TC-15b) | OK |
+| Dependencies | No npm packages or CDN on the site; the build uses only the Python standard library; the only third-party file is the Inter font (OFL), self-hosted | OK |
+| Backup of source | Private GitHub repository (github.com/rake1713/personal-website) and the local copy; release tag `v1.0` and a zip archive of the tagged source (`git archive`) | OK |
+

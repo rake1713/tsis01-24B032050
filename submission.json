@@ -1,0 +1,19 @@
+{
+  "student_id": "24B032050",
+  "full_name": "Ramazan Tanirbergen",
+  "group": "Thu, 14 - 17",
+  "site_url": "https://ramazan.page.gd",
+  "repo_url": "https://github.com/rake1713/tsis01-24B032050",
+  "release_tag": "v1.0",
+  "vibe_platform": "Claude",
+  "vibe_project_url": "",
+  "languages": ["kk", "ru", "en"],
+  "has_auth": false,
+  "known_limitations": [
+    "Free InfinityFree hosting shows its own JavaScript check on the first visit and sets the cookie __test for 6 hours; without JavaScript a first-time visitor sees the host check page",
+    "The 404 page is one static page: Kazakh first, then Russian and English",
+    "HSTS is not enabled because the free certificate is managed by the host",
+    "Not checked: a native Kazakh speaker other than me, a real Android phone, a screen reader",
+    "No own domain, only the free subdomain ramazan.page.gd"
+  ]
+}

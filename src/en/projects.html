@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects – Ramazan Tanirbergen</title>
+<meta name="description" content="Projects and work of Ramazan Tanirbergen: Telegram bots, web apps and backend services written in Python.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="/en/projects.html">
+<link rel="alternate" hreflang="kk" href="/kk/projects.html">
+<link rel="alternate" hreflang="ru" href="/ru/projects.html">
+<link rel="alternate" hreflang="en" href="/en/projects.html">
+<link rel="alternate" hreflang="x-default" href="/">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css?v=c4e7b6966f">
+<script src="/assets/menu.js?v=c4e7b6966f"></script>
+<script src="/assets/reveal.js?v=c4e7b6966f"></script>
+<script src="/assets/lang.js?v=c4e7b6966f" defer></script>
+<script src="/assets/motion.js?v=c4e7b6966f" defer></script>
+</head>
+<body>
+<div class="scroll-progress" aria-hidden="true"></div>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/en/"><svg class="brand-mark" aria-hidden="true" focusable="false" width="64" height="64" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#ff4b12"/><path fill="#0d0d0d" d="M14 15h38v8H43v26h-8V23h-4.2a10.5 10.5 0 0 1-4.6 18.9L33 49h-9.3l-6.2-11.5V49H14zM17.5 23v10h7.8a5 5 0 0 0 0-10z"/></svg><span class="brand-text">R. Tanirbergen</span><span class="visually-hidden"> — home page</span></a>
+    <button class="menu-toggle" type="button" data-testid="menu" aria-expanded="false" aria-controls="site-nav" hidden>
+      <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span data-open="Menu" data-close="Close">Menu</span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+      <ul>
+        <li><a href="/en/">Home</a></li>
+        <li><a href="/en/education.html">Education</a></li>
+        <li><a href="/en/projects.html" aria-current="page">Projects</a></li>
+        <li><a href="/en/activities.html">Activities</a></li>
+        <li><a href="/en/plans.html">Plans</a></li>
+        <li><a href="/en/contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <nav class="lang-switch" aria-label="Site language">
+      <a href="/kk/projects.html" hreflang="kk" lang="kk" data-lang="kk" data-testid="lang-kk" title="Қазақша">ҚАЗ<span class="visually-hidden"> (Қазақша)</span></a>
+      <a href="/ru/projects.html" hreflang="ru" lang="ru" data-lang="ru" data-testid="lang-ru" title="Русский">РУС<span class="visually-hidden"> (Русский)</span></a>
+      <a href="/en/projects.html" hreflang="en" lang="en" data-lang="en" data-testid="lang-en" title="English" aria-current="true">ENG<span class="visually-hidden"> (English)</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <header class="page-head">
+    <p class="page-num" aria-hidden="true">(02)</p>
+    <h1>Projects</h1>
+    <p class="lead">What I do at work and what I build on my own. I do not publish client names or private links.</p>
+  </header>
+  <section class="section" aria-labelledby="work-heading">
+    <h2 id="work-heading">Work</h2>
+    <ul class="work-list">
+      <li class="work-item reveal"><h3>Novaro <span class="work-role">· Developer</span></h3><p class="work-period">since October 2026</p><p>I work on a CRM with an AI assistant for a sales team and on Telegram bots for company leadership that answer questions about sales data. The bots have read-only access to the database.</p></li>
+      <li class="work-item reveal"><h3>Freelance <span class="work-role">· Python developer</span></h3><p class="work-period">since 2022</p><p>I make Telegram bots, parsers and small REST APIs for clients.</p></li>
+    </ul>
+  </section>
+  <section class="section" data-section="projects" aria-labelledby="personal-heading">
+    <h2 id="personal-heading">My projects</h2>
+    <ul class="cards cards-3 projects">
+      <li class="card project reveal"><h3>Genius</h3><p>A web app to control an AI coding agent on my server from my phone. It shows a live log of the agent&#x27;s actions, asks for my approval before dangerous actions, keeps projects isolated from each other and accepts voice input.</p><p class="tech"><span class="visually-hidden">Technologies: </span><span>Python</span><span class="visually-hidden">, </span><span>aiohttp</span><span class="visually-hidden">, </span><span>WebSocket</span><span class="visually-hidden">, </span><span>SQLite</span><span class="visually-hidden">, </span><span>React</span></p></li>
+      <li class="card project reveal"><h3>Aqyl</h3><p>A multi-user web chat with Claude. Answers are streamed via SSE, the assistant can use tools (web search, running code, documents), API keys are stored encrypted and there are tests for security.</p><p class="project-note">The server is turned off now.</p><p class="tech"><span class="visually-hidden">Technologies: </span><span>Python</span><span class="visually-hidden">, </span><span>FastAPI</span><span class="visually-hidden">, </span><span>SQLite</span><span class="visually-hidden">, </span><span>React</span></p></li>
+      <li class="card project reveal"><h3>Driving theory exam preparation platform</h3><p>A website and an Android app in Russian, Kazakh and English with an exam mode, statistics, an admin panel and content protection.</p><p class="tech"><span class="visually-hidden">Technologies: </span><span>TypeScript</span><span class="visually-hidden">, </span><span>Next.js</span><span class="visually-hidden">, </span><span>PostgreSQL</span><span class="visually-hidden">, </span><span>Kotlin</span></p></li>
+      <li class="card project reveal"><h3>Taxi driver shift diary (rake-diary)</h3><p>An app for tracking trips, income and commission during a shift.</p><p class="tech"><span class="visually-hidden">Technologies: </span><span>FastAPI</span><span class="visually-hidden">, </span><span>SQLite</span><span class="visually-hidden">, </span><span>Flutter</span><span class="visually-hidden">, </span><span>pytest</span><span class="visually-hidden">, </span><span>GitHub Actions</span></p><p class="project-link"><a href="https://github.com/rake1713/rake-diary" target="_blank" rel="noopener noreferrer">Repository on GitHub <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="16" height="16"><path d="M14 5h5v5M19 5l-8 8M17 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p></li>
+      <li class="card project reveal"><h3>Public procurement parser bot</h3><p>A Telegram bot that finds lots without applications on goszakup.gov.kz for a chosen region and sends the result as an Excel file.</p><p class="tech"><span class="visually-hidden">Technologies: </span><span>Python</span><span class="visually-hidden">, </span><span>aiogram 3</span><span class="visually-hidden">, </span><span>aiohttp</span><span class="visually-hidden">, </span><span>BeautifulSoup</span><span class="visually-hidden">, </span><span>pandas</span></p></li>
+      <li class="card project reveal"><h3>Crypto trading bot (testnet only)</h3><p>Grid, DCA and indicator-based strategies with backtests and Telegram notifications. It runs only on a test network, with no real money.</p><p class="tech"><span class="visually-hidden">Technologies: </span><span>Python</span><span class="visually-hidden">, </span><span>ccxt</span><span class="visually-hidden">, </span><span>pandas</span></p></li>
+    </ul>
+    <p class="more">More of my public code is on GitHub: <a href="https://github.com/rake1713" target="_blank" rel="noopener noreferrer">github.com/rake1713 <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="16" height="16"><path d="M14 5h5v5M19 5l-8 8M17 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>© 2026 Ramazan Tanirbergen</p>
+    <p><a href="/en/contact.html#privacy">Privacy statement</a></p>
+    <p class="muted">Built with HTML, CSS and JavaScript</p>
+  </div>
+</footer>
+</body>
+</html>
+

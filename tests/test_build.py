@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DIST = ROOT / "dist"
+DIST = ROOT / "src"
 LANGS = ["kk", "ru", "en"]
 PAGES = ["index", "education", "projects", "activities", "plans", "contact"]
 
@@ -29,6 +29,28 @@ class BuildTest(unittest.TestCase):
                 self.assertIn(f"{lang}/{page}.html", self.files)
         for rel in ("index.html", "404.html", ".htaccess", "assets/style.css", "favicon.ico"):
             self.assertTrue((DIST / rel).exists(), rel)
+
+    def test_submission_guide_markers(self):
+        """Markers the course grading script looks for (TSIS #01 Submission Guide)."""
+        sections = set()
+        for lang in LANGS:
+            for page in PAGES:
+                html = read(f"{lang}/{page}.html")
+                rel = f"{lang}/{page}.html"
+                for other in LANGS:
+                    self.assertIn(f'data-testid="lang-{other}"', html, rel)
+                self.assertIn('data-testid="menu"', html, rel)
+                self.assertIn(f'<html lang="{lang}"', html, rel)
+                self.assertIn('<meta charset="utf-8">', html, rel)
+                self.assertIn('name="viewport"', html, rel)
+                self.assertRegex(html, r"<title>[^<]{5,}</title>", rel)
+                self.assertNotIn('src="http://', html, rel)
+                self.assertNotIn('href="http://', html, rel)
+                for img in re.findall(r"<img\b[^>]*>", html):
+                    self.assertRegex(img, r'alt="[^"]+"', rel)
+                sections.update(re.findall(r'data-section="([a-z]+)"', html))
+        self.assertEqual(sections, {"intro", "education", "subjects", "activities",
+                                    "projects", "plans", "contact", "privacy"})
 
     def test_one_h1_no_placeholders_unique_titles(self):
         titles = set()

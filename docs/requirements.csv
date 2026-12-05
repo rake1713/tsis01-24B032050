@@ -1,0 +1,43 @@
+id,type,parent,text,priority,iteration
+FR-01,FR,,The site has a Home page with a short introduction and a visible language selector,high,1
+FR-02,FR,,"The visitor can switch between Kazakh, Russian and English on every page, and stays on the same page after switching",high,1
+FR-03,FR,,The chosen language is remembered when the visitor moves to another page,high,1
+FR-04,FR,,"The Education page shows KBTU, my major and my previous high school",high,1
+FR-05,FR,,The Education page lists completed subjects with short accurate descriptions,high,1
+FR-06,FR,,The Projects page shows projects with description and technologies; links only to public repositories listed in docs/facts.md,high,1
+FR-07,FR,,"The Activities page shows hobbies, achievements and extracurricular activities",high,1
+FR-08,FR,,The Plans page shows future study and career plans,high,1
+FR-09,FR,,"The Contact page gives Telegram and GitHub links as contact methods, without email, phone number or address",high,1
+FR-10,FR,,"Privacy statement (contact.html#privacy, linked from every footer) says: no forms, no analytics, one localStorage key lang, possible host security cookie",high,1
+FR-11,FR,,Main navigation is available on every page and shows the current page,high,1
+FR-12,FR,,A missing page shows a custom 404 page with a link back home,medium,2
+NFR-01,NFR,,Responsiveness: Layout works without horizontal scroll from 360 px to 1920 px width,high,1
+NFR-02,NFR,,Usability: Any page is reachable from Home in at most 2 clicks; language selector is visible without scrolling,medium,1
+NFR-03,NFR,,"Accessibility: Semantic HTML, alt text on all images, keyboard navigation with visible focus, contrast at least WCAG AA in light and dark themes, animations respect prefers-reduced-motion; Lighthouse Accessibility at least 90",high,1
+NFR-04,NFR,,"Privacy: No phone, home address, grades, ID documents or private identifiers are published",high,1
+NFR-05,NFR,,"Security: All HTTP requests redirect (301) to HTTPS via .htaccess; certificate valid on launch date; no secrets in the repository; external links use rel=""noopener noreferrer""",high,1
+NFR-06,NFR,,"Performance: Lighthouse mobile Performance at least 85 measured on local src/ (live score recorded, may be lower because of the host); page weight under 1.5 MB",medium,2
+NFR-07,NFR,,Maintainability: Texts for all three languages are kept separately from HTML layout; README and AGENTS.md describe structure and conventions,medium,1
+NFR-08,NFR,,"Internationalization: UTF-8 everywhere, correct lang attribute and translated title/description for each language; Kazakh letters (ә ғ қ ң ө ұ ү һ і) display correctly; verified on the deployed URL in all three languages",high,2
+NFR-09,NFR,,"Compatibility: Site works in latest Chrome, Firefox, Safari (macOS/iOS) and Chrome on Android; checked manually",medium,2
+US-01,US,FR-02,"As a visitor, I want to choose my language so that I can read the site comfortably.",high,1
+AC-01,AC,US-01,"Given I am on any page, When I click ""ҚАЗ"", ""РУС"" or ""ENG"", Then all visible text, page title and lang attribute change to that language.",high,1
+AC-02,AC,US-01,"Given I chose Russian, When I open another page, Then it opens in Russian.",high,1
+US-02,US,FR-04,"As a teacher, I want to see my student's education so that I can check the required content.",high,1
+AC-03,AC,US-02,"Given I open Education, When the page loads, Then I see KBTU, the major, the previous high school and a list of completed subjects with descriptions.",high,1
+US-03,US,FR-06,"As a recruiter, I want to see projects and skills so that I can judge the candidate's level.",high,1
+AC-04,AC,US-03,"Given I open Projects, When the page loads, Then each project shows name, short description and technologies.",high,1
+AC-05,AC,US-03,"Given a project has a public link, When I click it, Then it opens in a new tab with rel=""noopener"".",high,1
+US-04,US,NFR-01,"As a mobile visitor, I want a readable layout so that I can use the site on my phone.",high,1
+AC-06,AC,US-04,"Given screen width 360 px, When I open any page, Then there is no horizontal scroll and the menu opens with a button.",high,1
+US-05,US,FR-09,"As a visitor, I want to contact the owner so that I can ask a question or offer an internship.",high,1
+AC-07,AC,US-05,"Given I open Contact, When the page loads, Then I see a contact method and professional links, and no phone number or address.",high,1
+US-06,US,NFR-03,"As a keyboard or screen reader user, I want accessible navigation so that I can use the site without a mouse.",high,1
+AC-08,AC,US-06,"Given I use only the Tab key, When I move through the page, Then every link and button gets visible focus in logical order.",high,1
+AC-09,AC,US-06,"Given a screen reader, When it reads images, Then every meaningful image has alt text in the current language.",high,1
+US-07,US,FR-10,"As a visitor, I want to know how my data is treated so that I can trust the site.",high,1
+AC-10,AC,US-07,"Given I open any page, When I scroll to the footer, Then I see a link to the privacy statement.",high,1
+US-08,US,FR-12,"As a visitor who typed a wrong address, I want a helpful error page so that I do not get lost.",medium,2
+AC-11,AC,US-08,"Given I open a non-existing URL, When the server answers, Then I see a 404 page with a link to Home.",medium,2
+US-09,US,NFR-03,"As a visitor with many open tabs, I want clear page titles so that I can find the right tab.",medium,1
+AC-12,AC,US-09,"Given any page in any language, When it loads, Then its <title> is unique and has the form ""<Page> – <name>"" in that language, and decorative SVG icons have aria-hidden=""true"".",medium,1

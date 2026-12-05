@@ -2,7 +2,7 @@
 
 Run: python3 -m unittest discover -s tests -v
 
-The module builds dist/, starts `python3 -m http.server` on a free port and a
+The module builds src/, starts `python3 -m http.server` on a free port and a
 second small server that mimics the .htaccess `ErrorDocument 404 /404.html`
 rule, runs the tests in Chrome (channel="chrome") and stops everything at the
 end. Test IDs (TC-xx) match docs/04_testing.md.
@@ -26,10 +26,10 @@ except ImportError:  # pragma: no cover
     sync_playwright = None
 
 ROOT = Path(__file__).resolve().parent.parent
-DIST = ROOT / "dist"
+DIST = ROOT / "src"
 LANGS = ["kk", "ru", "en"]
 PAGES = ["index", "education", "projects", "activities", "plans", "contact"]
-WIDTHS = [360, 768, 1280, 1920]
+WIDTHS = [360, 375, 768, 1280, 1920]  # 375: submission guide
 KAZAKH_LETTERS = "әғқңөұүһі"
 
 STATE = {}
@@ -62,7 +62,7 @@ def wait_for(url, timeout=10):
 
 
 class ErrorDocumentHandler(http.server.SimpleHTTPRequestHandler):
-    """Static handler that answers missing files with dist/404.html and status 404,
+    """Static handler that answers missing files with src/404.html and status 404,
     like Apache with `ErrorDocument 404 /404.html` (the URL in the address bar stays)."""
 
     def send_error(self, code, message=None, explain=None):

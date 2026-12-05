@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title_full}}</title>
+<meta name="description" content="{{meta_desc}}">
+<meta name="color-scheme" content="light dark">
+{{head_links}}
+<link rel="preload" href="/assets/fonts/{{font_preload}}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css?v={{asset_v}}">
+<script src="/assets/menu.js?v={{asset_v}}"></script>
+<script src="/assets/lang.js?v={{asset_v}}" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">{{skip_link}}</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="{{url_index}}" aria-label="{{brand_label}}"><span class="brand-mark" aria-hidden="true">{{brand_initials}}</span><span class="brand-text">{{brand}}</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>
+      <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>{{menu_button}}</span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="{{nav_label}}">
+      <ul>
+        <li><a href="{{url_index}}"{{cur_index}}>{{nav_index}}</a></li>
+        <li><a href="{{url_education}}"{{cur_education}}>{{nav_education}}</a></li>
+        <li><a href="{{url_projects}}"{{cur_projects}}>{{nav_projects}}</a></li>
+        <li><a href="{{url_activities}}"{{cur_activities}}>{{nav_activities}}</a></li>
+        <li><a href="{{url_plans}}"{{cur_plans}}>{{nav_plans}}</a></li>
+        <li><a href="{{url_contact}}"{{cur_contact}}>{{nav_contact}}</a></li>
+      </ul>
+    </nav>
+    <nav class="lang-switch" aria-label="{{lang_switch_label}}">
+      {{lang_switch}}
+    </nav>
+  </div>
+</header>

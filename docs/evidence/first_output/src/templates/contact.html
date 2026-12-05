@@ -1,0 +1,24 @@
+{{> header}}
+<main id="main" class="wrap">
+  <header class="page-head">
+    <h1>{{contact_title}}</h1>
+    <p class="lead">{{contact_intro}}</p>
+  </header>
+  <ul class="cards cards-2 contact-cards">
+    <li class="card reveal">
+      <h2 class="card-heading">{{icon_send}} {{telegram_label}}</h2>
+      <p>{{telegram_text}}</p>
+      <p><a class="button" href="{{telegram_url}}" target="_blank" rel="noopener noreferrer">{{telegram_handle}} {{icon_external}}<span class="visually-hidden"> {{new_tab_hint}}</span></a></p>
+    </li>
+    <li class="card reveal">
+      <h2 class="card-heading">{{icon_code}} {{github_label}}</h2>
+      <p>{{github_text}}</p>
+      <p><a class="button button-ghost" href="{{github_url}}" target="_blank" rel="noopener noreferrer">{{github_handle}} {{icon_external}}<span class="visually-hidden"> {{new_tab_hint}}</span></a></p>
+    </li>
+  </ul>
+  <section class="section privacy reveal" id="privacy" aria-labelledby="privacy-heading">
+    <h2 id="privacy-heading">{{privacy_heading}}</h2>
+    {{privacy_list}}
+  </section>
+</main>
+{{> footer}}

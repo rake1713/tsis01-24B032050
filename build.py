@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""Build the static personal website into dist/.
+"""Build the static personal website into src/.
 
 Python 3 standard library only. Usage:
 
     python3 build.py                    # root-relative canonical/hreflang URLs
     SITE_URL=https://example.org python3 build.py   # absolute URLs
 
-Template syntax (src/templates/*.html):
+Template syntax (site-src/templates/*.html):
     {{key}}       text from the current language JSON (HTML-escaped) or a value
                   computed by this script (lists, links, icons)
     {{kk:key}}    text from a specific language (used by root and 404 pages)
-    {{> name}}    include src/templates/partials/name.html
+    {{> name}}    include site-src/templates/partials/name.html
 
 The build stops with an error if the JSON files do not have the same keys,
 if a placeholder has no value, or if any {{...}} is left in the output.
@@ -26,12 +26,12 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-SRC = ROOT / "src"
+SRC = ROOT / "site-src"   # sources: texts, templates, assets
 CONTENT_DIR = SRC / "content"
 TEMPLATE_DIR = SRC / "templates"
 PARTIAL_DIR = TEMPLATE_DIR / "partials"
 ASSET_DIR = SRC / "assets"
-DIST = ROOT / "dist"
+DIST = ROOT / "src"        # built website, exactly as uploaded to htdocs (guide: site-src/)
 
 LANGS = ["kk", "ru", "en"]
 PAGES = ["index", "education", "projects", "activities", "plans", "contact"]
@@ -69,7 +69,7 @@ ICONS = {
 
 
 def logo_svg(css_class):
-    """The RT logo (src/assets/img/logo.svg) inlined as decorative SVG:
+    """The RT logo (site-src/assets/img/logo.svg) inlined as decorative SVG:
     aria-hidden because the brand text next to it is the accessible name."""
     svg = (ASSET_DIR / "img" / "logo.svg").read_text(encoding="utf-8").strip()
     return svg.replace("<svg ", f'<svg class="{css_class}" aria-hidden="true" focusable="false" width="64" height="64" ', 1)
@@ -92,7 +92,7 @@ REQUIRED_KEYS = ("name",) + tuple(f"{p}_title" for p in PAGES) + tuple(f"{p}_des
 
 
 def load_content():
-    """Read src/content/<lang>.json for every language into {lang: dict}."""
+    """Read site-src/content/<lang>.json for every language into {lang: dict}."""
     content = {}
     for lang in LANGS:
         path = CONTENT_DIR / f"{lang}.json"
@@ -192,7 +192,7 @@ def render_lang_switch(lang, page, content):
         current = ' aria-current="true"' if other == lang else ""
         items.append(
             f'<a href="{page_path(other, page)}" hreflang="{other}" lang="{other}" '
-            f'data-lang="{other}" title="{name}"{current}>'
+            f'data-lang="{other}" data-testid="lang-{other}" title="{name}"{current}>'
             f'{short}<span class="visually-hidden"> ({name})</span></a>'
         )
     return "\n      ".join(items)
@@ -274,7 +274,7 @@ def render_lists(t):
 # ---------------------------------------------------------------- templates
 
 def read_template(name):
-    """Read src/templates/<name> and insert its {{> partial}} includes."""
+    """Read site-src/templates/<name> and insert its {{> partial}} includes."""
     path = TEMPLATE_DIR / name
     if not path.exists():
         raise BuildError(f"template not found: {path.relative_to(ROOT)}")
@@ -391,14 +391,14 @@ def asset_version():
 
 
 def write_file(rel, data):
-    """Write a UTF-8 text file into dist/, creating folders as needed."""
+    """Write a UTF-8 text file into src/, creating folders as needed."""
     path = DIST / rel
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(data, encoding="utf-8")
 
 
 def clean_dist():
-    """Start from an empty dist/ so no old files are uploaded."""
+    """Start from an empty src/ so no old files are uploaded."""
     if DIST.exists():
         shutil.rmtree(DIST)
     DIST.mkdir()
@@ -452,7 +452,7 @@ def write_htaccess():
 
 
 def copy_assets():
-    """Copy src/assets/ to dist/assets/ (CSS, JS, image, fonts)."""
+    """Copy site-src/assets/ to src/assets/ (CSS, JS, image, fonts)."""
     shutil.copytree(ASSET_DIR, DIST / "assets", ignore=shutil.ignore_patterns(".DS_Store"))
     # Browsers ask for /favicon.ico on every site; without it Lighthouse logs a 404 console error.
     shutil.copy2(ASSET_DIR.parent / "favicon.ico", DIST / "favicon.ico")
@@ -461,7 +461,7 @@ def copy_assets():
 # ---------------------------------------------------------------- build
 
 def build_language_pages(content, version):
-    """Render the 6 pages in each language. Returns {path in dist/: html}.
+    """Render the 6 pages in each language. Returns {path in src/: html}.
 
     Also stops the build if two pages would get the same <title>.
     """
@@ -492,7 +492,7 @@ def build_root_and_404(content, version):
 
 
 def build():
-    """Validate sources, render every page, then write dist/."""
+    """Validate sources, render every page, then write src/."""
     content = load_content()
     validate_keys(content)
     version = asset_version()

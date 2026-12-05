@@ -1,0 +1,40 @@
+{{> header}}
+<main id="main" class="wrap">
+  <section class="hero" data-section="intro">
+    <p class="hero-meta"><span>{{hero_kicker}}</span><span>{{hero_place}}</span></p>
+    <h1 class="hero-name">{{name_rows}}</h1>
+    <div class="hero-grid">
+      <div class="hero-text">
+        <p class="eyebrow">{{home_status}}</p>
+        <p class="lead">{{home_intro_1}}</p>
+        <p>{{home_intro_2}}</p>
+      </div>
+      <div class="hero-photo">
+        <svg class="ring" viewBox="0 0 340 340" aria-hidden="true" focusable="false"><defs><path id="ring-path" d="M170,170 m-148,0 a148,148 0 1,1 296,0 a148,148 0 1,1 -296,0"/></defs><text textLength="920" lengthAdjust="spacing"><textPath href="#ring-path">{{ring_text}}</textPath></text></svg>
+        <img src="/assets/img/avatar.jpg" width="480" height="538" alt="{{avatar_alt}}" fetchpriority="high">
+      </div>
+      <p class="actions">
+        <a class="button magnetic" href="{{url_projects}}">{{home_cta_projects}} {{icon_arrow}}</a>
+        <a class="button button-ghost magnetic" href="{{url_contact}}">{{home_cta_contact}}</a>
+      </p>
+    </div>
+    <h2 class="visually-hidden">{{facts_label}}</h2>
+    <dl class="facts reveal">
+      <div><dt>{{fact_city_label}}</dt><dd>{{fact_city}}</dd></div>
+      <div><dt>{{fact_languages_label}}</dt><dd>{{fact_languages}}</dd></div>
+      <div><dt>{{fact_work_label}}</dt><dd>{{fact_work}}</dd></div>
+    </dl>
+  </section>
+  {{marquee_html}}
+  <section class="section" aria-labelledby="sections-heading">
+    <h2 id="sections-heading" class="section-title">{{home_sections_heading}}</h2>
+    <ul class="index-list">
+      <li class="reveal"><a href="{{url_education}}"><span class="ix-num" aria-hidden="true">(01)</span><span class="ix-title">{{nav_education}}</span><span class="ix-text">{{card_education_text}}</span>{{icon_arrow}}</a></li>
+      <li class="reveal"><a href="{{url_projects}}"><span class="ix-num" aria-hidden="true">(02)</span><span class="ix-title">{{nav_projects}}</span><span class="ix-text">{{card_projects_text}}</span>{{icon_arrow}}</a></li>
+      <li class="reveal"><a href="{{url_activities}}"><span class="ix-num" aria-hidden="true">(03)</span><span class="ix-title">{{nav_activities}}</span><span class="ix-text">{{card_activities_text}}</span>{{icon_arrow}}</a></li>
+      <li class="reveal"><a href="{{url_plans}}"><span class="ix-num" aria-hidden="true">(04)</span><span class="ix-title">{{nav_plans}}</span><span class="ix-text">{{card_plans_text}}</span>{{icon_arrow}}</a></li>
+      <li class="reveal"><a href="{{url_contact}}"><span class="ix-num" aria-hidden="true">(05)</span><span class="ix-title">{{nav_contact}}</span><span class="ix-text">{{card_contact_text}}</span>{{icon_arrow}}</a></li>
+    </ul>
+  </section>
+</main>
+{{> footer}}

@@ -1,6 +1,10 @@
-# T3. Software design and UML
+# Design (T3)
 
-## Sitemap
+## Sitemap and wireframes
+
+Sources also in `docs/diagrams/sitemap.md` and `docs/diagrams/wireframes.md`.
+
+Sitemap:
 
 ```
 /  (index.html: picks language from saved choice or browser, links to all 3)
@@ -18,7 +22,7 @@
 
 Every page is reachable from the header menu, so any page is 1 click from any other page (NFR-02).
 
-## Low-fidelity wireframes
+Low-fidelity wireframes (first plan; the final look is the "Kinetic" redesign, decision D-05, but the page structure stayed the same):
 
 Desktop (≥ 1100 px; from 900 px the hero is two columns but the menu stays behind the button)
 
@@ -66,29 +70,35 @@ When [≡] is pressed the menu opens as a vertical list under the header (button
 
 Inner pages use the same header and footer. Projects: grid of cards (3 columns desktop, 1 column mobile). Education: two blocks (university, school) and a list of subjects. Plans: vertical timeline.
 
-## UML diagrams (editable Mermaid source)
+## UML diagrams
 
 - `diagrams/use_case.mmd`: use-case diagram (actors Visitor, Teacher, Recruiter, Owner)
 - `diagrams/sequence_language.mmd`: sequence diagram of opening the site and switching language
 - `diagrams/components.mmd`: component diagram of source files, build script and deployed release
 
-## Architecture
+## Architecture and page structure
 
 The site is static. There is no server code and no database, because the site does not collect data (no form, no login).
 
 Source and release are separate:
 
-- `src/content/{kk,ru,en}.json`: all texts, one file per language with the same keys
-- `src/templates/*.html`: page layout with `{{key}}` placeholders, plus `partials/header.html` and `partials/footer.html`
-- `src/assets/`: CSS, four small JS files (`menu.js` mobile menu, `reveal.js` fade-in on scroll, `lang.js` language memory, `motion.js` decorative motion), photo, font files
-- `build.py`: Python script (standard library only). For each language and each page it fills the template, sets `<html lang>`, `<title>`, meta description and `hreflang` links, then writes `dist/<lang>/<page>.html`. The script stops with an error if a key is missing in any language or a `{{key}}` remains unfilled.
-- `dist/`: the release that is uploaded to InfinityFree `htdocs` by FTP
+- `site-src/content/{kk,ru,en}.json`: all texts, one file per language with the same keys
+- `site-src/templates/*.html`: page layout with `{{key}}` placeholders, plus `partials/header.html` and `partials/footer.html`
+- `site-src/assets/`: CSS, four small JS files (`menu.js` mobile menu, `reveal.js` fade-in on scroll, `lang.js` language memory, `motion.js` decorative motion), photo, font files
+- `build.py`: Python script (standard library only). For each language and each page it fills the template, sets `<html lang>`, `<title>`, meta description and `hreflang` links, then writes `src/<lang>/<page>.html`. The script stops with an error if a key is missing in any language or a `{{key}}` remains unfilled.
+- `src/`: the release that is uploaded to InfinityFree `htdocs` (zip through the File Manager "Upload & Unzip"; FTP also possible)
 
-Navigation: the same header partial is on every page. The current page link gets `aria-current="page"`. On mobile the menu is hidden behind a button (`menu.js`), and without JS the menu stays visible. Cards and list items fade in when scrolled into view (`reveal.js`); without JS or with `prefers-reduced-motion: reduce` they are shown at once.
+## Navigation
 
-Language switching: each page has links to the same page in the other two languages (for example `/ru/projects.html` → `/kk/projects.html`). `lang.js` only remembers the choice in localStorage, and on the root `/` it redirects to the saved language or to the browser language (mapping: navigator.language ru* → /ru/, en* → /en/, anything else → /kk/). Switching works even if JS is disabled, because the switch is a normal link.
+The same header partial is on every page. The current page link gets `aria-current="page"`. On mobile the menu is hidden behind a button (`menu.js`), and without JS the menu stays visible. Cards and list items fade in when scrolled into view (`reveal.js`); without JS or with `prefers-reduced-motion: reduce` they are shown at once.
 
-Storage: no server storage. In the browser only one localStorage key `lang` is stored. No cookies of my own, no analytics. (InfinityFree sets its own anti-bot cookie `__test` for 6 hours after a JavaScript check; verified on the live site 2026-11-29 and written in the privacy statement.)
+## Language switching
+
+Each page has links to the same page in the other two languages (for example `/ru/projects.html` → `/kk/projects.html`). `lang.js` only remembers the choice in localStorage, and on the root `/` it redirects to the saved language or to the browser language (mapping: navigator.language ru* → /ru/, en* → /en/, anything else → /kk/). Switching works even if JS is disabled, because the switch is a normal link.
+
+## Storage
+
+No server storage. In the browser only one localStorage key `lang` is stored. No cookies of my own, no analytics. (InfinityFree sets its own anti-bot cookie `__test` for 6 hours after a JavaScript check; verified on the live site 2026-11-29 and written in the privacy statement.)
 
 Styling: one hand-written `style.css` with CSS variables, mobile-first media queries, no CSS framework. Light and dark theme follow the system setting (`prefers-color-scheme`).
 
@@ -115,11 +125,11 @@ D-05. Redesign on 05.12.2026: "Kinetic" style chosen from three drafts (`design-
 
 D-06. Logo: "RT" ligature (R and T share the top bar) in an orange circle, chosen from three drafts in `design-drafts/logo/` (A "rt.", B ligature, C ring seal). Letters are built as paths from Inter (`design-drafts/logo/gen.py`), so the logo does not depend on a font. Used inline in the header (aria-hidden, the brand text is the name), on the root page, as the SVG icon and in favicon.ico.
 
-D-04. Automated checks run on local dist/, live checks in a real browser.
+D-04. Automated checks run on local src/, live checks in a real browser.
 - Reason: InfinityFree free plan can add a JS/cookie anti-bot check in front of the site, so curl, link checkers and non-JS clients may get a check page instead of the site.
 - Minus: live checks are manual. The limitation is written in 04_Demo.txt and in the privacy statement (host cookie).
 
-## Reuse and licenses
+## Reused components
 
 | Component | Where | License |
 |---|---|---|

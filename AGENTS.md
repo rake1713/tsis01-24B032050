@@ -1,46 +1,37 @@
-# AGENTS.md: instructions for AI coding agents
+# Agent instructions
 
 ## Scope
-Personal website of Ramazan Tanirbergen (KBTU student) for SE course TSIS #01.
-Static site, 6 pages × 3 languages (Kazakh `kk`, Russian `ru`, English `en`), hosted on InfinityFree free subdomain over HTTPS.
-Out of scope: login, forms, database, analytics, CMS, paid services.
 
-## Read first
-- `docs/01_requirements.md`: FR, NFR, user stories, acceptance criteria (AC-01..AC-12)
-- `docs/03_design.md`: sitemap, architecture, decisions D-01..D-04
-- `docs/facts.md`: the ONLY allowed source of personal facts
+Personal website of Ramazan Tanirbergen (KBTU student) for TSIS #01. Static site, 6 pages × 3 languages (Kazakh `kk`, Russian `ru`, English `en`), hosted on an InfinityFree free subdomain over HTTPS. Out of scope: login, forms, database, analytics, CMS, paid services.
 
-## Repository map
-```
-src/content/{kk,ru,en}.json   all visible texts, same keys in every file
-src/templates/*.html          page templates with {{key}} placeholders
-src/templates/partials/       header.html, footer.html
-src/assets/                   style.css, lang.js, menu.js, reveal.js, motion.js, img/, fonts/
-build.py                      builds dist/ (Python 3 stdlib only)
-tests/                        automated checks (python -m unittest)
-dist/                         build output, uploaded by FTP, not committed
-docs/                         requirements, design, diagrams, test evidence
-```
+Read first: `docs/01_requirements.md` (FR-01..FR-12, NFR-01..NFR-09, US-01..US-09, AC-01..AC-12), `docs/03_design.md` (architecture, decisions D-01..D-06), `docs/facts.md` (the ONLY allowed source of personal facts).
+
+Map: `site-src/content/{kk,ru,en}.json` texts, `site-src/templates/` templates, `site-src/assets/` CSS/JS/images/fonts, `build.py` writes `src/` (the built site, committed, uploaded to htdocs), `tests/` automated checks.
 
 ## Commands
-- Build: `python3 build.py` → writes `dist/`
-- Preview: `python3 -m http.server 8000 -d dist` → http://localhost:8000
-- Tests: `python3 -m unittest discover -s tests -v` (needs `pip install playwright` and Google Chrome; before a release use `REQUIRE_BROWSER=1` so browser tests cannot be skipped)
-- Release build: `SITE_URL=https://<subdomain> python3 build.py --release`
+
+- Build: `python3 build.py` → writes `src/`
+- Preview: `python3 -m http.server 8000 -d src` → http://localhost:8000
+- Tests: `REQUIRE_BROWSER=1 python3 -m unittest discover -s tests -v` (needs `pip install playwright` and Google Chrome)
+- Release build: `SITE_URL=https://ramazan.page.gd python3 build.py --release`
+- Deploy: zip the contents of `src/`, upload with "Upload & Unzip" in the InfinityFree File Manager into `htdocs`
 
 ## Conventions
+
+- Never edit `src/` by hand; change `site-src/` and rebuild.
 - Semantic HTML5: header/nav/main/footer, one h1 per page, buttons are `<button>`, links are `<a>`.
 - No visible text inside templates: every string comes from the JSON files (also alt texts, aria-labels, titles, meta descriptions).
 - Kazakh text uses real Kazakh letters (ә ғ қ ң ө ұ ү һ і), never Latin look-alikes.
-- CSS: one file, CSS variables, mobile-first, no frameworks, contrast WCAG AA, visible :focus-visible.
-- JS: small, no libraries, site must work with JS disabled (language links are plain links). Verified locally; on InfinityFree the host's anti-bot check may require JS (D-04).
-- External links: `target="_blank" rel="noopener noreferrer"`.
-- No secrets, FTP passwords or personal data (phone, email, address, student ID, grades) anywhere in the repo.
+- Keep the grading markers: `data-testid="lang-kk|lang-ru|lang-en"` on language links, `data-testid="menu"` on the menu button, `data-section` = intro, education, subjects, activities, projects, plans, contact, privacy.
+- CSS: one file, CSS variables, mobile-first, no frameworks, WCAG AA contrast, visible :focus-visible, respect reduced motion.
+- JS: small, no libraries, no inline scripts or styles (CSP `script-src 'self'; style-src 'self'`); the site must work with JS disabled.
+- External links: `target="_blank" rel="noopener noreferrer"`; every asset over HTTPS from the site itself.
+- No secrets, FTP or hosting passwords or private data (phone, email, address, grades, documents) anywhere in the repo.
+- Do not invent facts, awards, numbers or skills that are not in `docs/facts.md`. No npm packages, CDNs or trackers.
 
-## Acceptance criteria to keep green
-AC-01..AC-12 in `docs/01_requirements.md`. Before finishing any change: build, run tests, check no missing keys.
+## Acceptance criteria
 
-## Do not
-- Invent facts, awards, numbers or skills that are not in `docs/facts.md`.
-- Add npm packages, CDNs or trackers.
-- Commit `dist/` or credentials.
+AC-01..AC-12 in `docs/01_requirements.md` (also `docs/requirements.csv`), mapped to tests in `docs/tests.csv`. Before finishing any change: build, run all tests (they must pass, none skipped), and check there is no horizontal scroll at 375 px.
+
+- Public repository: no secrets or private data.
+- All hosting platforms, URLs and assets use HTTPS.

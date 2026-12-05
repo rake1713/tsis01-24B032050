@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="kk" data-root>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{kk:root_title}} – {{kk:name}}</title>
+<meta name="description" content="{{kk:root_desc}}">
+<meta name="color-scheme" content="light dark">
+{{head_links}}
+<link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css?v={{asset_v}}">
+<script src="/assets/lang.js?v={{asset_v}}"></script>
+</head>
+<body class="center-page">
+<main id="main" class="wrap narrow">
+  {{logo_big}}
+  <h1>{{kk:name}}</h1>
+  <p>{{kk:root_text}}</p>
+  <p lang="ru">{{ru:root_text}}</p>
+  <p lang="en">{{en:root_text}}</p>
+  <ul class="root-langs">
+    <li><a class="button" href="/kk/" hreflang="kk" lang="kk" data-lang="kk" data-testid="lang-kk">{{kk:lang_kk_name}}</a></li>
+    <li><a class="button" href="/ru/" hreflang="ru" lang="ru" data-lang="ru" data-testid="lang-ru">{{kk:lang_ru_name}}</a></li>
+    <li><a class="button" href="/en/" hreflang="en" lang="en" data-lang="en" data-testid="lang-en">{{kk:lang_en_name}}</a></li>
+  </ul>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p><a href="/kk/contact.html#privacy" hreflang="kk">{{kk:footer_privacy}}</a> · <a href="/ru/contact.html#privacy" hreflang="ru" lang="ru">{{ru:footer_privacy}}</a> · <a href="/en/contact.html#privacy" hreflang="en" lang="en">{{en:footer_privacy}}</a></p>
+  </div>
+</footer>
+</body>
+</html>
