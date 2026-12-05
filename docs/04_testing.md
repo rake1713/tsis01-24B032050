@@ -36,7 +36,7 @@ Lighthouse 12.2.1 (CLI, headless Chrome) on the live site, Home page of each lan
 | /en/ | mobile | 99 | 100 | 100 | 100 | 2.0 s |
 | /en/ | desktop | 100 | 100 | 100 | 100 | 0.5 s |
 
-The numbers include the host's anti-bot step (first request returns a JS page that sets the cookie `__test` and reloads with `?i=1`), Lighthouse lists it as a redirect of about 0.2–0.8 s. The first live run gave Best Practices 96 because of a console error: `/favicon.ico` returned 404 (DEF-03, fixed).
+Note: the first mobile run after an upload is sometimes lower (74–82, once CLS 0.26) because the free host serves cold files slowly; the next runs on the same build gave the values in the table (checked twice after each upload). The numbers include the host's anti-bot step (first request returns a JS page that sets the cookie `__test` and reloads with `?i=1`), Lighthouse lists it as a redirect of about 0.2–0.8 s. The first live run gave Best Practices 96 because of a console error: `/favicon.ico` returned 404 (DEF-03, fixed).
 
 Page weight measured in the browser (sum of `encodedBodySize` of the document and all resources, cold cache): `/kk/` 148 037 B, `/ru/` 147 537 B, `/en/` 146 657 B, `/kk/projects.html` 121 574 B, `/en/contact.html` 117 245 B. All pages are under the 1.5 MB limit of NFR-06 (checked for all 18 pages by TC-15).
 

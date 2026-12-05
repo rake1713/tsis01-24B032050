@@ -200,26 +200,16 @@ a:hover { color: var(--accent-text); }
 }
 .brand:hover { color: var(--ink); }
 
-/* The initials are hidden behind a pulsing orange dot (the text is aria-hidden) */
+/* RT logo (inline SVG). It turns once when the brand link is hovered. */
 .brand-mark {
-  display: inline-block;
-  width: .75rem;
-  height: .75rem;
-  border-radius: 50%;
-  background: var(--accent);
-  font-size: 0;
-  overflow: hidden;
+  display: block;
+  width: 2.1rem;
+  height: 2.1rem;
+  flex: none;
+  transition: transform .8s var(--ease-out);
 }
-.brand-mark.big {
-  display: grid;
-  place-items: center;
-  width: 4.5rem;
-  height: 4.5rem;
-  margin: 0 auto var(--space-3);
-  font-size: 1.2rem;
-  font-weight: 800;
-  color: #0d0d0d;
-}
+.brand:hover .brand-mark { transform: rotate(-360deg) scale(1.06); }
+.brand-mark.big { width: 5.5rem; height: 5.5rem; margin: 0 auto var(--space-3); }
 
 .lang-switch {
   display: inline-flex;

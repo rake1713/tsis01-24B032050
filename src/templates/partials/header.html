@@ -8,6 +8,7 @@
 <meta name="color-scheme" content="light dark">
 {{head_links}}
 {{font_preload}}
+<link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/style.css?v={{asset_v}}">
 <script src="/assets/menu.js?v={{asset_v}}"></script>
 <script src="/assets/reveal.js?v={{asset_v}}"></script>
@@ -19,7 +20,7 @@
 <a class="skip-link" href="#main">{{skip_link}}</a>
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="{{url_index}}"><span class="brand-mark" aria-hidden="true">{{brand_initials}}</span><span class="brand-text">{{brand}}</span><span class="visually-hidden">{{brand_label}}</span></a>
+    <a class="brand" href="{{url_index}}">{{logo}}<span class="brand-text">{{brand}}</span><span class="visually-hidden">{{brand_label}}</span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>
       <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       <span>{{menu_button}}</span>

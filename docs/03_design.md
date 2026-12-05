@@ -112,6 +112,8 @@ D-05. Redesign on 05.12.2026: "Kinetic" style chosen from three drafts (`design-
 - Plus: the site feels modern and smooth, still no library and no CDN (CSP stays `script-src 'self'`).
 - Minus: more code to test; smooth wheel scrolling changes the native feel. Mitigation: everything is off with prefers-reduced-motion, on touch screens, without JS; the HTML structure and all tests stayed the same, Lighthouse 97–100.
 
+D-06. Logo: "RT" ligature (R and T share the top bar) in an orange circle, chosen from three drafts in `design-drafts/logo/` (A "rt.", B ligature, C ring seal). Letters are built as paths from Inter (`design-drafts/logo/gen.py`), so the logo does not depend on a font. Used inline in the header (aria-hidden, the brand text is the name), on the root page, as the SVG icon and in favicon.ico.
+
 D-04. Automated checks run on local dist/, live checks in a real browser.
 - Reason: InfinityFree free plan can add a JS/cookie anti-bot check in front of the site, so curl, link checkers and non-JS clients may get a check page instead of the site.
 - Minus: live checks are manual. The limitation is written in 04_Demo.txt and in the privacy statement (host cookie).

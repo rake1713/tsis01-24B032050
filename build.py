@@ -68,6 +68,13 @@ ICONS = {
 }
 
 
+def logo_svg(css_class):
+    """The RT logo (src/assets/img/logo.svg) inlined as decorative SVG:
+    aria-hidden because the brand text next to it is the accessible name."""
+    svg = (ASSET_DIR / "img" / "logo.svg").read_text(encoding="utf-8").strip()
+    return svg.replace("<svg ", f'<svg class="{css_class}" aria-hidden="true" focusable="false" width="64" height="64" ', 1)
+
+
 class BuildError(Exception):
     """A problem in the sources. main() prints it and exits with code 1."""
 
@@ -336,6 +343,7 @@ def page_values(lang, page, content, lists, version):
     t = content[lang]
     raw = dict(ICONS)
     raw.update(lists)
+    raw["logo"] = logo_svg("brand-mark")
     raw.update({
         "lang": lang,
         "title_full": esc(f"{t[page + '_title']} – {t['name']}"),
@@ -475,7 +483,7 @@ def build_language_pages(content, version):
 
 def build_root_and_404(content, version):
     """Render the language picker (/index.html) and the error page (/404.html)."""
-    common = dict(ICONS, asset_v=version)
+    common = dict(ICONS, asset_v=version, logo_big=logo_svg("brand-mark big"))
     root_raw = dict(common, head_links=hreflang_links("index"))
     return {
         "index.html": render_page("root.html", root_raw, {}, content, "index.html"),
