@@ -12,7 +12,7 @@ Every text block exists in three languages (KK / RU / EN) in `src/content/kk.jso
 | Education | KBTU, Information Systems, 2024–2028 | yes | yes | yes | my own facts |
 | Education | School: No. 62 named after N. Torekulov, Shymkent, graduated 2024 | yes | yes | yes | my own facts |
 | Education | 13 completed subjects with short descriptions | yes | yes | yes | KBTU curriculum, descriptions written by me |
-| Projects | 7 projects: name, short description, technologies | yes | yes | yes | my own work |
+| Projects | 6 projects: name, short description, technologies | yes | yes | yes | my own work |
 | Projects | Link to public GitHub profile and public repo rake-diary | - | - | - | github.com/rake1713 (my account) |
 | Activities | Hobbies, achievements, extracurricular | yes | yes | yes | my own facts |
 | Plans | Study and career plans | yes | yes | yes | my own plans |

@@ -47,7 +47,7 @@
   "home_cta_contact": "Contact me",
   "home_sections_heading": "On this site",
   "card_education_text": "KBTU, my major, my school in Shymkent and the subjects I have completed.",
-  "card_projects_text": "My work at Novaro, freelance work and seven of my projects.",
+  "card_projects_text": "My work at Novaro, freelance work and six of my projects.",
   "card_plans_text": "What I want to learn and where I want to work in the next years.",
   "hero_kicker": "Portfolio · 2026",
   "hero_place": "Almaty, Kazakhstan",
@@ -180,14 +180,6 @@
       "link_label": "Repository on GitHub"
     },
     {
-      "name": "Telegram bot for KBTU students",
-      "desc": "Shows attendance, GPA and schedule and warns about possible retakes. It gets data from the university portal with Playwright and stores login details encrypted. Students use it.",
-      "tech": "Python, aiogram 3, Playwright, SQLite",
-      "note": "",
-      "link": "",
-      "link_label": ""
-    },
-    {
       "name": "Public procurement parser bot",
       "desc": "A Telegram bot that finds lots without applications on goszakup.gov.kz for a chosen region and sends the result as an Excel file.",
       "tech": "Python, aiogram 3, aiohttp, BeautifulSoup, pandas",
@@ -210,7 +202,7 @@
   "hobbies_heading": "Hobbies",
   "hobbies_text": "I like building things: bots, automation, small systems and servers. I run my own Linux server (VPS) and deploy my projects there myself.",
   "achievements_heading": "Achievements",
-  "achievements_text": "I do not have awards or certificates yet. What I count as results so far are real projects that people use: the Telegram bot for KBTU students and my work projects at Novaro.",
+  "achievements_text": "I do not have awards or certificates yet. What I count as results so far are real projects: my own projects and my work projects at Novaro.",
   "extra_heading": "Extracurricular activities",
   "extra_text": "I am not a member of any clubs and I do not volunteer at the moment. My free time goes to self-study and personal projects.",
   "plans_intro": "Where I want to be in the next few years.",

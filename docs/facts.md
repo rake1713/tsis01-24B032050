@@ -23,15 +23,14 @@ Only these facts may appear on the site. Anything not listed here must not be in
 2. Aqyl: multi-user web chat with Claude. Streaming answers via SSE, tools (web search, code run, documents), encrypted API keys, tests for security. Python, FastAPI, SQLite, React. (Server is turned off now.)
 3. Driving theory exam preparation platform (ПДД): website and Android app in RU/KZ/EN, exam mode, statistics, admin panel, content protection. TypeScript, Next.js, PostgreSQL, Kotlin.
 4. Taxi driver shift diary (rake-diary): trips, income and commission tracking. FastAPI, SQLite, Flutter, pytest, GitHub Actions. Public repo: https://github.com/rake1713/rake-diary
-5. Telegram bot for KBTU students: shows attendance, GPA and schedule, warns about retakes; data from the university portal via Playwright, credentials stored encrypted; used by students. Python, aiogram 3, Playwright, SQLite.
-6. Public procurement parser (goszakup.gov.kz) Telegram bot: finds lots without applications by region, sends an Excel file. Python, aiogram 3, aiohttp, BeautifulSoup, pandas.
-7. Crypto trading bot (testnet only): grid, DCA and indicator strategies, backtests, Telegram notifications. Python, ccxt, pandas.
+5. Public procurement parser (goszakup.gov.kz) Telegram bot: finds lots without applications by region, sends an Excel file. Python, aiogram 3, aiohttp, BeautifulSoup, pandas.
+6. Crypto trading bot (testnet only): grid, DCA and indicator strategies, backtests, Telegram notifications. Python, ccxt, pandas.
 
 ## Hobbies
 - Building things: bots, automation, small systems and servers. I run my own Linux server (VPS) and deploy my projects there myself.
 
 ## Achievements
-- No awards or certificates yet. Honest wording: real projects that people use (KBTU student bot, work projects at Novaro) are what I count as results so far.
+- No awards or certificates yet. Honest wording: my real projects and work projects at Novaro are what I count as results so far. (The KBTU student bot was removed from the site on 05.12.2026 at my request.)
 
 ## Extracurricular
 - No clubs or volunteering. Free time goes to self-study and personal projects.
