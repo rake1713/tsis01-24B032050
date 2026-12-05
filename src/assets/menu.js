@@ -17,7 +17,7 @@
     function setOpen(open) {
       button.setAttribute("aria-expanded", open ? "true" : "false");
       root.classList.toggle("menu-open", open);
-      // user test TC-23: the button now says "Close" and shows a cross while open
+      // AI emulator walk-through: the button now says "Close" and shows a cross while open
       if (label) label.textContent = label.getAttribute(open ? "data-close" : "data-open");
       if (open) root.classList.remove("header-hidden");
     }
@@ -32,7 +32,7 @@
     });
   }
 
-  // User test TC-23: the sticky header took too much of a phone screen.
+  // AI emulator walk-through: the sticky header took too much of a phone screen.
   // It slides away while you scroll down and comes back when you scroll up
   // (never while the menu is open or something in it has keyboard focus).
   function setupHeader() {
